@@ -15,7 +15,8 @@ interface ProjectCardProps {
 }
 
 export default function ProjectCard({ project }: ProjectCardProps) {
-  const { slug, title, summary, category, status, cover, languages, technologies } = project;
+  const { slug, title, summary, category, status, cover, media, languages, technologies } = project;
+  const hasVideo = media.some((item) => item.type === "video");
   const stack = [...languages, ...technologies].slice(0, 3);
 
   return (
@@ -47,6 +48,12 @@ export default function ProjectCard({ project }: ProjectCardProps) {
           <div className="grid size-full place-items-center text-ink-faint">
             <Icon name={categoryIcons[category]} size={40} />
           </div>
+        )}
+        {hasVideo && (
+          <span className="absolute right-3 bottom-3 flex items-center gap-1.5 rounded-control bg-black/75 px-2.5 py-1 text-sm text-white">
+            <Icon name="play" size={14} className="fill-current" />
+            Video
+          </span>
         )}
       </div>
 

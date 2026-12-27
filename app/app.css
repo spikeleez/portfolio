@@ -1,6 +1,8 @@
 @import "tailwindcss";
 @import "@fontsource-variable/archivo/wdth.css";
 @import "@fontsource-variable/jetbrains-mono/index.css";
+@import "./styles/media.css";
+@import "./styles/code.css";
 
 @theme {
   --font-sans: "Archivo Variable", "Archivo", "Helvetica Neue", Arial, sans-serif;

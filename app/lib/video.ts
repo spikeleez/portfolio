@@ -1,35 +1,26 @@
+export type VideoProviderId = "youtube" | "vimeo";
+
 export interface EmbedVideoSource {
   kind: "embed";
-  provider: string;
+  provider: VideoProviderId;
+  providerLabel: string;
   embedUrl: string;
   watchUrl: string;
-  posterUrl?: string;
+  posterUrls: string[];
 }
 
 export interface FileVideoSource {
   kind: "file";
   fileUrl: string;
-  mimeType?: string;
 }
 
 export type VideoSource = EmbedVideoSource | FileVideoSource;
 
 interface VideoProvider {
-  name: string;
   resolve: (url: URL) => EmbedVideoSource | null;
 }
 
 const VIDEO_ID_PATTERN = /^[\w-]+$/;
-
-const FILE_MIME_TYPES: Record<string, string> = {
-  mp4: "video/mp4",
-  m4v: "video/mp4",
-  webm: "video/webm",
-  ogv: "video/ogg",
-  ogg: "video/ogg",
-  // Browsers reject "video/quicktime" even when they can decode the stream inside it.
-  mov: "video/mp4",
-};
 
 function normalizeHost(url: URL): string {
   return url.hostname.replace(/^(www|m)\./, "");
@@ -47,7 +38,6 @@ function parseStartTime(value: string | null): number {
 }
 
 const youtubeProvider: VideoProvider = {
-  name: "YouTube",
   resolve(url) {
     const host = normalizeHost(url);
     const segments = url.pathname.split("/").filter(Boolean);
@@ -68,16 +58,16 @@ const youtubeProvider: VideoProvider = {
 
     return {
       kind: "embed",
-      provider: this.name,
+      provider: "youtube",
+      providerLabel: "YouTube",
       embedUrl: `https://www.youtube-nocookie.com/embed/${id}?${params}`,
       watchUrl: url.href,
-      posterUrl: `https://i.ytimg.com/vi/${id}/hqdefault.jpg`,
+      posterUrls: ["maxresdefault", "hqdefault"].map((size) => `https://i.ytimg.com/vi/${id}/${size}.jpg`),
     };
   },
 };
 
 const vimeoProvider: VideoProvider = {
-  name: "Vimeo",
   resolve(url) {
     const host = normalizeHost(url);
     if (host !== "vimeo.com" && host !== "player.vimeo.com") return null;
@@ -92,9 +82,11 @@ const vimeoProvider: VideoProvider = {
 
     return {
       kind: "embed",
-      provider: this.name,
+      provider: "vimeo",
+      providerLabel: "Vimeo",
       embedUrl: `https://player.vimeo.com/video/${segments[idIndex]}?${params}`,
       watchUrl: url.href,
+      posterUrls: [],
     };
   },
 };
@@ -121,8 +113,7 @@ export function resolveVideoSource(src: string): VideoSource {
     }
   }
 
-  const extension = src.split(/[?#]/)[0].split(".").pop()?.toLowerCase() ?? "";
-  return { kind: "file", fileUrl: src, mimeType: FILE_MIME_TYPES[extension] };
+  return { kind: "file", fileUrl: src };
 }
 
 export function formatVideoTime(totalSeconds: number): string {
