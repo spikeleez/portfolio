@@ -24,15 +24,15 @@ function wirePath(from: Point, to: Point): string {
   return `M${from.x},${from.y} C${from.x + tangent},${from.y} ${to.x - tangent},${to.y} ${to.x},${to.y}`;
 }
 
-/** Keeps SVG wires attached to the `data-pin-id` elements inside `containerRef`. */
+/** Keeps the paths of each SVG wire group attached to the `data-pin-id` elements inside `containerRef`. */
 export function useWires(containerRef: RefObject<HTMLElement | null>, wires: Wire[]) {
-  const paths = useRef(new Map<string, SVGPathElement>());
+  const groups = useRef(new Map<string, SVGGElement>());
   const frame = useRef(0);
 
   const setWireRef = useCallback(
-    (id: string) => (element: SVGPathElement | null) => {
-      if (element) paths.current.set(id, element);
-      else paths.current.delete(id);
+    (id: string) => (element: SVGGElement | null) => {
+      if (element) groups.current.set(id, element);
+      else groups.current.delete(id);
     },
     [],
   );
@@ -42,19 +42,23 @@ export function useWires(containerRef: RefObject<HTMLElement | null>, wires: Wir
     if (!container) return;
 
     const origin = container.getBoundingClientRect();
+    const scale = origin.width / container.offsetWidth || 1;
     const pins = new Map<string, Point>();
     for (const pin of container.querySelectorAll<HTMLElement>("[data-pin-id]")) {
       const rect = pin.getBoundingClientRect();
       pins.set(pin.dataset.pinId ?? "", {
-        x: rect.left + rect.width / 2 - origin.left,
-        y: rect.top + rect.height / 2 - origin.top,
+        x: (rect.left + rect.width / 2 - origin.left) / scale,
+        y: (rect.top + rect.height / 2 - origin.top) / scale,
       });
     }
 
     for (const wire of wires) {
       const from = pins.get(wire.from);
       const to = pins.get(wire.to);
-      if (from && to) paths.current.get(wire.id)?.setAttribute("d", wirePath(from, to));
+      if (!from || !to) continue;
+
+      const path = wirePath(from, to);
+      for (const line of groups.current.get(wire.id)?.children ?? []) line.setAttribute("d", path);
     }
   }, [containerRef, wires]);
 

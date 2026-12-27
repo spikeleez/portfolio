@@ -9,20 +9,22 @@ export default function Skills() {
     <Section id="skills" title="What I work with">
       <div className="border-t border-line">
         {skillGroups.map((group) => (
-          <Reveal key={group.title} className="skill-row">
-            <h3 className="heading-sm flex items-center gap-3">
-              <Icon name={group.icon} size={22} className="text-event" />
-              {group.title}
-            </h3>
+          <div key={group.title} className="skill-row">
+            <Reveal effect="slide-left">
+              <h3 className="heading-sm flex items-center gap-3">
+                <Icon name={group.icon} size={22} className="text-event" />
+                {group.title}
+              </h3>
+            </Reveal>
             <ul className="flex flex-wrap gap-2.5">
-              {group.skills.map((skill) => (
-                <li key={skill} className="skill">
+              {group.skills.map((skill, index) => (
+                <Reveal key={skill} as="li" effect="pop" order={index} className="skill">
                   <Icon name={technologyIcon(skill)} size={20} />
                   {skill}
-                </li>
+                </Reveal>
               ))}
             </ul>
-          </Reveal>
+          </div>
         ))}
       </div>
     </Section>

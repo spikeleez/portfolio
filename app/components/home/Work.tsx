@@ -3,10 +3,12 @@ import { useMemo, useState } from "react";
 import ProjectCard from "~/components/projects/ProjectCard";
 import Button from "~/components/ui/Button";
 import Icon, { type IconName } from "~/components/ui/Icon";
+import Reveal from "~/components/ui/Reveal";
 import Section from "~/components/ui/Section";
+import Tilt from "~/components/ui/Tilt";
 import { categoryIcons } from "~/lib/content/project-icons";
 import { PROJECT_CATEGORIES, type Project, type ProjectCategory } from "~/lib/content/project-schema";
-import { TRANSITION } from "~/lib/motion";
+import { SPRING, TRANSITION } from "~/lib/motion";
 
 interface WorkProps {
   projects: Project[];
@@ -15,6 +17,7 @@ interface WorkProps {
 type Filter = ProjectCategory | "all";
 
 const MAX_CARDS = 6;
+const CARDS_PER_ROW = 3;
 
 export default function Work({ projects }: WorkProps) {
   const [filter, setFilter] = useState<Filter>("all");
@@ -54,7 +57,7 @@ export default function Work({ projects }: WorkProps) {
             onClick={() => setFilter(id)}
           >
             {filter === id && (
-              <motion.span layoutId="filter-active" className="filter-active" transition={TRANSITION.base} />
+              <motion.span layoutId="filter-active" className="filter-active" transition={SPRING} />
             )}
             <Icon name={icon} size={18} />
             {label}
@@ -65,16 +68,20 @@ export default function Work({ projects }: WorkProps) {
 
       <ul className="card-grid relative">
         <AnimatePresence mode="popLayout" initial={false}>
-          {visible.map((project) => (
+          {visible.map((project, index) => (
             <motion.li
               key={project.slug}
               layout
-              initial={{ opacity: 0, scale: 0.96 }}
+              initial={{ opacity: 0, scale: 0.8 }}
               animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.96, transition: TRANSITION.fast }}
-              transition={TRANSITION.base}
+              exit={{ opacity: 0, scale: 0.9, transition: TRANSITION.fast }}
+              transition={SPRING}
             >
-              <ProjectCard project={project} />
+              <Reveal className="h-full" order={index % CARDS_PER_ROW}>
+                <Tilt className="h-full">
+                  <ProjectCard project={project} />
+                </Tilt>
+              </Reveal>
             </motion.li>
           ))}
         </AnimatePresence>

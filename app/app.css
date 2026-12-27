@@ -3,6 +3,7 @@
 @import "@fontsource-variable/jetbrains-mono/index.css";
 @import "./styles/media.css";
 @import "./styles/code.css";
+@import "./styles/motion.css";
 
 @theme {
   --font-sans: "Archivo Variable", "Archivo", "Helvetica Neue", Arial, sans-serif;
@@ -29,6 +30,11 @@
   --shadow-node: 0 1px 0 rgb(255 255 255 / 0.06) inset, 0 12px 28px -12px rgb(0 0 0 / 0.6);
 
   --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: linear(
+    0, 0.009, 0.035 2.1%, 0.141, 0.281 6.7%, 0.723 12.9%, 0.938 16.7%, 1.017, 1.077, 1.121, 1.149 24.3%,
+    1.159, 1.163, 1.161, 1.154 29.9%, 1.129 32.8%, 1.051 39.6%, 1.017 43.1%, 0.991, 0.977 51%, 0.974 53.8%,
+    0.975 57.1%, 0.997 69.8%, 1.003 76.9%, 1.004 83.8%, 1
+  );
 }
 
 @layer base {
@@ -67,6 +73,10 @@
     max-width: 80rem;
     margin-inline: auto;
     padding-inline: clamp(1rem, 4vw, 2.5rem);
+  }
+
+  main {
+    overflow-x: clip;
   }
 
   .section {
@@ -154,7 +164,17 @@
     transition:
       background-color 180ms,
       border-color 180ms,
-      color 180ms;
+      color 180ms,
+      scale 420ms var(--ease-spring);
+  }
+
+  .btn:hover {
+    scale: 1.04;
+  }
+
+  .btn:active {
+    scale: 0.96;
+    transition-duration: 90ms;
   }
 
   .btn-primary {
@@ -186,11 +206,11 @@
   }
 
   .btn-trailing {
-    transition: transform 240ms var(--ease-out-soft);
+    transition: transform 420ms var(--ease-spring);
   }
 
   .btn:hover .btn-trailing {
-    transform: translateX(3px);
+    transform: translateX(5px);
   }
 
   .icon-btn {
@@ -296,23 +316,6 @@
 ::view-transition-group(*) {
   animation-duration: 380ms;
   animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: view()) {
-    .reveal {
-      animation: reveal linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry min(60%, 16rem);
-    }
-  }
-}
-
-@keyframes reveal {
-  from {
-    opacity: 0.2;
-    translate: 0 1.5rem;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -1,6 +1,6 @@
 import MediaGallery from "~/components/media/MediaGallery";
 import CodeBlock from "~/components/projects/CodeBlock";
-import ProjectCard from "~/components/projects/ProjectCard";
+import ProjectGrid from "~/components/projects/ProjectGrid";
 import ProjectDetails from "~/components/projects/ProjectDetails";
 import ProjectLinks from "~/components/projects/ProjectLinks";
 import Button from "~/components/ui/Button";
@@ -113,11 +113,7 @@ export default function ProjectPage({ params }: Route.ComponentProps) {
 
       {related.length > 0 && (
         <Section title="More projects" className="border-t border-line">
-          <div className="card-grid">
-            {related.map((other) => (
-              <ProjectCard key={other.slug} project={other} />
-            ))}
-          </div>
+          <ProjectGrid projects={related} />
         </Section>
       )}
     </>
