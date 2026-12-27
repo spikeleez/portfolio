@@ -3,12 +3,12 @@
   "title": "Tween Motion",
   "category": "plugin",
   "status": "in-development",
+  "summary": "Motion for any UMG widget: states, springs and keyframes, edited in one window with a live preview.",
+  "description": "Tween Motion animates buttons, cards, menus, texts, lists and whole screens in Unreal Engine. You say how a widget looks in each state and how it gets there, and springs keep their speed when they are interrupted.\n\nMotions are made in an editor window with a live preview and a timeline, or in C++. It also has a debugger that shows which widgets are moving while the game runs. The plugin is in beta.",
   "period": "2026",
   "role": "Creator and developer",
   "team": "Spike Plugins",
   "engine": "Unreal Engine 5.9",
-  "summary": "Motion for any UMG widget: states, springs and keyframes, edited in one window with a live preview.",
-  "description": "Tween Motion animates buttons, cards, menus, texts, lists and whole screens in Unreal Engine. You say how a widget looks in each state and how it gets there, and springs keep their speed when they are interrupted.\n\nMotions are made in an editor window with a live preview and a timeline, or in C++. It also has a debugger that shows which widgets are moving while the game runs. The plugin is in beta.",
   "languages": [
     "C++",
     "Blueprints"
@@ -33,6 +33,12 @@
     "alt": "Title screen example made with Tween Motion"
   },
   "media": [
+    {
+      "type": "video",
+      "src": "media/projects/tween-motion/tweenmotion-fab-short-1080p60-6cc382f8.mp4",
+      "alt": "",
+      "caption": ""
+    },
     {
       "type": "image",
       "src": "media/projects/tween-motion/window-edit.webp",
