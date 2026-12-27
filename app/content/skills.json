@@ -5,10 +5,10 @@
     "skills": [
       "C++",
       "Blueprints",
-      "TypeScript",
-      "Rust",
       "C#",
-      "GML"
+      "GML",
+      "TypeScript",
+      "Rust"
     ]
   },
   {
@@ -28,7 +28,6 @@
     "skills": [
       "Replication",
       "Client prediction",
-      "Dedicated servers",
       "Local co-op"
     ]
   },
