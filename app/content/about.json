@@ -1,0 +1,8 @@
+{
+  "title": "Six years in Unreal, two of them shipping games.",
+  "paragraphs": [
+    "I started exploring Unreal Engine in 2018, drawn to Blueprints as a creative outlet. In 2020 I decided to make it my career and went deep into the architecture of gameplay systems.",
+    "Learning C++ and the Gameplay Ability System in 2023 was the turning point: GAS became the foundation of my technical toolkit.",
+    "In 2024 I joined a professional studio to build enemy AI, boss encounters and combat for an Action RPG, with data-driven tools that let designers iterate on their own. Nicktoons & The Dice of Destiny shipped in 2025."
+  ]
+}

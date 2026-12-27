@@ -1,0 +1,6 @@
+[
+  { "title": "Core", "icon": "code", "skills": ["C++", "Blueprints", "Unreal Engine 5"] },
+  { "title": "Gameplay systems", "icon": "gameplay", "skills": ["Gameplay Ability System", "Modular Gameplay", "Game Features", "Behavior Trees", "Environment Query System"] },
+  { "title": "Networking", "icon": "network", "skills": ["Replication", "Client-side prediction", "Dedicated servers", "Local multiplayer"] },
+  { "title": "Tools and pipeline", "icon": "tools", "skills": ["Git", "GitHub", "SVN", "Optimization", "Designer tooling"] }
+]

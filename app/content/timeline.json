@@ -1,0 +1,8 @@
+[
+  { "year": "2018", "title": "First contact", "description": "Discovered Unreal Engine as a hobby and learned the fundamentals through Blueprints." },
+  { "year": "2020", "title": "Career decision", "description": "Chose to pursue Unreal Engine professionally, focused on gameplay systems and game architecture." },
+  { "year": "2022", "title": "Multiplayer and AI", "description": "Studied multiplayer networking and Behavior Trees, and took the first steps in C++." },
+  { "year": "2023", "title": "C++ and GAS", "description": "Went deep into C++ and the Gameplay Ability System." },
+  { "year": "2024", "title": "Professional studio", "description": "Joined a studio to build enemy AI, bosses and designer tools for an Action RPG." },
+  { "year": "2025", "title": "First shipped title", "description": "Nicktoons & The Dice of Destiny launched on PlayStation, Xbox, Nintendo Switch and PC." }
+]
