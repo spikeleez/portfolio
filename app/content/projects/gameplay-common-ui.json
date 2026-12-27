@@ -1,0 +1,47 @@
+{
+  "slug": "gameplay-common-ui",
+  "title": "Gameplay Common UI",
+  "category": "plugin",
+  "summary": "Modular, cross-platform UI framework for Unreal Engine, available on Fab.",
+  "description": "A plug-and-play toolkit for creating interactive widgets for your games.",
+  "status": "released",
+  "period": "",
+  "role": "Author",
+  "team": "",
+  "engine": "Unreal Engine 5",
+  "languages": [
+    "C++",
+    "Blueprints"
+  ],
+  "technologies": [
+    "Common UI",
+    "UMG"
+  ],
+  "platforms": [],
+  "features": [
+    "Written in C++",
+    "Simple and modular async Blueprint tasks",
+    "Flexible UI integration"
+  ],
+  "media": [],
+  "links": [
+    {
+      "kind": "store",
+      "label": "View on Fab",
+      "url": "https://www.fab.com/listings/57409a78-7021-4d09-8b92-9d0fae94e4a5"
+    },
+    {
+      "kind": "docs",
+      "label": "Documentation",
+      "url": "https://spikes-organization.gitbook.io/gameplay-common-ui"
+    }
+  ],
+  "codeSnippets": [],
+  "featured": true,
+  "draft": false,
+  "order": 20,
+  "cover": {
+    "src": "images/gameplay-common-ui.jpg",
+    "alt": "Gameplay Common UI plugin banner"
+  }
+}

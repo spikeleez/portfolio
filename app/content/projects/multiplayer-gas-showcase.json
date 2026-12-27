@@ -1,0 +1,51 @@
+{
+  "slug": "multiplayer-gas-showcase",
+  "title": "Multiplayer GAS Showcase",
+  "category": "project",
+  "summary": "Gameplay Ability System running over the network, with prediction and replicated attributes.",
+  "description": "Personal project demonstrating the full integration of the Gameplay Ability System with multiplayer networking. Includes ability replication, client-side prediction, synchronized gameplay tags, and replicated attribute sets.",
+  "status": "archived",
+  "period": "",
+  "role": "Solo developer",
+  "team": "",
+  "engine": "Unreal Engine 5",
+  "languages": [
+    "C++",
+    "Blueprints"
+  ],
+  "technologies": [
+    "Gameplay Ability System",
+    "Replication",
+    "AI"
+  ],
+  "platforms": [],
+  "features": [
+    "Client-side prediction for abilities",
+    "Optimized attribute replication",
+    "Synchronized Gameplay Tags",
+    "Modular ability system architecture"
+  ],
+  "media": [
+    {
+      "type": "image",
+      "src": "images/GAS.png",
+      "alt": "Gameplay Ability System illustration",
+      "caption": ""
+    }
+  ],
+  "links": [
+    {
+      "kind": "github",
+      "label": "Source code",
+      "url": "https://github.com/spikeleez/gas-aura-ue5"
+    }
+  ],
+  "codeSnippets": [],
+  "featured": true,
+  "draft": false,
+  "order": 30,
+  "cover": {
+    "src": "images/projeto_02.jpg",
+    "alt": "Top-down combat scene with a mage casting fire at goblins"
+  }
+}

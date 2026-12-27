@@ -1,0 +1,10 @@
+{
+  "name": "Cauã Mattos",
+  "role": "Gameplay Programmer",
+  "tagline": "I build gameplay systems in Unreal Engine 5 with C++, from combat and AI to multiplayer.",
+  "description": "Cauã Mattos, Unreal Engine 5 gameplay programmer working with C++, GAS and multiplayer.",
+  "socials": [
+    { "kind": "linkedin", "label": "LinkedIn", "url": "https://linkedin.com/in/cauamattos" },
+    { "kind": "github", "label": "GitHub", "url": "https://github.com/spikeleez" }
+  ]
+}

@@ -1,33 +1,33 @@
-import ParticleBackground from "~/components/ParticleBackground";
-import Navbar from "~/components/Navbar";
-import Hero from "~/components/Hero";
-import About from "~/components/About";
-import Timeline from "~/components/Timeline";
-import Skills from "~/components/Skills";
-import Projects from "~/components/Projects";
-import Fab from "~/components/Fab";
-import Footer from "~/components/Footer";
-import { projects } from "~/data/projects";
-import { fabProducts } from "~/data/fab";
+import ProjectCard from "~/components/projects/ProjectCard";
+import Button from "~/components/ui/Button";
+import Section from "~/components/ui/Section";
+import { getFeaturedProjects } from "~/lib/content/projects";
+import { site } from "~/lib/content/site";
+import { pageMeta } from "~/lib/meta";
+
+export const meta = () => pageMeta();
 
 export default function Home() {
   return (
-    <div className="relative min-h-screen">
-      <ParticleBackground />
-      <Navbar />
-
-      <main className="relative z-10">
-        <Hero />
-        <About />
-        <Timeline />
-        <Skills />
-        <Projects projects={projects} />
-        <Fab products={fabProducts} />
-      </main>
-
-      <div className="relative z-10">
-        <Footer />
-      </div>
-    </div>
+    <>
+      <section className="section">
+        <div className="container-page">
+          <h1 className="heading-xl">{site.name}</h1>
+          <p className="mt-6 max-w-xl text-xl text-ink-muted">{site.tagline}</p>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <Button to="/projects" variant="primary" trailingIcon="arrow-right">
+              See projects
+            </Button>
+          </div>
+        </div>
+      </section>
+      <Section title="Selected work">
+        <div className="card-grid">
+          {getFeaturedProjects().map((project) => (
+            <ProjectCard key={project.slug} project={project} />
+          ))}
+        </div>
+      </Section>
+    </>
   );
 }

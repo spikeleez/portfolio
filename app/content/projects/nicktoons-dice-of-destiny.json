@@ -1,0 +1,54 @@
+{
+  "slug": "nicktoons-dice-of-destiny",
+  "title": "Nicktoons & The Dice of Destiny",
+  "category": "game",
+  "summary": "Action RPG shipped on PlayStation, Xbox, Nintendo Switch and PC, with GAS-driven combat and local co-op.",
+  "description": "Professional title where I acted as a Gameplay Programmer, developing combat systems for enemies and bosses using the Gameplay Ability System (GAS) and C++. I was responsible for balancing the combat gameplay and creating data-driven tools that allowed Game Designers to iterate on combat dynamics independently.",
+  "status": "released",
+  "period": "2024 – 2025",
+  "role": "Gameplay Programmer",
+  "team": "",
+  "engine": "Unreal Engine 5",
+  "languages": [
+    "C++",
+    "Blueprints"
+  ],
+  "technologies": [
+    "Gameplay Ability System",
+    "Behavior Trees",
+    "Local Multiplayer"
+  ],
+  "platforms": [
+    "ps5",
+    "ps4",
+    "xbox-series",
+    "xbox-one",
+    "switch-2",
+    "switch",
+    "pc"
+  ],
+  "features": [
+    "Enemy ability system built on GAS",
+    "Boss encounters with complex mechanics",
+    "Data-driven tools for Game Designers",
+    "Local co-op multiplayer"
+  ],
+  "media": [
+    {
+      "type": "video",
+      "src": "https://www.youtube.com/watch?v=v1CZ2Xyrda0",
+      "poster": "images/dice-thumb.jpg",
+      "alt": "",
+      "caption": "Official trailer"
+    }
+  ],
+  "links": [],
+  "codeSnippets": [],
+  "featured": true,
+  "draft": false,
+  "order": 10,
+  "cover": {
+    "src": "images/dice-thumb.jpg",
+    "alt": "Key art of Nicktoons & The Dice of Destiny"
+  }
+}

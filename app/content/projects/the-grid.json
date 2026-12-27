@@ -1,0 +1,36 @@
+{
+  "slug": "the-grid",
+  "title": "The Grid",
+  "category": "game",
+  "summary": "Small Blueprint-only shooter built to study inventory, weapon and interaction systems.",
+  "description": "Features a simple inventory, weapon, consumable, and interaction system. Created for study and 100% in Blueprints.",
+  "status": "archived",
+  "period": "",
+  "role": "Solo developer",
+  "team": "",
+  "engine": "Unreal Engine 5",
+  "languages": [
+    "Blueprints"
+  ],
+  "technologies": [
+    "Inventory",
+    "Gameplay Systems"
+  ],
+  "platforms": [],
+  "features": [
+    "Custom inventory system",
+    "Custom interaction system",
+    "Consumables system",
+    "Custom weapon system"
+  ],
+  "media": [],
+  "links": [],
+  "codeSnippets": [],
+  "featured": false,
+  "draft": false,
+  "order": 50,
+  "cover": {
+    "src": "images/projeto_03.png",
+    "alt": "Row of floating weapons lit by colored spotlights"
+  }
+}
