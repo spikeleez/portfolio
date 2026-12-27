@@ -11,9 +11,9 @@ export default function SplineMotif({ random }: MotifProps) {
   const start = { x: 120, y: 236 };
   const middle = { x: 330, y: 190 };
   const end = { x: 545, y: 150 };
-  const track = `M-60,320 C20,320 60,290 ${start.x},${start.y} C190,${start.y - rise * 2} 260,${rise} ${middle.x},${middle.y} C400,320 470,320 ${end.x},${end.y} C580,70 640,40 720,40`;
+  const track = `M-60,320 C20,340 ${start.x - 35},${start.y + rise} ${start.x},${start.y} C190,${start.y - rise * 2} 260,${rise} ${middle.x},${middle.y} C400,320 470,320 ${end.x},${end.y} C580,70 640,40 720,40`;
   const handles = [
-    { point: start, x: 190 - start.x, y: -rise * 0.9 },
+    { point: start, x: 35, y: -rise },
     { point: middle, x: 40, y: 72 },
     { point: end, x: 24, y: -54 },
   ];

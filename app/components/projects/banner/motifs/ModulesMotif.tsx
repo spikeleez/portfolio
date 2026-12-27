@@ -55,7 +55,7 @@ export default function ModulesMotif({ random }: MotifProps) {
               <path d={`M${SIZE},0 L0,${HALF_HEIGHT} V${HALF_HEIGHT + 56} L${SIZE},56 Z`} fill={base} />
               <path d={`M${SIZE},0 L0,${HALF_HEIGHT} V${HALF_HEIGHT + 56} L${SIZE},56 Z`} fill="#000" fillOpacity={0.35} />
               <path d={topFace} fill={isHighlighted ? spark : bright} />
-              <ellipse rx={20} ry={10} fill={isHighlighted ? ink : base} />
+              <ellipse rx={20} ry={10} fill={base} />
               <ellipse cy={-7} rx={20} ry={10} fill={ink} />
             </g>
           </g>
