@@ -25,9 +25,9 @@ export class SignInError extends Error {
  */
 export async function openSession(
   token: string,
-  location: RepositoryLocation,
+  location: RepositoryLocation & { apiRoot: string },
 ): Promise<AdminSession> {
-  const client = new GitHubClient(token);
+  const client = new GitHubClient(token, location.apiRoot);
   const repository = new ContentRepository(client, location);
 
   const { login } = await client.json<{ login: string }>("/user").catch((error: unknown) => {

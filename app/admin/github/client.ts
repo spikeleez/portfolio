@@ -1,4 +1,3 @@
-const API_ROOT = "https://api.github.com";
 const API_VERSION = "2022-11-28";
 
 export class GitHubError extends Error {
@@ -19,9 +18,11 @@ interface RequestOptions {
 
 export class GitHubClient {
   readonly #token: string;
+  readonly #apiRoot: string;
 
-  constructor(token: string) {
+  constructor(token: string, apiRoot: string) {
     this.#token = token;
+    this.#apiRoot = apiRoot;
   }
 
   async json<T>(path: string, options: RequestOptions = {}): Promise<T> {
@@ -34,13 +35,8 @@ export class GitHubClient {
     return response.text();
   }
 
-  async blob(path: string): Promise<Blob> {
-    const response = await this.#send(path, "application/vnd.github.raw+json", {});
-    return response.blob();
-  }
-
   async #send(path: string, accept: string, options: RequestOptions): Promise<Response> {
-    const response = await fetch(`${API_ROOT}${path}`, {
+    const response = await fetch(`${this.#apiRoot}${path}`, {
       method: options.method ?? "GET",
       cache: "no-store",
       signal: options.signal,

@@ -6,4 +6,5 @@ export default [
     route("projects", "routes/projects.tsx"),
     route("projects/:slug", "routes/project.tsx"),
   ]),
+  route("admin", "routes/admin.tsx"),
 ] satisfies RouteConfig;

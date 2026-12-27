@@ -2,6 +2,7 @@ export const adminConfig = {
   owner: import.meta.env.VITE_CONTENT_OWNER || "spikeleez",
   repo: import.meta.env.VITE_CONTENT_REPO || "portfolio",
   branch: import.meta.env.VITE_CONTENT_BRANCH || "master",
+  apiRoot: import.meta.env.VITE_GITHUB_API || "https://api.github.com",
 } as const;
 
 const TOKEN_LIFETIME_DAYS = 366;

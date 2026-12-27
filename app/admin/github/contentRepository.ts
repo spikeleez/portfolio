@@ -54,17 +54,14 @@ export class ContentRepository {
     this.#location = location;
   }
 
-  async snapshot(): Promise<RepositorySnapshot> {
-    const { commitSha, treeSha } = await this.#head();
-    return { commitSha, files: await this.#listFiles(treeSha) };
+  /** Reads the branch head, or a known commit when the branch may still be served stale. */
+  async snapshot(knownCommitSha?: string): Promise<RepositorySnapshot> {
+    const commitSha = knownCommitSha ?? (await this.#headSha());
+    return { commitSha, files: await this.#listFiles(await this.#treeSha(commitSha)) };
   }
 
   readText(sha: string): Promise<string> {
     return this.#client.text(this.#path(`/git/blobs/${sha}`));
-  }
-
-  readBlob(sha: string): Promise<Blob> {
-    return this.#client.blob(this.#path(`/git/blobs/${sha}`));
   }
 
   /** Writes every change in a single commit, so the site is never published half updated. */
@@ -75,9 +72,10 @@ export class ContentRepository {
     }
 
     for (let attempt = 1; ; attempt++) {
-      const { commitSha, treeSha } = await this.#head();
+      const commitSha = await this.#headSha();
+      const treeSha = await this.#treeSha(commitSha);
       const files = await this.#listFiles(treeSha);
-      assertUnchanged(files, changes.expected);
+      assertUnchanged(files, changes.expected, uploaded);
 
       const removed = changes.deletes
         .filter((path) => files.has(path))
@@ -117,14 +115,18 @@ export class ContentRepository {
     return blob.sha;
   }
 
-  async #head(): Promise<{ commitSha: string; treeSha: string }> {
+  async #headSha(): Promise<string> {
     const ref = await this.#client.json<{ object: { sha: string } }>(
       this.#path(`/git/ref/heads/${this.#location.branch}`),
     );
+    return ref.object.sha;
+  }
+
+  async #treeSha(commitSha: string): Promise<string> {
     const commit = await this.#client.json<{ tree: { sha: string } }>(
-      this.#path(`/git/commits/${ref.object.sha}`),
+      this.#path(`/git/commits/${commitSha}`),
     );
-    return { commitSha: ref.object.sha, treeSha: commit.tree.sha };
+    return commit.tree.sha;
   }
 
   async #listFiles(treeSha: string): Promise<Map<string, RepositoryFile>> {
@@ -146,12 +148,17 @@ export class ContentRepository {
   }
 }
 
+/** A file that already holds the new content is a retry of a save whose response was lost. */
 function assertUnchanged(
   files: Map<string, RepositoryFile>,
   expected: Record<string, string | null>,
+  uploaded: TreeEntry[],
 ): void {
-  for (const [path, sha] of Object.entries(expected)) {
-    if ((files.get(path)?.sha ?? null) !== sha) throw new ContentConflictError(path);
+  for (const [path, expectedSha] of Object.entries(expected)) {
+    const currentSha = files.get(path)?.sha ?? null;
+    const isAlreadySaved =
+      currentSha !== null && uploaded.some((entry) => entry.path === path && entry.sha === currentSha);
+    if (currentSha !== expectedSha && !isAlreadySaved) throw new ContentConflictError(path);
   }
 }
 
