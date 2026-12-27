@@ -32,7 +32,29 @@
     "src": "media/projects/infection/cover.webp",
     "alt": "Infection logo over a dark background with sound waves"
   },
-  "media": [],
+  "media": [
+    {
+      "type": "video",
+      "src": "media/projects/infection/gameplay.mp4",
+      "poster": "media/projects/infection/gameplay.webp",
+      "alt": "First-person view of a player shooting enemies that close in, opening doors with points and reloading",
+      "caption": "Enemies, doors bought with points and weapons, in a test level"
+    },
+    {
+      "type": "video",
+      "src": "media/projects/infection/weapons.mp4",
+      "poster": "media/projects/infection/weapons.webp",
+      "alt": "A rifle and a pistol hitting orange dummies, with damage numbers and health bars",
+      "caption": "Weapons and damage feedback on training dummies"
+    },
+    {
+      "type": "video",
+      "src": "media/projects/infection/editor-tools.mp4",
+      "poster": "media/projects/infection/editor-tools.webp",
+      "alt": "Unreal Editor windows changing the crosshair color live and editing the parts of a rifle",
+      "caption": "Crosshair and equipment editors inside Unreal"
+    }
+  ],
   "links": [],
   "codeSnippets": [],
   "featured": true,
