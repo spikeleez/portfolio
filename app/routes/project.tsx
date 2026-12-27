@@ -54,7 +54,7 @@ export default function ProjectPage({ params }: Route.ComponentProps) {
 
         <header className="mt-4 mb-8 grid gap-6 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end">
           <div className="max-w-3xl">
-            <h1 className="heading-lg">{title}</h1>
+            <h1 className="heading-lg wrap-anywhere">{title}</h1>
             <p className="mt-4 text-lg text-ink-muted">{summary}</p>
           </div>
           <ProjectLinks links={links} />
