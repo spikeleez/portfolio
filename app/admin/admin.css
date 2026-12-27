@@ -1,0 +1,124 @@
+@layer components {
+  .admin-field {
+    display: grid;
+    gap: 0.375rem;
+    align-content: start;
+    min-width: 0;
+  }
+
+  .admin-label {
+    font-weight: 620;
+  }
+
+  .admin-hint {
+    color: var(--color-ink-muted);
+    font-size: 0.9375rem;
+  }
+
+  .admin-error {
+    color: #ff9d8c;
+    font-size: 0.9375rem;
+  }
+
+  .admin-input {
+    width: 100%;
+    min-height: 2.75rem;
+    padding: 0.5rem 0.75rem;
+    border: 1px solid var(--color-ink-faint);
+    border-radius: var(--radius-control);
+    background: var(--color-ground-deep);
+    color: var(--color-ink);
+  }
+
+  .admin-input[aria-invalid="true"] {
+    border-color: #ff9d8c;
+  }
+
+  .admin-input:disabled {
+    color: var(--color-ink-muted);
+  }
+
+  select.admin-input option {
+    background: var(--color-ground-deep);
+  }
+
+  .admin-panel {
+    display: grid;
+    gap: 1.25rem;
+    min-width: 0;
+    padding: clamp(1rem, 3vw, 1.75rem);
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-node);
+    background: var(--color-surface);
+  }
+
+  .admin-item {
+    display: grid;
+    gap: 1rem;
+    min-width: 0;
+    padding: 1rem;
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-control);
+    background: var(--color-ground);
+  }
+
+  .admin-check {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    min-height: 2.75rem;
+    padding-block: 0.5rem;
+    cursor: pointer;
+  }
+
+  .admin-check input {
+    flex-shrink: 0;
+    width: 1.25rem;
+    height: 1.25rem;
+    margin-top: 0.2rem;
+    accent-color: var(--color-event);
+  }
+
+  .admin-drop {
+    display: grid;
+    justify-items: center;
+    gap: 0.75rem;
+    padding: 1.5rem 1rem;
+    border: 1px dashed var(--color-ink-faint);
+    border-radius: var(--radius-control);
+    text-align: center;
+  }
+
+  .admin-drop[data-active="true"] {
+    border-color: var(--color-focus);
+    background: var(--color-surface-raised);
+  }
+
+  .admin-savebar {
+    position: sticky;
+    bottom: 0;
+    z-index: 20;
+    border-top: 1px solid var(--color-line);
+    background: var(--color-ground-deep);
+  }
+
+  .admin-dialog {
+    width: min(30rem, calc(100vw - 2rem));
+    margin: auto;
+    padding: 1.5rem;
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-node);
+    background: var(--color-surface);
+    color: var(--color-ink);
+  }
+
+  .admin-dialog::backdrop {
+    background: rgb(0 0 0 / 0.65);
+  }
+
+  .btn:disabled,
+  .icon-btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+}

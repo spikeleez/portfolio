@@ -7,4 +7,5 @@ export default [
     route("projects/:slug", "routes/project.tsx"),
     route("*", "routes/not-found.tsx"),
   ]),
+  route("admin", "routes/admin.tsx"),
 ] satisfies RouteConfig;
