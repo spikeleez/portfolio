@@ -1,33 +1,29 @@
-import ProjectCard from "~/components/projects/ProjectCard";
-import Button from "~/components/ui/Button";
-import Section from "~/components/ui/Section";
-import { getFeaturedProjects } from "~/lib/content/projects";
-import { site } from "~/lib/content/site";
+import About from "~/components/home/About";
+import Contact from "~/components/home/Contact";
+import Hero from "~/components/home/Hero";
+import Journey from "~/components/home/Journey";
+import Skills from "~/components/home/Skills";
+import Spotlight from "~/components/home/Spotlight";
+import Work from "~/components/home/Work";
+import { getFeaturedProjects, getProjects } from "~/lib/content/projects";
 import { pageMeta } from "~/lib/meta";
+import "~/components/home/home.css";
 
 export const meta = () => pageMeta();
 
 export default function Home() {
+  const featured = getFeaturedProjects();
+  const [spotlight] = featured;
+
   return (
     <>
-      <section className="section">
-        <div className="container-page">
-          <h1 className="heading-xl">{site.name}</h1>
-          <p className="mt-6 max-w-xl text-xl text-ink-muted">{site.tagline}</p>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <Button to="/projects" variant="primary" trailingIcon="arrow-right">
-              See projects
-            </Button>
-          </div>
-        </div>
-      </section>
-      <Section title="Selected work">
-        <div className="card-grid">
-          {getFeaturedProjects().map((project) => (
-            <ProjectCard key={project.slug} project={project} />
-          ))}
-        </div>
-      </Section>
+      <Hero projects={featured} />
+      {spotlight && <Spotlight project={spotlight} />}
+      <Work projects={getProjects()} />
+      <About />
+      <Skills />
+      <Journey />
+      <Contact />
     </>
   );
 }

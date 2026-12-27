@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { Link } from "react-router";
+import AppLink from "./AppLink";
 import Icon, { type IconName } from "./Icon";
 
 interface ButtonProps {
@@ -40,8 +40,8 @@ export default function Button({
   }
 
   return (
-    <Link to={to} viewTransition className={classes}>
+    <AppLink to={to} className={classes}>
       {content}
-    </Link>
+    </AppLink>
   );
 }

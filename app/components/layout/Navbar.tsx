@@ -1,6 +1,7 @@
 import { AnimatePresence, motion } from "framer-motion";
 import { useEffect, useState } from "react";
-import { Link, useLocation } from "react-router";
+import { useLocation } from "react-router";
+import AppLink from "~/components/ui/AppLink";
 import Icon from "~/components/ui/Icon";
 import { site } from "~/lib/content/site";
 import { TRANSITION } from "~/lib/motion";
@@ -37,17 +38,16 @@ export default function Navbar() {
   return (
     <header className="site-header">
       <nav className="container-page flex h-16 items-center gap-6" aria-label="Main">
-        <Link to="/" viewTransition className="flex items-center gap-3 font-semibold">
+        <AppLink to="/" className="flex items-center gap-3 font-semibold">
           <Logo />
           <span>{site.name}</span>
-        </Link>
+        </AppLink>
 
         <ul className="ml-auto hidden items-center gap-1 md:flex">
           {navigation.map((item) => (
             <li key={item.to}>
-              <Link
+              <AppLink
                 to={item.to}
-                viewTransition={!item.to.includes("#")}
                 className="nav-link"
                 aria-current={isActive(item.to) ? "true" : undefined}
               >
@@ -55,7 +55,7 @@ export default function Navbar() {
                 {isActive(item.to) && (
                   <motion.span layoutId="nav-indicator" className="nav-indicator" transition={TRANSITION.base} />
                 )}
-              </Link>
+              </AppLink>
             </li>
           ))}
         </ul>
@@ -94,14 +94,14 @@ export default function Navbar() {
             <ul className="container-page py-3">
               {navigation.map((item) => (
                 <li key={item.to}>
-                  <Link
+                  <AppLink
                     to={item.to}
                     className="flex items-center gap-4 py-3 text-lg font-medium"
                     onClick={() => setIsOpen(false)}
                   >
                     <Icon name={item.icon} size={20} className="text-ink-muted" />
                     {item.label}
-                  </Link>
+                  </AppLink>
                 </li>
               ))}
               {site.socials.map((social) => (
