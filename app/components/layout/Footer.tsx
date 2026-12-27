@@ -1,3 +1,4 @@
+import ExternalLink from "~/components/ui/ExternalLink";
 import Icon from "~/components/ui/Icon";
 import { site } from "~/lib/content/site";
 
@@ -11,9 +12,9 @@ export default function Footer() {
         <ul className="flex items-center gap-1">
           {site.socials.map((social) => (
             <li key={social.url}>
-              <a href={social.url} target="_blank" rel="noopener noreferrer" className="icon-btn">
+              <ExternalLink href={social.url} className="icon-btn">
                 <Icon name={social.kind} size={18} label={social.label} />
-              </a>
+              </ExternalLink>
             </li>
           ))}
         </ul>

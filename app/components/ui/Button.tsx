@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import AppLink from "./AppLink";
+import ExternalLink from "./ExternalLink";
 import Icon, { type IconName } from "./Icon";
 
 interface ButtonProps {
@@ -33,9 +34,9 @@ export default function Button({
 
   if (EXTERNAL_URL.test(to)) {
     return (
-      <a href={to} target="_blank" rel="noopener noreferrer" className={classes}>
+      <ExternalLink href={to} className={classes}>
         {content}
-      </a>
+      </ExternalLink>
     );
   }
 

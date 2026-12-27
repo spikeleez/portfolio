@@ -2,6 +2,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { useEffect, useState } from "react";
 import { useLocation } from "react-router";
 import AppLink from "~/components/ui/AppLink";
+import ExternalLink from "~/components/ui/ExternalLink";
 import Icon from "~/components/ui/Icon";
 import { site } from "~/lib/content/site";
 import { TRANSITION } from "~/lib/motion";
@@ -63,9 +64,9 @@ export default function Navbar() {
         <ul className="hidden items-center gap-1 md:flex">
           {site.socials.map((social) => (
             <li key={social.url}>
-              <a href={social.url} target="_blank" rel="noopener noreferrer" className="icon-btn">
+              <ExternalLink href={social.url} className="icon-btn">
                 <Icon name={social.kind} size={20} label={social.label} />
-              </a>
+              </ExternalLink>
             </li>
           ))}
         </ul>
@@ -106,15 +107,13 @@ export default function Navbar() {
               ))}
               {site.socials.map((social) => (
                 <li key={social.url}>
-                  <a
+                  <ExternalLink
                     href={social.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
                     className="flex items-center gap-4 py-3 text-lg font-medium"
                   >
                     <Icon name={social.kind} size={20} className="text-ink-muted" />
                     {social.label}
-                  </a>
+                  </ExternalLink>
                 </li>
               ))}
             </ul>
