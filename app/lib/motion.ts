@@ -14,6 +14,8 @@ export const TRANSITION: Record<keyof typeof DURATION, Transition> = {
   slow: { duration: DURATION.slow, ease: EASE_OUT },
 };
 
+export const SPRING: Transition = { type: "spring", stiffness: 380, damping: 26 };
+
 /** Shared name that morphs a project cover from its card into its page. */
 export function coverTransitionName(slug: string): string {
   return `cover-${slug}`;

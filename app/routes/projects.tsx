@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useSearchParams, type NavigateOptions } from "react-router";
-import ProjectCard from "~/components/projects/ProjectCard";
+import ProjectGrid from "~/components/projects/ProjectGrid";
 import ProjectFilters from "~/components/projects/ProjectFilters";
 import Icon from "~/components/ui/Icon";
 import { useHydrated } from "~/hooks/useHydrated";
@@ -72,11 +72,7 @@ export default function Projects() {
               <Icon name={categoryIcons[group.id]} size={28} className="text-ink-muted" />
               {group.label}
             </h2>
-            <div className="card-grid">
-              {group.projects.map((project) => (
-                <ProjectCard key={project.slug} project={project} />
-              ))}
-            </div>
+            <ProjectGrid projects={group.projects} />
           </section>
         ))}
 

@@ -1,6 +1,7 @@
 import MediaGallery from "~/components/media/MediaGallery";
+import ProjectBanner from "~/components/projects/banner/ProjectBanner";
 import CodeBlock from "~/components/projects/CodeBlock";
-import ProjectCard from "~/components/projects/ProjectCard";
+import ProjectGrid from "~/components/projects/ProjectGrid";
 import ProjectDetails from "~/components/projects/ProjectDetails";
 import ProjectLinks from "~/components/projects/ProjectLinks";
 import Button from "~/components/ui/Button";
@@ -40,6 +41,7 @@ export default function ProjectPage({ params }: Route.ComponentProps) {
   if (!project) return <ProjectNotFound />;
 
   const { slug, title, summary, description, features, codeSnippets, links, cover } = project;
+  const galleryItems = getGalleryItems(project);
   const paragraphs = description.split(/\n{2,}/).filter(Boolean);
   const related = getRelatedProjects(project, getProjects(), RELATED_LIMIT);
 
@@ -52,20 +54,26 @@ export default function ProjectPage({ params }: Route.ComponentProps) {
 
         <header className="mt-4 mb-8 grid gap-6 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end">
           <div className="max-w-3xl">
-            <h1 className="heading-lg">{title}</h1>
+            <h1 className="heading-lg wrap-anywhere">{title}</h1>
             <p className="mt-4 text-lg text-ink-muted">{summary}</p>
           </div>
           <ProjectLinks links={links} />
         </header>
 
         <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-x-10 gap-y-12 lg:grid-cols-[minmax(0,1fr)_21rem]">
-          <MediaGallery
-            key={slug}
-            items={getGalleryItems(project)}
-            title={title}
-            cover={cover}
-            transitionName={coverTransitionName(slug)}
-          />
+          {galleryItems.length > 0 ? (
+            <MediaGallery
+              key={slug}
+              items={galleryItems}
+              title={title}
+              cover={cover}
+              transitionName={coverTransitionName(slug)}
+            />
+          ) : (
+            <div className="media-frame" style={{ viewTransitionName: coverTransitionName(slug) }}>
+              <ProjectBanner project={project} />
+            </div>
+          )}
 
           <aside className="lg:sticky lg:top-24 lg:row-span-2">
             <ProjectDetails project={project} />
@@ -113,11 +121,7 @@ export default function ProjectPage({ params }: Route.ComponentProps) {
 
       {related.length > 0 && (
         <Section title="More projects" className="border-t border-line">
-          <div className="card-grid">
-            {related.map((other) => (
-              <ProjectCard key={other.slug} project={other} />
-            ))}
-          </div>
+          <ProjectGrid projects={related} />
         </Section>
       )}
     </>

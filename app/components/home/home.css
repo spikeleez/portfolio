@@ -1,5 +1,7 @@
 @layer components {
   .hero {
+    position: relative;
+    isolation: isolate;
     --pin-0: #6cb8ff;
     --pin-1: #7fd18b;
     --pin-2: #f3c14b;
@@ -7,6 +9,13 @@
 
     overflow: clip;
     border-bottom: 1px solid var(--color-line);
+  }
+
+  .hero::before {
+    content: "";
+    position: absolute;
+    inset: -8rem 0;
+    z-index: -1;
     background:
       linear-gradient(#0d0e10 1px, transparent 1px) 0 0 / 8rem 8rem,
       linear-gradient(90deg, #0d0e10 1px, transparent 1px) 0 0 / 8rem 8rem,
@@ -65,12 +74,16 @@
       stroke-width 180ms;
   }
 
-  .hero-graph[data-active] .hero-wire:not([data-highlighted]) {
+  .hero-wire[data-dimmed] {
     opacity: 0.15;
   }
 
   .hero-wire[data-highlighted] {
     stroke-width: 4;
+  }
+
+  .hero-wire-pulse {
+    display: none;
   }
 
   .hero-skills,
@@ -195,9 +208,19 @@
   }
 
   .spotlight {
+    position: relative;
+    isolation: isolate;
+    overflow: clip;
     padding-block: clamp(3rem, 7vw, 6rem);
-    background: var(--category-color);
     color: #fff;
+  }
+
+  .spotlight::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--category-color);
   }
 
   .spotlight-platforms {
@@ -378,37 +401,254 @@
   }
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .hero-wire {
+@media screen and (prefers-reduced-motion: no-preference) {
+  .hero-skill,
+  .hero-projects > li {
+    animation: node-in 620ms var(--ease-spring) backwards;
+    animation-delay: calc(var(--order) * 70ms);
+  }
+
+  .hero-projects > li {
+    animation-delay: calc(140ms + var(--order) * 90ms);
+  }
+
+  .hero-copy > :not(h1) {
+    animation: copy-in 520ms var(--ease-out-soft) backwards;
+  }
+
+  .hero-copy > :nth-child(3) {
+    animation-delay: 70ms;
+  }
+
+  .hero-copy > :nth-child(4) {
+    animation-delay: 140ms;
+  }
+
+  .hero-wire-line {
     stroke-dasharray: 1;
-    animation: wire-draw 900ms var(--ease-out-soft) both;
+    animation: wire-draw 700ms var(--ease-out-soft) backwards;
+    animation-delay: calc(480ms + var(--order) * 45ms);
+  }
+
+  .hero-wire-pulse {
+    display: inline;
+    stroke: #fff;
+    stroke-width: 5;
+    stroke-dasharray: 0.001 1.2;
+    animation: wire-pulse 2.6s cubic-bezier(0.45, 0, 0.55, 1) infinite backwards;
+    animation-delay: calc(1.3s + var(--order) * 340ms);
+  }
+
+  .hero-graph[data-offscreen] .hero-wire-pulse {
+    display: none;
+  }
+
+  .filter:active {
+    scale: 0.95;
+  }
+
+  .skill {
+    transition:
+      background-color 180ms,
+      translate 420ms var(--ease-spring);
+  }
+
+  .skill:hover {
+    background: var(--color-surface-raised);
+    translate: 0 -4px;
+  }
+
+  .skill > svg {
+    transition: rotate 520ms var(--ease-spring);
+  }
+
+  .skill:hover > svg {
+    rotate: -14deg;
   }
 
   @supports (animation-timeline: view()) {
-    .journey-step::before {
-      animation: wire-grow linear both;
+    .hero::before {
+      animation: grid-drift linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 100vh;
+    }
+
+    .hero-copy {
+      animation: hero-copy-out linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 90vh;
+    }
+
+    .hero-graph {
+      animation: hero-graph-out linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 90vh;
+    }
+
+    .spotlight::before {
+      animation: band-open linear both;
+      animation-timeline: view();
+      animation-range: entry 10% cover 42%;
+    }
+
+    .spotlight-cover {
+      animation: cover-settle linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 48%;
+    }
+
+    .journey-step:not(:last-child)::before {
+      animation: wire-grow-down linear both;
       animation-timeline: view();
       animation-range: entry 60% cover 45%;
     }
+
+    @media (min-width: 64rem) and (min-height: 38rem) {
+      .journey-track {
+        height: calc(100svh + var(--steps) * 16vh);
+        view-timeline: --journey block;
+      }
+
+      .journey-stage {
+        position: sticky;
+        top: 4rem;
+        display: grid;
+        align-items: center;
+        min-height: calc(100svh - 4rem);
+      }
+
+      .journey-step {
+        --start: calc((var(--step) - 0.6) * 90% / var(--steps));
+        --end: calc((var(--step) + 0.4) * 90% / var(--steps));
+      }
+
+      .journey-year,
+      .journey-text,
+      .journey-pin {
+        animation: step-on linear both;
+        animation-timeline: --journey;
+        animation-range: contain var(--start) contain var(--end);
+      }
+
+      .journey-pin {
+        animation-name: pin-on;
+      }
+
+      .journey-step:not(:last-child)::before {
+        animation-name: wire-grow-right;
+        animation-timeline: --journey;
+        animation-range: contain var(--end) contain calc(var(--end) + 90% / var(--steps));
+      }
+    }
+  }
+}
+
+@keyframes node-in {
+  from {
+    opacity: 0;
+    scale: 0.7;
+    translate: 0 1.5rem;
+  }
+}
+
+@keyframes copy-in {
+  from {
+    opacity: 0;
+    translate: 0 1.25rem;
   }
 }
 
 @keyframes wire-draw {
   from {
+    opacity: 0;
     stroke-dashoffset: 1;
   }
 }
 
-@keyframes wire-grow {
+@keyframes wire-pulse {
+  from {
+    opacity: 1;
+    stroke-dashoffset: 0;
+  }
+
+  55% {
+    opacity: 1;
+    stroke-dashoffset: -1;
+  }
+
+  56%,
+  to {
+    opacity: 0;
+    stroke-dashoffset: -1;
+  }
+}
+
+@keyframes grid-drift {
+  to {
+    translate: 0 7rem;
+  }
+}
+
+@keyframes hero-copy-out {
+  to {
+    opacity: 0;
+    translate: 0 9rem;
+  }
+}
+
+@keyframes hero-graph-out {
+  to {
+    scale: 0.9;
+    translate: 0 4rem;
+  }
+}
+
+@keyframes band-open {
+  from {
+    clip-path: inset(12% 14% 12% 14% round 3rem);
+  }
+
+  to {
+    clip-path: inset(0 0 0 0 round 0);
+  }
+}
+
+@keyframes cover-settle {
+  from {
+    transform: perspective(70rem) rotateY(28deg) rotateX(10deg) scale(0.8);
+  }
+
+  to {
+    transform: perspective(70rem) rotateY(0) rotateX(0) scale(1);
+  }
+}
+
+@keyframes wire-grow-down {
+  from {
+    scale: 1 0;
+  }
+}
+
+@keyframes wire-grow-right {
   from {
     scale: 0 1;
   }
 }
 
-@media (max-width: 63.99rem) {
-  @keyframes wire-grow {
-    from {
-      scale: 1 0;
-    }
+@keyframes step-on {
+  from {
+    opacity: 0.45;
+    translate: 0 1.75rem;
+  }
+}
+
+@keyframes pin-on {
+  from {
+    opacity: 0.3;
+    scale: 0.5;
+  }
+
+  60% {
+    scale: 1.7;
   }
 }

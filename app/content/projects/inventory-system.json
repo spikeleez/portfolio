@@ -8,7 +8,7 @@
   "team": "Spike Plugins",
   "engine": "Unreal Engine 5.8",
   "summary": "A multiplayer grid inventory where every item is a real actor in the world.",
-  "description": "The same item goes from the ground to a backpack, to another player and back to the ground, without being recreated. The server decides, and the client predicts, so moving items feels immediate.\n\nItems are data assets built from fragments: a sword, a ration and a backpack differ only in the fragments they list. It was checked on a dedicated server with two clients, 200 ms of latency and packet loss.",
+  "description": "The same item goes from the ground to a backpack, to another player and back to the ground, without being recreated. The server decides, and the client predicts, so moving items feels immediate.\n\nItems are data assets built from fragments: a sword, a ration and a backpack differ only in the fragments they list. It was checked with two clients, 200 ms of latency and packet loss.",
   "languages": [
     "C++",
     "Blueprints"

@@ -1,3 +1,4 @@
+import AnimatedHeading from "~/components/ui/AnimatedHeading";
 import Button from "~/components/ui/Button";
 import type { Project } from "~/lib/content/project-schema";
 import { site } from "~/lib/content/site";
@@ -14,7 +15,9 @@ export default function Hero({ projects }: HeroProps) {
     <section className="hero">
       <div className="hero-layout container-page">
         <div className="hero-copy">
-          <h1 className="heading-xl">{site.name}</h1>
+          <AnimatedHeading as="h1" className="heading-xl">
+            {site.name}
+          </AnimatedHeading>
           <p className="heading-md mt-4 text-ink-muted">{site.role}</p>
           <p className="mt-6 max-w-md text-xl">{site.tagline}</p>
           <div className="mt-8 flex flex-wrap gap-3">
