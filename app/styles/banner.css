@@ -1,0 +1,148 @@
+@layer components {
+  .banner {
+    --banner-bright: color-mix(in oklab, var(--category-color) 58%, #fff);
+    --banner-dim: color-mix(in oklab, var(--category-color) 42%, var(--color-ground-deep));
+
+    display: block;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(
+      120% 120% at var(--banner-light-x) 0%,
+      color-mix(in oklab, var(--category-color) 55%, var(--color-ground-deep)),
+      var(--color-ground-deep) 85%
+    );
+  }
+
+  .banner[data-running="false"] * {
+    animation-play-state: paused;
+  }
+
+  .banner-spin,
+  .banner-spin-reverse {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: banner-spin 40s linear infinite;
+  }
+
+  .banner-spin-reverse {
+    animation-duration: 28s;
+    animation-direction: reverse;
+  }
+
+  .banner-float {
+    animation: banner-float 5s ease-in-out infinite;
+  }
+
+  .banner-pulse {
+    animation: banner-pulse 4s ease-in-out infinite;
+  }
+
+  .banner-glint {
+    opacity: 0;
+    animation: banner-glint 6s ease-in-out infinite;
+  }
+
+  .banner-ping {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: banner-ping 2.4s ease-out infinite;
+  }
+
+  .banner-rise {
+    transform-box: fill-box;
+    transform-origin: bottom;
+    animation: banner-rise 5s ease-in-out infinite;
+  }
+
+  .banner-flow {
+    animation: banner-flow 1.8s linear infinite;
+  }
+
+  .banner-draw {
+    stroke-dasharray: 1;
+    animation: banner-draw 7s ease-in-out infinite;
+  }
+
+  .banner-travel {
+    animation: banner-travel 10s linear infinite;
+  }
+
+  .banner-upright {
+    offset-rotate: 0deg;
+  }
+}
+
+@keyframes banner-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes banner-float {
+  50% {
+    transform: translateY(-9px);
+  }
+}
+
+@keyframes banner-pulse {
+  50% {
+    opacity: 0.3;
+  }
+}
+
+@keyframes banner-glint {
+  0%,
+  30%,
+  100% {
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.75;
+  }
+}
+
+@keyframes banner-ping {
+  from {
+    transform: scale(0.5);
+  }
+  to {
+    transform: scale(1.7);
+    opacity: 0;
+  }
+}
+
+@keyframes banner-rise {
+  50% {
+    transform: scaleY(0.92);
+  }
+}
+
+@keyframes banner-flow {
+  to {
+    stroke-dashoffset: -110;
+  }
+}
+
+@keyframes banner-draw {
+  0% {
+    stroke-dashoffset: 1;
+  }
+  45%,
+  85% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 0;
+  }
+}
+
+@keyframes banner-travel {
+  from {
+    offset-distance: 0%;
+  }
+  to {
+    offset-distance: 100%;
+  }
+}

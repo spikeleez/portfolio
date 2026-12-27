@@ -1,4 +1,5 @@
 import { Link, useViewTransitionState } from "react-router";
+import ProjectBanner from "~/components/projects/banner/ProjectBanner";
 import Icon from "~/components/ui/Icon";
 import { resolveAsset } from "~/lib/assets";
 import { categoryIcons, technologyIcon } from "~/lib/content/project-icons";
@@ -47,9 +48,10 @@ export default function ProjectCard({ project }: ProjectCardProps) {
             className="size-full object-cover transition-transform duration-500 ease-out-soft group-hover:scale-[1.04]"
           />
         ) : (
-          <div className="grid size-full place-items-center text-ink-faint">
-            <Icon name={categoryIcons[category]} size={40} />
-          </div>
+          <ProjectBanner
+            project={project}
+            className="transition-transform duration-500 ease-out-soft group-hover:scale-[1.04]"
+          />
         )}
         {hasVideo && (
           <span className="absolute right-3 bottom-3 flex items-center gap-1.5 rounded-control bg-black/75 px-2.5 py-1 text-sm text-white">
