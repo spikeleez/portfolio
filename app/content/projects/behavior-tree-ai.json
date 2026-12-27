@@ -1,30 +1,30 @@
 {
   "slug": "behavior-tree-ai",
-  "title": "Advanced AI Behavior Trees",
+  "title": "Enemy AI with Behavior Trees and StateTree",
   "category": "project",
-  "status": "archived",
+  "status": "prototype",
   "period": "",
-  "role": "Solo project",
+  "role": "AI programming",
   "team": "",
   "engine": "Unreal Engine 5",
-  "summary": "Enemies that decide with behavior trees and gameplay tags.",
-  "description": "An AI system with custom behavior tree tasks and decorators in C++, connected to the Gameplay Ability System. Enemies read gameplay tags and attributes to choose what to do, so they react to what is happening in the fight.\n\nThe videos were recorded in a test level with the AI debugger on. Archers run on behavior trees, and pikemen run on StateTree. Both use perception and environment queries to find the player and pick a position.",
+  "summary": "Enemies that notice the player, pick a position and attack.",
+  "description": "Enemy AI built two ways in Unreal Engine. Archers run on behavior trees: one for combat and one for when they lose the player, which sends them back home. Pikemen run on StateTree and close in as a group.\n\nBoth use perception to notice the player and environment queries to choose where to go. The videos were recorded in a test level with the AI debugger on.",
   "languages": [
     "C++"
   ],
   "technologies": [
     "Behavior Trees",
     "StateTree",
-    "Gameplay Ability System",
     "EQS",
-    "Gameplay Tags",
-    "AI Perception"
+    "AI Perception",
+    "Gameplay Ability System"
   ],
   "platforms": [],
   "features": [
-    "Custom tasks and decorators in C++",
-    "Decisions based on gameplay tags and attributes",
-    "Positioning with the Environment Query System"
+    "Behavior trees that switch between combat and passive behavior",
+    "StateTree enemies that attack in a group",
+    "Positions scored with the Environment Query System",
+    "Attacks triggered as gameplay abilities"
   ],
   "cover": {
     "src": "media/projects/behavior-tree-ai/cover.webp",
