@@ -62,7 +62,7 @@ export default function ProjectCard({ project }: ProjectCardProps) {
       </div>
 
       <div className="flex grow flex-col gap-3 p-5">
-        <h3 className="heading-sm">{title}</h3>
+        <h3 className="heading-sm wrap-anywhere">{title}</h3>
         <p className="line-clamp-2 text-ink-muted">{summary}</p>
         <ul className="mt-auto flex flex-wrap gap-x-4 gap-y-1 pt-2 text-sm text-ink-muted">
           {stack.map((item) => (
