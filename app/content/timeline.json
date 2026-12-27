@@ -1,8 +1,37 @@
 [
-  { "year": "2018", "title": "First contact", "description": "Discovered Unreal Engine as a hobby and learned the fundamentals through Blueprints." },
-  { "year": "2020", "title": "Career decision", "description": "Chose to pursue Unreal Engine professionally, focused on gameplay systems and game architecture." },
-  { "year": "2022", "title": "Multiplayer and AI", "description": "Studied multiplayer networking and Behavior Trees, and took the first steps in C++." },
-  { "year": "2023", "title": "C++ and GAS", "description": "Went deep into C++ and the Gameplay Ability System." },
-  { "year": "2024", "title": "Professional studio", "description": "Joined a studio to build enemy AI, bosses and designer tools for an Action RPG." },
-  { "year": "2025", "title": "First shipped title", "description": "Nicktoons & The Dice of Destiny launched on PlayStation, Xbox, Nintendo Switch and PC." }
+  {
+    "year": "2018",
+    "title": "First contact",
+    "description": "Found Unreal Engine as a hobby and learned the basics through Blueprints."
+  },
+  {
+    "year": "2020",
+    "title": "A career decision",
+    "description": "Chose to work with Unreal Engine and focused on gameplay systems and game architecture."
+  },
+  {
+    "year": "2022",
+    "title": "Multiplayer and AI",
+    "description": "Studied network replication and behavior trees, and took the first steps in C++."
+  },
+  {
+    "year": "2023",
+    "title": "C++, GAS and GameMaker",
+    "description": "Moved to C++ and the Gameplay Ability System, and published open source systems for GameMaker."
+  },
+  {
+    "year": "2024",
+    "title": "Professional studio",
+    "description": "Joined a studio as a Gameplay Programmer on an action RPG, building enemies, bosses and designer tools."
+  },
+  {
+    "year": "2025",
+    "title": "First released game",
+    "description": "Nicktoons & The Dice of Destiny came out on PlayStation, Xbox, Nintendo Switch and PC."
+  },
+  {
+    "year": "2026",
+    "title": "Layoff Studio and Spike Plugins",
+    "description": "Working on Egg Smash, and released version 3.0 of Gameplay Common UI."
+  }
 ]

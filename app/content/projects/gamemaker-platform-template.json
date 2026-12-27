@@ -1,0 +1,38 @@
+{
+  "slug": "gamemaker-platform-template",
+  "title": "GameMaker Platform Template",
+  "category": "project",
+  "status": "released",
+  "period": "2023",
+  "role": "Solo project",
+  "team": "",
+  "engine": "GameMaker Studio 2",
+  "summary": "An open source starting point for platformers, with a full jump system and gamepad support.",
+  "description": "A template for platform games in GameMaker Studio 2. The jump has variable height, coyote time, buffering, corner correction, wall jumps and double jumps, and characters squash, get knocked back and react to hits.\n\nGamepad support uses the Input library by Juju Adams.",
+  "languages": [
+    "GML"
+  ],
+  "technologies": [
+    "Input library",
+    "Particles"
+  ],
+  "platforms": [],
+  "features": [
+    "Coyote time, jump buffer and corner correction",
+    "Wall jumps and double jumps",
+    "Pixel perfect collision",
+    "Keyboard and gamepad"
+  ],
+  "media": [],
+  "links": [
+    {
+      "kind": "github",
+      "label": "GitHub",
+      "url": "https://github.com/spikeleez/platform-template-gml"
+    }
+  ],
+  "codeSnippets": [],
+  "featured": false,
+  "draft": false,
+  "order": 110
+}

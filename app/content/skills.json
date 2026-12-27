@@ -1,6 +1,46 @@
 [
-  { "title": "Core", "icon": "code", "skills": ["C++", "Blueprints", "Unreal Engine 5"] },
-  { "title": "Gameplay systems", "icon": "gameplay", "skills": ["Gameplay Ability System", "Modular Gameplay", "Game Features", "Behavior Trees", "Environment Query System"] },
-  { "title": "Networking", "icon": "network", "skills": ["Replication", "Client-side prediction", "Dedicated servers", "Local multiplayer"] },
-  { "title": "Tools and pipeline", "icon": "tools", "skills": ["Git", "GitHub", "SVN", "Optimization", "Designer tooling"] }
+  {
+    "title": "Languages",
+    "icon": "code",
+    "skills": [
+      "C++",
+      "Blueprints",
+      "TypeScript",
+      "Rust",
+      "C#",
+      "GML"
+    ]
+  },
+  {
+    "title": "Gameplay",
+    "icon": "gameplay",
+    "skills": [
+      "Gameplay Ability System",
+      "Combat systems",
+      "Behavior Trees and EQS",
+      "Modular gameplay",
+      "Data-driven design"
+    ]
+  },
+  {
+    "title": "Multiplayer",
+    "icon": "network",
+    "skills": [
+      "Replication",
+      "Client prediction",
+      "Dedicated servers",
+      "Local co-op"
+    ]
+  },
+  {
+    "title": "UI and tools",
+    "icon": "tools",
+    "skills": [
+      "CommonUI, UMG and Slate",
+      "Editor tools",
+      "Build automation",
+      "Git and SVN",
+      "Steamworks"
+    ]
+  }
 ]

@@ -1,10 +1,23 @@
 {
   "name": "Cauã Mattos",
   "role": "Gameplay Programmer",
-  "tagline": "I build gameplay systems in Unreal Engine 5 with C++, from combat and AI to multiplayer.",
-  "description": "Cauã Mattos, Unreal Engine 5 gameplay programmer working with C++, GAS and multiplayer.",
+  "tagline": "I build gameplay systems and the tools around them in Unreal Engine.",
+  "description": "Portfolio of Cauã Mattos, Gameplay Programmer in Unreal Engine. C++, Gameplay Ability System, multiplayer, plugins and tools.",
   "socials": [
-    { "kind": "linkedin", "label": "LinkedIn", "url": "https://linkedin.com/in/cauamattos" },
-    { "kind": "github", "label": "GitHub", "url": "https://github.com/spikeleez" }
+    {
+      "kind": "linkedin",
+      "label": "LinkedIn",
+      "url": "https://www.linkedin.com/in/cauamattos"
+    },
+    {
+      "kind": "github",
+      "label": "GitHub",
+      "url": "https://github.com/spikeleez"
+    },
+    {
+      "kind": "store",
+      "label": "Fab",
+      "url": "https://www.fab.com/listings/57409a78-7021-4d09-8b92-9d0fae94e4a5"
+    }
   ]
 }

@@ -2,53 +2,61 @@
   "slug": "nicktoons-dice-of-destiny",
   "title": "Nicktoons & The Dice of Destiny",
   "category": "game",
-  "summary": "Action RPG shipped on PlayStation, Xbox, Nintendo Switch and PC, with GAS-driven combat and local co-op.",
-  "description": "Professional title where I acted as a Gameplay Programmer, developing combat systems for enemies and bosses using the Gameplay Ability System (GAS) and C++. I was responsible for balancing the combat gameplay and creating data-driven tools that allowed Game Designers to iterate on combat dynamics independently.",
   "status": "released",
-  "period": "2024 – 2025",
+  "period": "2025",
   "role": "Gameplay Programmer",
-  "team": "",
-  "engine": "Unreal Engine 5",
+  "team": "Developed by Petit Fabrik and Fair Play Labs, published by GameMill Entertainment",
+  "engine": "Unreal Engine",
+  "summary": "A co-op action RPG released on seven platforms. I built the combat systems for its enemies and bosses.",
+  "description": "Nicktoons & The Dice of Destiny turns Nickelodeon characters into fantasy heroes, in an action RPG for one to four players on the same screen. It came out on September 30, 2025, and reached Nintendo Switch 2 in December.\n\nI worked on it as a Gameplay Programmer. I developed the combat systems for enemies and bosses in C++ with the Gameplay Ability System, tuned how the combat plays, and built data-driven tools that let the game designers change combat on their own.",
   "languages": [
     "C++",
     "Blueprints"
   ],
   "technologies": [
     "Gameplay Ability System",
-    "Behavior Trees",
-    "Local Multiplayer"
+    "Enemy AI",
+    "Local multiplayer",
+    "Data-driven design"
   ],
   "platforms": [
     "ps5",
     "ps4",
     "xbox-series",
     "xbox-one",
-    "switch-2",
     "switch",
+    "switch-2",
     "pc"
   ],
   "features": [
-    "Enemy ability system built on GAS",
-    "Boss encounters with complex mechanics",
-    "Data-driven tools for Game Designers",
-    "Local co-op multiplayer"
+    "Boss fights, including Vicky, Azula, Angelica and Zim",
+    "Enemy abilities built on the Gameplay Ability System",
+    "Wave spawner and object pooling",
+    "Boss and minion balance for one to four players",
+    "Data-driven tools for the design team"
   ],
+  "cover": {
+    "src": "media/projects/nicktoons-dice-of-destiny/cover.webp",
+    "alt": "Key art of Nicktoons & The Dice of Destiny"
+  },
   "media": [
     {
       "type": "video",
       "src": "https://www.youtube.com/watch?v=v1CZ2Xyrda0",
-      "poster": "images/dice-thumb.jpg",
-      "alt": "",
+      "poster": "media/projects/nicktoons-dice-of-destiny/cover.webp",
+      "alt": "Trailer of Nicktoons & The Dice of Destiny",
       "caption": "Official trailer"
     }
   ],
-  "links": [],
+  "links": [
+    {
+      "kind": "store",
+      "label": "Steam",
+      "url": "https://store.steampowered.com/app/3051490"
+    }
+  ],
   "codeSnippets": [],
   "featured": true,
   "draft": false,
-  "order": 10,
-  "cover": {
-    "src": "images/dice-thumb.jpg",
-    "alt": "Key art of Nicktoons & The Dice of Destiny"
-  }
+  "order": 10
 }

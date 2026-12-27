@@ -1,0 +1,35 @@
+{
+  "slug": "project-ember",
+  "title": "Project EMBER",
+  "category": "game",
+  "status": "prototype",
+  "period": "2026",
+  "role": "Solo developer",
+  "team": "",
+  "engine": "GameMaker",
+  "summary": "An incremental game about the life of a star, with waves, relics and bosses.",
+  "description": "Project EMBER is a single-screen incremental game made in GameMaker. The player feeds a star, survives waves, collects relics and buys upgrades that change the next run.\n\nEach system talks to the others through events, and the balance values live in data files instead of code.",
+  "languages": [
+    "GML",
+    "Python"
+  ],
+  "technologies": [
+    "Event-driven architecture",
+    "Data-driven design"
+  ],
+  "platforms": [
+    "pc"
+  ],
+  "features": [
+    "Waves, relics and bosses",
+    "Shop and upgrades",
+    "Balance values in JSON",
+    "Automated build with a smoke test"
+  ],
+  "media": [],
+  "links": [],
+  "codeSnippets": [],
+  "featured": false,
+  "draft": false,
+  "order": 95
+}

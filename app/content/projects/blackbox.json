@@ -1,0 +1,36 @@
+{
+  "slug": "blackbox",
+  "title": "Blackbox",
+  "category": "plugin",
+  "status": "in-development",
+  "period": "2026",
+  "role": "Creator and developer",
+  "team": "Spike Plugins",
+  "engine": "Unreal Engine 5.8",
+  "summary": "Saving and loading for Unreal Engine that is asynchronous, encrypted and hard to corrupt.",
+  "description": "Blackbox saves any struct a game defines. Compression, encryption and disk work run on worker threads, so the game keeps its frame rate, and if a file is damaged the newest valid backup is used.\n\nIt also handles versions, so an old save can be migrated when the game changes.",
+  "languages": [
+    "C++",
+    "Blueprints"
+  ],
+  "technologies": [
+    "Multithreading",
+    "AES-256-GCM",
+    "Compression",
+    "Automated tests"
+  ],
+  "platforms": [],
+  "features": [
+    "Atomic writes with rotating backups",
+    "Authenticated encryption with a key per slot",
+    "Progress for loading screens",
+    "Migrations between versions",
+    "Slot inspector and console commands"
+  ],
+  "media": [],
+  "links": [],
+  "codeSnippets": [],
+  "featured": false,
+  "draft": false,
+  "order": 65
+}
