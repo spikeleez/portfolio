@@ -1,4 +1,4 @@
-import type { ComponentType, SVGProps } from "react";
+import type { IconType } from "react-icons";
 import { FaLinkedinIn, FaVimeoV, FaWindows, FaXbox, FaYoutube } from "react-icons/fa6";
 import {
   LuArchive,
@@ -147,7 +147,7 @@ const icons = {
   xbox: FaXbox,
   youtube: FaYoutube,
   zoom: LuZoomIn,
-} satisfies Record<string, ComponentType<SVGProps<SVGSVGElement>>>;
+} satisfies Record<string, IconType>;
 
 export type IconName = keyof typeof icons;
 
@@ -160,12 +160,11 @@ interface IconProps {
 }
 
 export default function Icon({ name, size = "1em", className = "", label }: IconProps) {
-  const Glyph: ComponentType<SVGProps<SVGSVGElement>> = icons[name];
+  const Glyph: IconType = icons[name];
 
   return (
     <Glyph
-      width={size}
-      height={size}
+      size={size}
       className={`shrink-0 ${className}`}
       role={label ? "img" : undefined}
       aria-label={label}
