@@ -90,7 +90,7 @@
   }
 
   .heading-xl {
-    font-size: clamp(2.75rem, 6.4vw, 5.25rem);
+    font-size: clamp(2.25rem, 1.3rem + 5.2vw, 5.25rem);
   }
 
   .heading-lg {

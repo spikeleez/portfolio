@@ -31,7 +31,7 @@ function prepareForGitHubPages(clientDir: string): void {
 export default {
   ssr: false,
   basename: BASENAME,
-  prerender: () => ["/", "/projects", ...getProjectPaths()],
+  prerender: () => ["/", "/projects", "/admin", ...getProjectPaths()],
   buildEnd: ({ reactRouterConfig }) =>
     prepareForGitHubPages(join(reactRouterConfig.buildDirectory, "client")),
 } satisfies Config;
