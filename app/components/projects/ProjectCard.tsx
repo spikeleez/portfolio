@@ -1,4 +1,4 @@
-import { Link } from "react-router";
+import { Link, useViewTransitionState } from "react-router";
 import Icon from "~/components/ui/Icon";
 import { resolveAsset } from "~/lib/assets";
 import { categoryIcons, technologyIcon } from "~/lib/content/project-icons";
@@ -16,12 +16,14 @@ interface ProjectCardProps {
 
 export default function ProjectCard({ project }: ProjectCardProps) {
   const { slug, title, summary, category, status, cover, media, languages, technologies } = project;
+  const path = `/projects/${slug}`;
+  const isTransitioning = useViewTransitionState(path);
   const hasVideo = media.some((item) => item.type === "video");
   const stack = [...languages, ...technologies].slice(0, 3);
 
   return (
     <Link
-      to={`/projects/${slug}`}
+      to={path}
       viewTransition
       className="node-card group"
       data-category={category}
@@ -34,7 +36,7 @@ export default function ProjectCard({ project }: ProjectCardProps) {
 
       <div
         className="relative aspect-video overflow-hidden bg-ground"
-        style={{ viewTransitionName: coverTransitionName(slug) }}
+        style={{ viewTransitionName: isTransitioning ? coverTransitionName(slug) : undefined }}
       >
         {cover ? (
           <img
