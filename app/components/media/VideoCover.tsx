@@ -11,6 +11,8 @@ interface VideoCoverProps {
 
 export default function VideoCover({ source, title, posters, onPlay }: VideoCoverProps) {
   const providerIcon: IconName = source.kind === "embed" ? source.provider : "video";
+  const badge = source.kind === "embed" ? source.providerLabel : "Play video";
+  const accessibleName = source.kind === "embed" ? `Play video on ${badge}: ${title}` : `${badge}: ${title}`;
   const firstFrame = source.kind === "file" && (
     <video
       src={`${source.fileUrl}#t=0.1`}
@@ -27,7 +29,7 @@ export default function VideoCover({ source, title, posters, onPlay }: VideoCove
     <button
       type="button"
       onClick={onPlay}
-      aria-label={`Play video: ${title}`}
+      aria-label={accessibleName}
       className="group absolute inset-0 -outline-offset-4"
     >
       <FallbackImage
@@ -43,7 +45,7 @@ export default function VideoCover({ source, title, posters, onPlay }: VideoCove
       </span>
       <span className="absolute bottom-3 left-3 flex items-center gap-2 rounded-control bg-black/75 px-3 py-1.5 text-sm text-white">
         <Icon name={providerIcon} size={16} />
-        {source.kind === "embed" ? source.providerLabel : "Play video"}
+        {badge}
       </span>
     </button>
   );
