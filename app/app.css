@@ -34,7 +34,6 @@
 @layer base {
   html {
     color-scheme: dark;
-    scroll-behavior: smooth;
     scroll-padding-top: 5rem;
     scrollbar-color: var(--color-line) var(--color-ground);
   }
@@ -234,6 +233,10 @@
     --category-color: var(--color-function);
   }
 
+  [data-category="tool"] {
+    --category-color: #1b7476;
+  }
+
   .node-card {
     display: flex;
     flex-direction: column;
@@ -281,9 +284,13 @@
   }
 }
 
-::view-transition-old(root),
+::view-transition-old(root) {
+  animation-duration: 110ms;
+}
+
 ::view-transition-new(root) {
   animation-duration: 220ms;
+  animation-delay: 90ms;
 }
 
 ::view-transition-group(*) {
@@ -291,11 +298,24 @@
   animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .reveal {
+      animation: reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry min(60%, 16rem);
+    }
   }
+}
 
+@keyframes reveal {
+  from {
+    opacity: 0.2;
+    translate: 0 1.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
   *,
   ::before,
   ::after {

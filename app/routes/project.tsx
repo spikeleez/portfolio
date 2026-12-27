@@ -16,7 +16,11 @@ const RELATED_LIMIT = 3;
 
 export function meta({ params }: Route.MetaArgs) {
   const project = getProjectBySlug(params.slug);
-  return pageMeta({ title: project?.title ?? "Project not found", description: project?.summary });
+  return pageMeta({
+    title: project?.title ?? "Project not found",
+    description: project?.summary,
+    image: project?.cover?.src,
+  });
 }
 
 function ProjectNotFound() {

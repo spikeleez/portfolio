@@ -1,5 +1,5 @@
 import type { IconType } from "react-icons";
-import { FaLinkedinIn, FaVimeoV, FaWindows, FaXbox, FaYoutube } from "react-icons/fa6";
+import { FaLinkedinIn, FaPlaystation, FaVimeoV, FaWindows, FaXbox, FaYoutube } from "react-icons/fa6";
 import {
   LuArchive,
   LuArrowLeft,
@@ -42,6 +42,7 @@ import {
   LuServer,
   LuSmartphone,
   LuStore,
+  LuSwords,
   LuTag,
   LuTrash2,
   LuUpload,
@@ -63,12 +64,12 @@ import {
   SiGamemaker,
   SiGit,
   SiGithub,
-  SiPlaystation4,
-  SiPlaystation5,
   SiPython,
+  SiRust,
   SiSteam,
   SiSubversion,
   SiTwinmotion,
+  SiTypescript,
   SiUnrealengine,
 } from "react-icons/si";
 
@@ -82,6 +83,7 @@ const icons = {
   blueprint: LuWorkflow,
   briefcase: LuBriefcase,
   calendar: LuCalendar,
+  combat: LuSwords,
   check: LuCheck,
   "chevron-down": LuChevronDown,
   "chevron-left": LuChevronLeft,
@@ -121,10 +123,10 @@ const icons = {
   plus: LuPlus,
   project: LuBoxes,
   prototype: LuFlaskConical,
-  ps4: SiPlaystation4,
-  ps5: SiPlaystation5,
+  playstation: FaPlaystation,
   python: SiPython,
   released: LuRocket,
+  rust: SiRust,
   search: LuSearch,
   server: LuServer,
   steam: SiSteam,
@@ -135,6 +137,7 @@ const icons = {
   team: LuUsers,
   tools: LuWrench,
   twinmotion: SiTwinmotion,
+  typescript: SiTypescript,
   unreal: SiUnrealengine,
   upload: LuUpload,
   user: LuUser,
