@@ -39,12 +39,12 @@ export default function Navbar() {
   return (
     <header className="site-header">
       <nav className="container-page flex h-16 items-center gap-6" aria-label="Main">
-        <AppLink to="/" className="flex items-center gap-3 font-semibold">
+        <AppLink to="/" className="flex items-center gap-3 font-semibold whitespace-nowrap">
           <Logo />
           <span>{site.name}</span>
         </AppLink>
 
-        <ul className="ml-auto hidden items-center gap-1 md:flex">
+        <ul className="ml-auto hidden items-center gap-1 lg:flex">
           {navigation.map((item) => (
             <li key={item.to}>
               <AppLink
@@ -61,7 +61,7 @@ export default function Navbar() {
           ))}
         </ul>
 
-        <ul className="hidden items-center gap-1 md:flex">
+        <ul className="hidden items-center gap-1 lg:flex">
           {site.socials.map((social) => (
             <li key={social.url}>
               <ExternalLink href={social.url} className="icon-btn">
@@ -73,7 +73,7 @@ export default function Navbar() {
 
         <button
           type="button"
-          className="icon-btn ml-auto md:hidden"
+          className="icon-btn ml-auto lg:hidden"
           onClick={() => setIsOpen((open) => !open)}
           aria-expanded={isOpen}
           aria-controls="mobile-menu"
@@ -86,7 +86,7 @@ export default function Navbar() {
         {isOpen && (
           <motion.div
             id="mobile-menu"
-            className="absolute inset-x-0 top-full border-b border-line bg-ground md:hidden"
+            className="absolute inset-x-0 top-full max-h-[calc(100dvh-4rem)] overflow-y-auto overscroll-contain border-b border-line bg-ground lg:hidden"
             initial={{ opacity: 0, y: -8 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
