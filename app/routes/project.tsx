@@ -1,4 +1,5 @@
 import MediaGallery from "~/components/media/MediaGallery";
+import ProjectBanner from "~/components/projects/banner/ProjectBanner";
 import CodeBlock from "~/components/projects/CodeBlock";
 import ProjectGrid from "~/components/projects/ProjectGrid";
 import ProjectDetails from "~/components/projects/ProjectDetails";
@@ -40,6 +41,7 @@ export default function ProjectPage({ params }: Route.ComponentProps) {
   if (!project) return <ProjectNotFound />;
 
   const { slug, title, summary, description, features, codeSnippets, links, cover } = project;
+  const galleryItems = getGalleryItems(project);
   const paragraphs = description.split(/\n{2,}/).filter(Boolean);
   const related = getRelatedProjects(project, getProjects(), RELATED_LIMIT);
 
@@ -59,13 +61,19 @@ export default function ProjectPage({ params }: Route.ComponentProps) {
         </header>
 
         <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-x-10 gap-y-12 lg:grid-cols-[minmax(0,1fr)_21rem]">
-          <MediaGallery
-            key={slug}
-            items={getGalleryItems(project)}
-            title={title}
-            cover={cover}
-            transitionName={coverTransitionName(slug)}
-          />
+          {galleryItems.length > 0 ? (
+            <MediaGallery
+              key={slug}
+              items={galleryItems}
+              title={title}
+              cover={cover}
+              transitionName={coverTransitionName(slug)}
+            />
+          ) : (
+            <div className="media-frame" style={{ viewTransitionName: coverTransitionName(slug) }}>
+              <ProjectBanner project={project} />
+            </div>
+          )}
 
           <aside className="lg:sticky lg:top-24 lg:row-span-2">
             <ProjectDetails project={project} />
