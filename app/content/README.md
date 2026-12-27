@@ -33,6 +33,7 @@ The schema is `app/lib/content/project-schema.ts`. It exports the option lists (
 
 `/admin` edits `projects/` and the uploads in `public/media/projects/` without touching code. It runs in the browser and commits to `master` through the GitHub API, which starts a deploy.
 
+- **Getting there:** the lock in the footer, or the pencil in the header once a key is saved in that browser.
 - **Access:** the owner signs in with a fine-grained personal access token limited to this repository, with `Contents: Read and write`. GitHub checks it on every write. The token stays in the browser (`sessionStorage`, or `localStorage` when "Lembrar neste navegador" is checked) and must never be committed or passed to the build.
 - **Drafts** stay off the pages, but their files are public like the rest of the repository.
 - **Local testing:** run `node tests/admin/fake-github.mjs`, then `VITE_GITHUB_API=http://localhost:4010 npm run dev`, and open `/admin`. The fake accepts the keys `owner`, `owner-read-only` and `stranger`.
