@@ -1,6 +1,7 @@
 import { AnimatePresence, motion } from "framer-motion";
 import { useEffect, useState } from "react";
-import { useLocation } from "react-router";
+import { Link, useLocation } from "react-router";
+import { useHasSavedKey } from "~/admin/auth/useHasSavedKey";
 import AppLink from "~/components/ui/AppLink";
 import ExternalLink from "~/components/ui/ExternalLink";
 import Icon from "~/components/ui/Icon";
@@ -17,6 +18,7 @@ const SECTION_IDS = navigation
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const { pathname, hash } = useLocation();
+  const hasEditorKey = useHasSavedKey();
   const activeSection = useActiveSection(SECTION_IDS, pathname);
 
   const isActive = (to: string): boolean => {
@@ -69,6 +71,13 @@ export default function Navbar() {
               </ExternalLink>
             </li>
           ))}
+          {hasEditorKey && (
+            <li>
+              <Link to="/admin" className="icon-btn">
+                <Icon name="edit" size={20} label="Edit site" />
+              </Link>
+            </li>
+          )}
         </ul>
 
         <button
@@ -116,6 +125,14 @@ export default function Navbar() {
                   </ExternalLink>
                 </li>
               ))}
+              {hasEditorKey && (
+                <li>
+                  <Link to="/admin" className="flex items-center gap-4 py-3 text-lg font-medium">
+                    <Icon name="edit" size={20} className="text-ink-muted" />
+                    Edit site
+                  </Link>
+                </li>
+              )}
             </ul>
           </motion.div>
         )}

@@ -1,3 +1,4 @@
+import { Link } from "react-router";
 import ExternalLink from "~/components/ui/ExternalLink";
 import Icon from "~/components/ui/Icon";
 import { site } from "~/lib/content/site";
@@ -17,6 +18,11 @@ export default function Footer() {
               </ExternalLink>
             </li>
           ))}
+          <li>
+            <Link to="/admin" rel="nofollow" className="icon-btn text-ink-faint">
+              <Icon name="lock" size={16} label="Site editor" />
+            </Link>
+          </li>
         </ul>
       </div>
     </footer>
