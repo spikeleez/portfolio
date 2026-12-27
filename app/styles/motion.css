@@ -45,7 +45,7 @@
   }
 }
 
-@media (prefers-reduced-motion: no-preference) {
+@media screen and (prefers-reduced-motion: no-preference) {
   [data-reveal],
   .animated-word > span {
     --reveal-delay: calc(var(--reveal-order, 0) * 75ms);

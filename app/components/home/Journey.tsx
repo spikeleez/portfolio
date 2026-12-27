@@ -4,8 +4,8 @@ import { timeline } from "~/lib/content/site";
 
 export default function Journey() {
   return (
-    <div className="journey-track" style={{ "--steps": timeline.length } as CSSProperties}>
-      <Section id="journey" title="From hobby to shipped" className="journey-stage bg-ground-deep">
+    <div id="journey" className="journey-track" style={{ "--steps": timeline.length } as CSSProperties}>
+      <Section title="From hobby to shipped" className="journey-stage bg-ground-deep">
         <ol className="journey">
           {timeline.map((entry, index) => (
             <li
