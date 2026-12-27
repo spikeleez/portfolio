@@ -1,6 +1,7 @@
 import { motion, useInView, useReducedMotion } from "framer-motion";
 import { useMemo, useRef, useState, type CSSProperties } from "react";
 import { Link } from "react-router";
+import ProjectBanner from "~/components/projects/banner/ProjectBanner";
 import Icon from "~/components/ui/Icon";
 import { resolveAsset } from "~/lib/assets";
 import { categoryIcons, technologyIcon } from "~/lib/content/project-icons";
@@ -142,13 +143,17 @@ export default function HeroGraph({ projects }: HeroGraphProps) {
                 <Icon name={categoryIcons[project.category]} size={16} />
                 {labelOf(PROJECT_CATEGORIES, project.category)}
               </span>
-              {project.cover && (
+              {project.cover ? (
                 <img
                   src={resolveAsset(project.cover.src)}
                   alt=""
                   draggable={false}
                   className="aspect-video w-full object-cover"
                 />
+              ) : (
+                <span className="relative block aspect-video">
+                  <ProjectBanner project={project} />
+                </span>
               )}
               <span className="hero-project-title">{project.title}</span>
             </Link>
