@@ -5,11 +5,6 @@
   "description": "Portfolio of Cauã Mattos, Gameplay Programmer in Unreal Engine. C++, Gameplay Ability System, multiplayer, plugins and tools.",
   "socials": [
     {
-      "kind": "email",
-      "label": "Email",
-      "url": "mailto:spikeplugins@gmail.com"
-    },
-    {
       "kind": "linkedin",
       "label": "LinkedIn",
       "url": "https://www.linkedin.com/in/cauamattos"
@@ -18,6 +13,11 @@
       "kind": "github",
       "label": "GitHub",
       "url": "https://github.com/spikeleez"
+    },
+    {
+      "kind": "email",
+      "label": "Email",
+      "url": "mailto:spikeplugins@gmail.com"
     },
     {
       "kind": "store",
