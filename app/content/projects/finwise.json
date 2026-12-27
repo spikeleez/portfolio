@@ -1,0 +1,43 @@
+{
+  "slug": "finwise",
+  "title": "FinWise",
+  "category": "tool",
+  "status": "released",
+  "period": "2026",
+  "role": "Creator and developer",
+  "team": "",
+  "engine": "",
+  "summary": "A personal finance app for the desktop that keeps every number on your own computer.",
+  "description": "FinWise tracks income, expenses, cards, budgets and goals without an account or a cloud. Each profile has its own local database, and reports can be exported.",
+  "languages": [
+    "Rust",
+    "TypeScript"
+  ],
+  "technologies": [
+    "Tauri",
+    "SQLite",
+    "React",
+    "Tailwind CSS"
+  ],
+  "platforms": [
+    "pc"
+  ],
+  "features": [
+    "Local profiles with separate databases",
+    "Installments, card bills and subscriptions",
+    "Budgets, goals and monthly reports",
+    "CSV export and JSON backup"
+  ],
+  "media": [],
+  "links": [
+    {
+      "kind": "github",
+      "label": "GitHub",
+      "url": "https://github.com/spikeleez/finwise"
+    }
+  ],
+  "codeSnippets": [],
+  "featured": false,
+  "draft": false,
+  "order": 120
+}

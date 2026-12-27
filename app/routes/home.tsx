@@ -1,33 +1,29 @@
-import ParticleBackground from "~/components/ParticleBackground";
-import Navbar from "~/components/Navbar";
-import Hero from "~/components/Hero";
-import About from "~/components/About";
-import Timeline from "~/components/Timeline";
-import Skills from "~/components/Skills";
-import Projects from "~/components/Projects";
-import Fab from "~/components/Fab";
-import Footer from "~/components/Footer";
-import { projects } from "~/data/projects";
-import { fabProducts } from "~/data/fab";
+import About from "~/components/home/About";
+import Contact from "~/components/home/Contact";
+import Hero from "~/components/home/Hero";
+import Journey from "~/components/home/Journey";
+import Skills from "~/components/home/Skills";
+import Spotlight from "~/components/home/Spotlight";
+import Work from "~/components/home/Work";
+import { getFeaturedProjects, getProjects } from "~/lib/content/projects";
+import { pageMeta } from "~/lib/meta";
+import "~/components/home/home.css";
+
+export const meta = () => pageMeta();
 
 export default function Home() {
+  const featured = getFeaturedProjects();
+  const [spotlight] = featured;
+
   return (
-    <div className="relative min-h-screen">
-      <ParticleBackground />
-      <Navbar />
-
-      <main className="relative z-10">
-        <Hero />
-        <About />
-        <Timeline />
-        <Skills />
-        <Projects projects={projects} />
-        <Fab products={fabProducts} />
-      </main>
-
-      <div className="relative z-10">
-        <Footer />
-      </div>
-    </div>
+    <>
+      <Hero projects={featured} />
+      {spotlight && <Spotlight project={spotlight} />}
+      <Work projects={getProjects()} />
+      <About />
+      <Skills />
+      <Journey />
+      <Contact />
+    </>
   );
 }

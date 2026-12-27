@@ -1,0 +1,37 @@
+{
+  "slug": "the-grid",
+  "title": "The Grid",
+  "category": "project",
+  "status": "archived",
+  "period": "",
+  "role": "Solo study project",
+  "team": "",
+  "engine": "Unreal Engine",
+  "summary": "A small game made entirely in Blueprints to study inventory, weapons and interaction.",
+  "description": "A study game built only with Blueprints. It has a simple inventory, weapons, consumables and an interaction system.",
+  "languages": [
+    "Blueprints"
+  ],
+  "technologies": [
+    "Inventory",
+    "Interaction",
+    "Weapons"
+  ],
+  "platforms": [],
+  "features": [
+    "Inventory",
+    "Weapons",
+    "Consumables",
+    "Interaction"
+  ],
+  "cover": {
+    "src": "media/projects/the-grid/cover.webp",
+    "alt": "A row of weapon pickups glowing in different colors on a dark grid"
+  },
+  "media": [],
+  "links": [],
+  "codeSnippets": [],
+  "featured": false,
+  "draft": false,
+  "order": 80
+}

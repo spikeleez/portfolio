@@ -1,0 +1,46 @@
+[
+  {
+    "title": "Languages",
+    "icon": "code",
+    "skills": [
+      "C++",
+      "Blueprints",
+      "TypeScript",
+      "Rust",
+      "C#",
+      "GML"
+    ]
+  },
+  {
+    "title": "Gameplay",
+    "icon": "gameplay",
+    "skills": [
+      "Gameplay Ability System",
+      "Combat systems",
+      "Behavior Trees and EQS",
+      "Modular gameplay",
+      "Data-driven design"
+    ]
+  },
+  {
+    "title": "Multiplayer",
+    "icon": "network",
+    "skills": [
+      "Replication",
+      "Client prediction",
+      "Dedicated servers",
+      "Local co-op"
+    ]
+  },
+  {
+    "title": "UI and tools",
+    "icon": "tools",
+    "skills": [
+      "CommonUI, UMG and Slate",
+      "Editor tools",
+      "Build automation",
+      "Git and SVN",
+      "Steamworks"
+    ]
+  }
+]

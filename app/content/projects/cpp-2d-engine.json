@@ -1,0 +1,41 @@
+{
+  "slug": "cpp-2d-engine",
+  "title": "2D Engine in C++",
+  "category": "project",
+  "status": "prototype",
+  "period": "2026",
+  "role": "Solo study project",
+  "team": "",
+  "engine": "Custom",
+  "summary": "A 2D renderer written from scratch with OpenGL, with Pong as its test scene.",
+  "description": "A study of what sits under an engine. It opens a window, handles window, keyboard and mouse events, and draws 2D shapes through its own renderer, camera and shaders. The scene of a Pong game is the current test.",
+  "languages": [
+    "C++",
+    "GLSL"
+  ],
+  "technologies": [
+    "OpenGL 4.6",
+    "GLFW",
+    "GLM"
+  ],
+  "platforms": [
+    "pc"
+  ],
+  "features": [
+    "2D renderer with quads and dashed lines",
+    "Orthographic camera",
+    "Event system for window, keyboard and mouse"
+  ],
+  "media": [],
+  "links": [
+    {
+      "kind": "github",
+      "label": "GitHub",
+      "url": "https://github.com/spikeleez/game-engine"
+    }
+  ],
+  "codeSnippets": [],
+  "featured": false,
+  "draft": false,
+  "order": 100
+}

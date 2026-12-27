@@ -1,0 +1,49 @@
+{
+  "slug": "egg-smash",
+  "title": "Egg Smash",
+  "category": "game",
+  "status": "in-development",
+  "period": "2026",
+  "role": "Gameplay Developer",
+  "team": "Layoff Studio",
+  "engine": "Unreal Engine 5.9",
+  "summary": "A chaotic multiplayer party game starring eggs with attitude. Coming soon to Steam.",
+  "description": "Egg Smash is a multiplayer party game in development at Layoff Studio, with short and chaotic matches between eggs. It has a page on Steam and is still changing as we build it.\n\nI work on it as a Gameplay Developer. My work covers camera behavior, targeting with the Gameplay Ability System, interface and motion.",
+  "languages": [
+    "C++",
+    "Blueprints"
+  ],
+  "technologies": [
+    "Gameplay Ability System",
+    "Mover",
+    "CommonUI",
+    "MVVM",
+    "Game Features",
+    "Online multiplayer"
+  ],
+  "platforms": [
+    "pc"
+  ],
+  "features": [
+    "Camera behavior for different kinds of play",
+    "Targeting built on the Gameplay Ability System",
+    "HUD and menus with CommonUI and MVVM",
+    "Interface motion"
+  ],
+  "cover": {
+    "src": "media/projects/egg-smash/cover.webp",
+    "alt": "Egg Smash key art, with eggs on chicken legs chasing a scared hen"
+  },
+  "media": [],
+  "links": [
+    {
+      "kind": "store",
+      "label": "Steam",
+      "url": "https://store.steampowered.com/app/4601710/Egg_Smash/"
+    }
+  ],
+  "codeSnippets": [],
+  "featured": true,
+  "draft": false,
+  "order": 20
+}

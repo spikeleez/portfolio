@@ -1,0 +1,48 @@
+{
+  "slug": "multiplayer-gas-showcase",
+  "title": "Multiplayer GAS Showcase",
+  "category": "project",
+  "status": "archived",
+  "period": "2024",
+  "role": "Study project",
+  "team": "",
+  "engine": "Unreal Engine 5.3",
+  "summary": "A top-down RPG that studies the Gameplay Ability System in multiplayer.",
+  "description": "A study project that takes the Gameplay Ability System through a multiplayer RPG. Attributes replicate to clients, targeting runs inside a prediction window, and a custom calculation resolves damage with armor, block, critical hits and resistances.\n\nEnemies run on behavior trees with their own C++ tasks and services.",
+  "languages": [
+    "C++",
+    "Blueprints"
+  ],
+  "technologies": [
+    "Gameplay Ability System",
+    "Replication",
+    "Behavior Trees",
+    "EQS",
+    "Enhanced Input",
+    "Motion Warping"
+  ],
+  "platforms": [],
+  "features": [
+    "Replicated attribute set with primary, secondary and resistance attributes",
+    "Client prediction for targeting",
+    "Custom damage calculation",
+    "Melee and projectile abilities",
+    "Attribute menu driven by widget controllers"
+  ],
+  "cover": {
+    "src": "media/projects/multiplayer-gas-showcase/cover.webp",
+    "alt": "A mage casting fire at a goblin, with pickups and damage numbers around"
+  },
+  "media": [],
+  "links": [
+    {
+      "kind": "github",
+      "label": "GitHub",
+      "url": "https://github.com/spikeleez/gas-aura-ue5"
+    }
+  ],
+  "codeSnippets": [],
+  "featured": false,
+  "draft": false,
+  "order": 60
+}

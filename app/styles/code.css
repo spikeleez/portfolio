@@ -1,0 +1,41 @@
+@layer components {
+  .code-block {
+    max-height: 32rem;
+    overflow: auto;
+    padding: 1rem 1.25rem;
+    background: var(--color-ground-deep);
+    font-family: var(--font-mono);
+    font-size: 0.875rem;
+    line-height: 1.7;
+    tab-size: 4;
+  }
+
+  .token-comment {
+    color: #8b9a7f;
+  }
+
+  .token-string {
+    color: #e6ab7c;
+  }
+
+  .token-preprocessor,
+  .token-macro {
+    color: #ff8d7a;
+  }
+
+  .token-number {
+    color: #a9d18e;
+  }
+
+  .token-keyword {
+    color: #7dbdf5;
+  }
+
+  .token-type {
+    color: #74cfc0;
+  }
+
+  .token-function {
+    color: #ead58c;
+  }
+}

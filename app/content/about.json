@@ -1,0 +1,8 @@
+{
+  "title": "Gameplay systems, and the tools around them.",
+  "paragraphs": [
+    "I started with Unreal Engine in 2018, making things in Blueprints for fun. In 2020 I decided to make it my career and went deep into gameplay systems, and in 2023 I moved to C++ and the Gameplay Ability System.",
+    "In 2024 I joined a professional studio and worked on Nicktoons & The Dice of Destiny, where I built the combat systems of enemies and bosses and the tools that let designers tune them. The game came out in 2025.",
+    "Today I am a Gameplay Developer at Layoff Studio, working on Egg Smash. I also make Unreal Engine plugins as Spike Plugins, such as Gameplay Common UI, and desktop tools for the parts of game development that should take one click."
+  ]
+}

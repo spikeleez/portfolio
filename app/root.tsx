@@ -1,3 +1,5 @@
+import { MotionConfig } from "framer-motion";
+import type { ReactNode } from "react";
 import {
   isRouteErrorResponse,
   Links,
@@ -6,32 +8,24 @@ import {
   Scripts,
   ScrollRestoration,
 } from "react-router";
-
+import Button from "~/components/ui/Button";
+import { resolveAsset } from "~/lib/assets";
 import type { Route } from "./+types/root";
 import "./app.css";
 
 export const links: Route.LinksFunction = () => [
-  { rel: "preconnect", href: "https://fonts.googleapis.com" },
-  {
-    rel: "preconnect",
-    href: "https://fonts.gstatic.com",
-    crossOrigin: "anonymous",
-  },
-  {
-    rel: "stylesheet",
-    href: "https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=JetBrains+Mono:wght@400;500&display=swap",
-  },
+  { rel: "icon", href: resolveAsset("favicon.ico"), sizes: "32x32" },
+  { rel: "icon", href: resolveAsset("favicon.svg"), type: "image/svg+xml" },
+  { rel: "apple-touch-icon", href: resolveAsset("apple-touch-icon.png") },
 ];
 
-export function Layout({ children }: { children: React.ReactNode }) {
+export function Layout({ children }: { children: ReactNode }) {
   return (
     <html lang="en">
       <head>
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <meta name="description" content="Spike - Unreal Engine 5 Gameplay Programmer | C++ & Multiplayer Specialist" />
-        <meta name="theme-color" content="#050505" />
-        <title>Spike | UE5 Gameplay Programmer</title>
+        <meta name="theme-color" content="#17181b" />
         <Meta />
         <Links />
       </head>
@@ -45,31 +39,32 @@ export function Layout({ children }: { children: React.ReactNode }) {
 }
 
 export default function App() {
-  return <Outlet />;
+  return (
+    <MotionConfig reducedMotion="user">
+      <Outlet />
+    </MotionConfig>
+  );
 }
 
 export function ErrorBoundary({ error }: Route.ErrorBoundaryProps) {
-  let message = "Oops!";
-  let details = "An unexpected error occurred.";
-  let stack: string | undefined;
-
-  if (isRouteErrorResponse(error)) {
-    message = error.status === 404 ? "404" : "Error";
-    details =
-      error.status === 404
-        ? "The requested page could not be found."
-        : error.statusText || details;
-  } else if (import.meta.env.DEV && error && error instanceof Error) {
-    details = error.message;
-    stack = error.stack;
-  }
+  const isNotFound = isRouteErrorResponse(error) && error.status === 404;
+  const stack = import.meta.env.DEV && error instanceof Error ? error.stack : undefined;
 
   return (
-    <main className="pt-16 p-4 container mx-auto">
-      <h1>{message}</h1>
-      <p>{details}</p>
+    <main className="container-page section">
+      <h1 className="heading-lg">{isNotFound ? "Page not found" : "Something went wrong"}</h1>
+      <p className="mt-4 text-lg text-ink-muted">
+        {isNotFound
+          ? "This address does not exist or has moved."
+          : "The page could not be loaded. Try again in a moment."}
+      </p>
+      <div className="mt-8">
+        <Button to="/" variant="primary" icon="arrow-left">
+          Back to home
+        </Button>
+      </div>
       {stack && (
-        <pre className="w-full p-4 overflow-x-auto">
+        <pre className="mt-8 overflow-x-auto rounded-control bg-surface p-4 font-mono text-sm">
           <code>{stack}</code>
         </pre>
       )}

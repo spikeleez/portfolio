@@ -17,13 +17,11 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
           cache: 'npm'
       - run: npm ci
       - name: Build
         run: VITE_BASE=/${{ github.event.repository.name }}/ npm run build
-      - name: Add 404.html for SPA routing
-        run: cp ./build/client/index.html ./build/client/404.html
       - uses: actions/upload-pages-artifact@v3
         with:
           path: ./build/client

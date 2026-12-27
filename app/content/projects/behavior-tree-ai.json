@@ -1,0 +1,37 @@
+{
+  "slug": "behavior-tree-ai",
+  "title": "Advanced AI Behavior Trees",
+  "category": "project",
+  "status": "archived",
+  "period": "",
+  "role": "Solo project",
+  "team": "",
+  "engine": "Unreal Engine 5",
+  "summary": "Enemies that decide with behavior trees and gameplay tags.",
+  "description": "An AI system with custom behavior tree tasks and decorators in C++, connected to the Gameplay Ability System. Enemies read gameplay tags and attributes to choose what to do, so they react to what is happening in the fight.",
+  "languages": [
+    "C++"
+  ],
+  "technologies": [
+    "Behavior Trees",
+    "Gameplay Ability System",
+    "EQS",
+    "Gameplay Tags"
+  ],
+  "platforms": [],
+  "features": [
+    "Custom tasks and decorators in C++",
+    "Decisions based on gameplay tags and attributes",
+    "Positioning with the Environment Query System"
+  ],
+  "cover": {
+    "src": "media/projects/behavior-tree-ai/cover.webp",
+    "alt": "AI debugger showing what an enemy sees and hears"
+  },
+  "media": [],
+  "links": [],
+  "codeSnippets": [],
+  "featured": false,
+  "draft": false,
+  "order": 70
+}

@@ -1,0 +1,41 @@
+{
+  "slug": "infection",
+  "title": "Infection",
+  "category": "game",
+  "status": "in-development",
+  "period": "2026",
+  "role": "Gameplay Programmer",
+  "team": "Layoff Studio",
+  "engine": "Unreal Engine 5.8",
+  "summary": "A co-op survival FPS where players hold out against waves of zombies.",
+  "description": "Infection is a co-op first-person shooter in development at Layoff Studio. Players survive waves of zombies, spend the points they earn, and revive teammates who go down.\n\nI am one of the main programmers. I work on abilities, interactable objects, the lobby and interface, spectating, enemy AI and the base systems under them.",
+  "languages": [
+    "C++",
+    "Blueprints"
+  ],
+  "technologies": [
+    "Gameplay Ability System",
+    "StateTree",
+    "CommonUI",
+    "MVVM",
+    "Online multiplayer"
+  ],
+  "platforms": [],
+  "features": [
+    "Abilities and damage on the Gameplay Ability System",
+    "Downed, revive and spectator flow",
+    "Enemy AI with StateTree",
+    "Doors, traps and other interactables",
+    "Lobby and menus with MVVM"
+  ],
+  "cover": {
+    "src": "media/projects/infection/cover.webp",
+    "alt": "Infection logo over a dark background with sound waves"
+  },
+  "media": [],
+  "links": [],
+  "codeSnippets": [],
+  "featured": true,
+  "draft": false,
+  "order": 25
+}
