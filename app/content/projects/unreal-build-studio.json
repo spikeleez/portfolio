@@ -1,0 +1,51 @@
+{
+  "slug": "unreal-build-studio",
+  "title": "Unreal Build Studio",
+  "category": "tool",
+  "status": "in-development",
+  "period": "2026",
+  "role": "Creator and developer",
+  "team": "",
+  "engine": "",
+  "summary": "A desktop app that builds Unreal Engine projects and publishes them to Steam in one click.",
+  "description": "Unreal Build Studio puts the release of an Unreal game in one window. It picks the branch, sets the version, runs the Unreal build and uploads the result to Steam. It can build another branch without touching the folder you are working in, and a failed run continues from the step that broke.\n\nIt follows an earlier tool I wrote in C# for the same job, Unreal Steam Automation.",
+  "languages": [
+    "Rust",
+    "TypeScript"
+  ],
+  "technologies": [
+    "Tauri",
+    "React",
+    "Tailwind CSS",
+    "Unreal Automation Tool",
+    "Steamworks",
+    "Git"
+  ],
+  "platforms": [
+    "pc"
+  ],
+  "features": [
+    "Build, build and upload, or upload only",
+    "Queue, schedule and history",
+    "Builds from any branch through git worktrees",
+    "Credentials encrypted on the machine",
+    "Interface in English and Portuguese"
+  ],
+  "media": [],
+  "links": [
+    {
+      "kind": "github",
+      "label": "GitHub",
+      "url": "https://github.com/spikeleez/unreal-build-studio"
+    },
+    {
+      "kind": "github",
+      "label": "Earlier C# version",
+      "url": "https://github.com/spikeleez/unreal-steam-automation"
+    }
+  ],
+  "codeSnippets": [],
+  "featured": false,
+  "draft": false,
+  "order": 50
+}

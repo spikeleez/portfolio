@@ -1,0 +1,36 @@
+{
+  "slug": "gameplay-tag-stack",
+  "title": "Gameplay Tag Stack",
+  "category": "plugin",
+  "status": "released",
+  "period": "2025",
+  "role": "Creator and developer",
+  "team": "Spike Plugins",
+  "engine": "Unreal Engine 5.5",
+  "summary": "A small open source plugin that counts and replicates gameplay tags.",
+  "description": "Gameplay Tag Stack keeps a count for each gameplay tag, such as ammo or charges, and replicates only what changed with a fast array serializer. A local map keeps the queries quick.",
+  "languages": [
+    "C++"
+  ],
+  "technologies": [
+    "Gameplay Tags",
+    "Fast Array replication"
+  ],
+  "platforms": [],
+  "features": [
+    "Add, remove and query stacks by tag",
+    "Delta replication"
+  ],
+  "media": [],
+  "links": [
+    {
+      "kind": "github",
+      "label": "GitHub",
+      "url": "https://github.com/spikeleez/gameplay-tag-stack"
+    }
+  ],
+  "codeSnippets": [],
+  "featured": false,
+  "draft": false,
+  "order": 90
+}

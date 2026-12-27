@@ -4,6 +4,7 @@ export const PROJECT_CATEGORIES = [
   { id: "game", label: "Game", pluralLabel: "Games" },
   { id: "plugin", label: "Plugin", pluralLabel: "Plugins" },
   { id: "project", label: "Project", pluralLabel: "Projects" },
+  { id: "tool", label: "Tool", pluralLabel: "Tools" },
 ] as const;
 
 export const PROJECT_STATUSES = [

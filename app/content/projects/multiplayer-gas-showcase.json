@@ -2,13 +2,13 @@
   "slug": "multiplayer-gas-showcase",
   "title": "Multiplayer GAS Showcase",
   "category": "project",
-  "summary": "Gameplay Ability System running over the network, with prediction and replicated attributes.",
-  "description": "Personal project demonstrating the full integration of the Gameplay Ability System with multiplayer networking. Includes ability replication, client-side prediction, synchronized gameplay tags, and replicated attribute sets.",
   "status": "archived",
-  "period": "",
-  "role": "Solo developer",
+  "period": "2024",
+  "role": "Solo study project",
   "team": "",
-  "engine": "Unreal Engine 5",
+  "engine": "Unreal Engine 5.3",
+  "summary": "A top-down RPG that studies the Gameplay Ability System in multiplayer.",
+  "description": "A study project that takes the Gameplay Ability System through a multiplayer RPG. Attributes replicate to clients, targeting runs inside a prediction window, and a custom calculation resolves damage with armor, block, critical hits and resistances.\n\nEnemies run on behavior trees with their own C++ tasks and services.",
   "languages": [
     "C++",
     "Blueprints"
@@ -16,36 +16,33 @@
   "technologies": [
     "Gameplay Ability System",
     "Replication",
-    "AI"
+    "Behavior Trees",
+    "EQS",
+    "Enhanced Input",
+    "Motion Warping"
   ],
   "platforms": [],
   "features": [
-    "Client-side prediction for abilities",
-    "Optimized attribute replication",
-    "Synchronized Gameplay Tags",
-    "Modular ability system architecture"
+    "Replicated attribute set with primary, secondary and resistance attributes",
+    "Client prediction for targeting",
+    "Custom damage calculation",
+    "Melee and projectile abilities",
+    "Attribute menu driven by widget controllers"
   ],
-  "media": [
-    {
-      "type": "image",
-      "src": "images/GAS.png",
-      "alt": "Gameplay Ability System illustration",
-      "caption": ""
-    }
-  ],
+  "cover": {
+    "src": "media/projects/multiplayer-gas-showcase/cover.webp",
+    "alt": "A mage casting fire at a goblin, with pickups and damage numbers around"
+  },
+  "media": [],
   "links": [
     {
       "kind": "github",
-      "label": "Source code",
+      "label": "GitHub",
       "url": "https://github.com/spikeleez/gas-aura-ue5"
     }
   ],
   "codeSnippets": [],
-  "featured": true,
+  "featured": false,
   "draft": false,
-  "order": 30,
-  "cover": {
-    "src": "images/projeto_02.jpg",
-    "alt": "Top-down combat scene with a mage casting fire at goblins"
-  }
+  "order": 60
 }

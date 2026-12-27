@@ -5,6 +5,7 @@ export const categoryIcons: Record<ProjectCategory, IconName> = {
   game: "game",
   plugin: "plugin",
   project: "project",
+  tool: "tools",
 };
 
 export const statusIcons: Record<ProjectStatus, IconName> = {

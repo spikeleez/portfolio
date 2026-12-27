@@ -1,0 +1,41 @@
+{
+  "slug": "egg-smash",
+  "title": "Egg Smash",
+  "category": "game",
+  "status": "in-development",
+  "period": "2026",
+  "role": "Gameplay Developer",
+  "team": "Layoff Studio",
+  "engine": "Unreal Engine 5",
+  "summary": "A multiplayer party game about stealing eggs, raiding coops and swinging frying pans. Coming soon to Steam.",
+  "description": "Egg Smash is a fast online game where teams race to be the first to collect 20 eggs. Players raid enemy coops to scatter what the others have, fight with bats, hammers and frying pans, and chase a rare Golden Chicken that wins the match on the spot.\n\nMatches last three rounds, in 2v2, 3v3 or 4v4. I work on it as a Gameplay Developer at Layoff Studio.",
+  "languages": [
+    "C++",
+    "Blueprints"
+  ],
+  "technologies": [
+    "Online multiplayer",
+    "Steam"
+  ],
+  "platforms": [
+    "pc"
+  ],
+  "features": [
+    "Team matches in 2v2, 3v3 and 4v4",
+    "Melee weapons and coop raids",
+    "Golden Chicken instant win",
+    "Unlockable skins and hats"
+  ],
+  "media": [],
+  "links": [
+    {
+      "kind": "store",
+      "label": "Steam",
+      "url": "https://store.steampowered.com/app/4601710/Egg_Smash/"
+    }
+  ],
+  "codeSnippets": [],
+  "featured": true,
+  "draft": false,
+  "order": 20
+}

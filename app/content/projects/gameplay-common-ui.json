@@ -2,46 +2,112 @@
   "slug": "gameplay-common-ui",
   "title": "Gameplay Common UI",
   "category": "plugin",
-  "summary": "Modular, cross-platform UI framework for Unreal Engine, available on Fab.",
-  "description": "A plug-and-play toolkit for creating interactive widgets for your games.",
   "status": "released",
-  "period": "",
-  "role": "Author",
-  "team": "",
-  "engine": "Unreal Engine 5",
+  "period": "2025 – 2026",
+  "role": "Creator and developer",
+  "team": "Spike Plugins",
+  "engine": "Unreal Engine 5.7, 5.8 and 5.9",
+  "summary": "A complete UI framework for Unreal Engine, sold on Fab: menus, settings, dialogs, notifications and themes.",
+  "description": "Gameplay Common UI is a UI framework built on Epic's CommonUI. It gives every player a layout, puts screens on tagged layers, and takes care of what surrounds them: transitions, dialogs, notifications, fades, themes, input focus and a full settings menu. All of it works from Blueprint and C++.\n\nVersion 3.0 brought a new look and rebuilt the settings module, so a new setting is made in a data asset instead of code. The documentation and a free playable demo are public.",
   "languages": [
     "C++",
     "Blueprints"
   ],
   "technologies": [
-    "Common UI",
-    "UMG"
+    "CommonUI",
+    "UMG",
+    "Slate",
+    "Enhanced Input",
+    "Game Features",
+    "Gameplay Tags"
   ],
-  "platforms": [],
+  "platforms": [
+    "pc"
+  ],
   "features": [
-    "Written in C++",
-    "Simple and modular async Blueprint tasks",
-    "Flexible UI integration"
+    "Screens on layers identified by gameplay tags",
+    "Settings menu with six layouts and 81 options",
+    "Themes that restyle the whole UI live, with a high contrast version",
+    "Dialogs, notifications and tutorials ready to use",
+    "Key rebinding and icons for keyboard, Xbox and PlayStation",
+    "One plugin for three engine versions"
   ],
-  "media": [],
+  "cover": {
+    "src": "media/projects/gameplay-common-ui/cover.webp",
+    "alt": "Gameplay Common UI, menus, settings and HUD for Unreal Engine"
+  },
+  "media": [
+    {
+      "type": "video",
+      "src": "media/projects/gameplay-common-ui/showcase.mp4",
+      "poster": "media/projects/gameplay-common-ui/showcase.webp",
+      "alt": "Example screens and widgets of the plugin running in the editor",
+      "caption": "The example content running in the editor"
+    },
+    {
+      "type": "image",
+      "src": "media/projects/gameplay-common-ui/menu-screen.webp",
+      "alt": "Main menu with tabs, a list of buttons and a character looking over a harbor",
+      "caption": "Main menu"
+    },
+    {
+      "type": "image",
+      "src": "media/projects/gameplay-common-ui/settings-sidebar.webp",
+      "alt": "Settings screen with the pages in a column on the left",
+      "caption": "Settings, sidebar layout"
+    },
+    {
+      "type": "image",
+      "src": "media/projects/gameplay-common-ui/settings-accessibility.webp",
+      "alt": "Accessibility page with a color vision test in the detail panel",
+      "caption": "Accessibility settings"
+    },
+    {
+      "type": "video",
+      "src": "media/projects/gameplay-common-ui/radial-menu.mp4",
+      "poster": "media/projects/gameplay-common-ui/radial-menu.webp",
+      "alt": "Radial menu following the mouse",
+      "caption": "Radial menu"
+    },
+    {
+      "type": "video",
+      "src": "media/projects/gameplay-common-ui/notifications.mp4",
+      "poster": "media/projects/gameplay-common-ui/notifications.webp",
+      "alt": "A download, an invitation and two more notifications stacking up",
+      "caption": "Notifications"
+    },
+    {
+      "type": "image",
+      "src": "media/projects/gameplay-common-ui/theme-light.webp",
+      "alt": "Example screen with a light theme",
+      "caption": "Light theme"
+    },
+    {
+      "type": "image",
+      "src": "media/projects/gameplay-common-ui/theme-contrast.webp",
+      "alt": "Example screen with a high contrast theme",
+      "caption": "High contrast theme"
+    }
+  ],
   "links": [
     {
       "kind": "store",
-      "label": "View on Fab",
+      "label": "Fab",
       "url": "https://www.fab.com/listings/57409a78-7021-4d09-8b92-9d0fae94e4a5"
     },
     {
       "kind": "docs",
       "label": "Documentation",
-      "url": "https://spikes-organization.gitbook.io/gameplay-common-ui"
+      "url": "https://spikeleez.github.io/spike-plugins-docs/docs/gameplay-common-ui/overview/"
+    },
+    {
+      "kind": "download",
+      "label": "Free demo",
+      "url": "https://drive.google.com/drive/folders/1TX4M3Uvm01mLE_njcqpix2rsxgfXW6A1"
     }
   ],
   "codeSnippets": [],
   "featured": true,
   "draft": false,
-  "order": 20,
-  "cover": {
-    "src": "images/gameplay-common-ui.jpg",
-    "alt": "Gameplay Common UI plugin banner"
-  }
+  "order": 30
 }
