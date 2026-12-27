@@ -6,26 +6,34 @@
   "period": "2026",
   "role": "Gameplay Developer",
   "team": "Layoff Studio",
-  "engine": "Unreal Engine 5",
-  "summary": "A multiplayer party game about stealing eggs, raiding coops and swinging frying pans. Coming soon to Steam.",
-  "description": "Egg Smash is a fast online game where teams race to be the first to collect 20 eggs. Players raid enemy coops to scatter what the others have, fight with bats, hammers and frying pans, and chase a rare Golden Chicken that wins the match on the spot.\n\nMatches last three rounds, in 2v2, 3v3 or 4v4. I work on it as a Gameplay Developer at Layoff Studio.",
+  "engine": "Unreal Engine 5.9",
+  "summary": "A chaotic multiplayer party game starring eggs with attitude. Coming soon to Steam.",
+  "description": "Egg Smash is a multiplayer party game in development at Layoff Studio, with short and chaotic matches between eggs. It has a page on Steam and is still changing as we build it.\n\nI work on it as a Gameplay Developer. My work covers camera behavior, targeting with the Gameplay Ability System, interface and motion.",
   "languages": [
     "C++",
     "Blueprints"
   ],
   "technologies": [
-    "Online multiplayer",
-    "Steam"
+    "Gameplay Ability System",
+    "Mover",
+    "CommonUI",
+    "MVVM",
+    "Game Features",
+    "Online multiplayer"
   ],
   "platforms": [
     "pc"
   ],
   "features": [
-    "Team matches in 2v2, 3v3 and 4v4",
-    "Melee weapons and coop raids",
-    "Golden Chicken instant win",
-    "Unlockable skins and hats"
+    "Camera behavior for different kinds of play",
+    "Targeting built on the Gameplay Ability System",
+    "HUD and menus with CommonUI and MVVM",
+    "Interface motion"
   ],
+  "cover": {
+    "src": "media/projects/egg-smash/cover.webp",
+    "alt": "Egg Smash key art, with eggs on chicken legs chasing a scared hen"
+  },
   "media": [],
   "links": [
     {

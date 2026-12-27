@@ -1,0 +1,37 @@
+{
+  "slug": "gameplay-framework",
+  "title": "Gameplay Framework Plugins",
+  "category": "plugin",
+  "status": "in-development",
+  "period": "2026",
+  "role": "Creator and developer",
+  "team": "",
+  "engine": "Unreal Engine 5.7",
+  "summary": "Five modular plugins that a new game can start from: abilities, sessions, camera, game modes and interaction.",
+  "description": "A set of plugins I build once and use across projects. Each one solves a single problem and can be used on its own.\n\nCommonAbilities adds input, costs and attributes over the Gameplay Ability System. CommonSessions handles matchmaking, parties and lobbies. CommonCamera builds camera modes from small fragments. Gameplay Experiences assembles modular game modes, and Gameplay Interaction covers interactable objects.",
+  "languages": [
+    "C++",
+    "Blueprints"
+  ],
+  "technologies": [
+    "Gameplay Ability System",
+    "Online sessions",
+    "Steam",
+    "Modular Gameplay",
+    "Replication"
+  ],
+  "platforms": [],
+  "features": [
+    "CommonAbilities",
+    "CommonSessions",
+    "CommonCamera",
+    "Gameplay Experiences",
+    "Gameplay Interaction"
+  ],
+  "media": [],
+  "links": [],
+  "codeSnippets": [],
+  "featured": false,
+  "draft": false,
+  "order": 85
+}

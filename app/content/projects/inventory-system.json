@@ -1,0 +1,38 @@
+{
+  "slug": "inventory-system",
+  "title": "Inventory System",
+  "category": "plugin",
+  "status": "in-development",
+  "period": "2026",
+  "role": "Creator and developer",
+  "team": "Spike Plugins",
+  "engine": "Unreal Engine 5.8",
+  "summary": "A multiplayer grid inventory where every item is a real actor in the world.",
+  "description": "The same item goes from the ground to a backpack, to another player and back to the ground, without being recreated. The server decides, and the client predicts, so moving items feels immediate.\n\nItems are data assets built from fragments: a sword, a ration and a backpack differ only in the fragments they list. It was checked on a dedicated server with two clients, 200 ms of latency and packet loss.",
+  "languages": [
+    "C++",
+    "Blueprints"
+  ],
+  "technologies": [
+    "Gameplay Ability System",
+    "CommonUI",
+    "MVVM",
+    "Replication",
+    "Client prediction",
+    "Automated tests"
+  ],
+  "platforms": [],
+  "features": [
+    "Grid layouts, stacking, rotation and weight",
+    "Containers inside containers",
+    "Loot and search",
+    "Works with Iris and the generic replicator",
+    "139 automated tests"
+  ],
+  "media": [],
+  "links": [],
+  "codeSnippets": [],
+  "featured": false,
+  "draft": false,
+  "order": 55
+}

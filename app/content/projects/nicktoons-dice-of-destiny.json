@@ -29,10 +29,11 @@
     "pc"
   ],
   "features": [
+    "Boss fights, including Vicky, Azula, Angelica and Zim",
     "Enemy abilities built on the Gameplay Ability System",
-    "Boss encounters with their own mechanics",
-    "Data-driven tools for the design team",
-    "Local co-op for up to four players"
+    "Wave spawner and object pooling",
+    "Boss and minion balance for one to four players",
+    "Data-driven tools for the design team"
   ],
   "cover": {
     "src": "media/projects/nicktoons-dice-of-destiny/cover.webp",

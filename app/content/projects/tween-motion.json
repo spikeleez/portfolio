@@ -28,7 +28,42 @@
     "Reduced motion support",
     "Debugger with the last ten seconds of each widget"
   ],
-  "media": [],
+  "cover": {
+    "src": "media/projects/tween-motion/cover.webp",
+    "alt": "Title screen example made with Tween Motion"
+  },
+  "media": [
+    {
+      "type": "image",
+      "src": "media/projects/tween-motion/window-edit.webp",
+      "alt": "Tween Motion window in the editor, with states, preview, timeline and curves",
+      "caption": "The editor window"
+    },
+    {
+      "type": "image",
+      "src": "media/projects/tween-motion/library-all.webp",
+      "alt": "Grid with the ready motions of the library",
+      "caption": "The motion library"
+    },
+    {
+      "type": "image",
+      "src": "media/projects/tween-motion/examplecards.webp",
+      "alt": "Cards that lift, lean to the mouse and show details",
+      "caption": "Cards"
+    },
+    {
+      "type": "image",
+      "src": "media/projects/tween-motion/exampleinventory.webp",
+      "alt": "Inventory whose items slide to a new place when sorted",
+      "caption": "Inventory"
+    },
+    {
+      "type": "image",
+      "src": "media/projects/tween-motion/examplehud.webp",
+      "alt": "HUD with an objective, a health bar and an ammo count",
+      "caption": "HUD"
+    }
+  ],
   "links": [],
   "codeSnippets": [],
   "featured": true,
