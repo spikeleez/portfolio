@@ -50,13 +50,6 @@
     },
     {
       "type": "video",
-      "src": "media/projects/egg-smash/bangaroo.mp4",
-      "poster": "media/projects/egg-smash/bangaroo.webp",
-      "alt": "Third-person view of Bangaroo throwing dynamite at an egg",
-      "caption": "In development: Bangaroo throws dynamite, in third person"
-    },
-    {
-      "type": "video",
       "src": "media/projects/egg-smash/psy-knight.mp4",
       "poster": "media/projects/egg-smash/psy-knight.webp",
       "alt": "A barrel with an egg standing on it is pushed far away by a psychic power",
