@@ -8,7 +8,7 @@
   "team": "Layoff Studio",
   "engine": "Unreal Engine 5.9",
   "summary": "A chaotic multiplayer party game starring eggs with attitude. Coming soon to Steam.",
-  "description": "Egg Smash is a multiplayer party game in development at Layoff Studio, with short and chaotic matches between eggs. It has a page on Steam and is still changing as we build it.\n\nI work on it as a Gameplay Developer. My work covers camera behavior, targeting with the Gameplay Ability System, interface and motion.",
+  "description": "Egg Smash is a multiplayer party game in development at Layoff Studio, with short and chaotic matches between eggs. When an egg breaks, a draw turns the player into something that plays in a different way, from above, in third person or in first person.\n\nI work on it as a Gameplay Developer. My work covers camera behavior, targeting with the Gameplay Ability System, interface and motion. The videos and images come from test scenes of the current version, on a map that is still being built.",
   "languages": [
     "C++",
     "Blueprints"
@@ -34,7 +34,42 @@
     "src": "media/projects/egg-smash/cover.webp",
     "alt": "Egg Smash key art, with eggs on chicken legs chasing a scared hen"
   },
-  "media": [],
+  "media": [
+    {
+      "type": "video",
+      "src": "media/projects/egg-smash/duel-and-draw.mp4",
+      "poster": "media/projects/egg-smash/duel-and-draw.webp",
+      "alt": "Two eggs fight on the grass until one breaks, then a slot machine draws a kangaroo called Bangaroo as the next form",
+      "caption": "In development: an egg breaks and the draw picks its next form"
+    },
+    {
+      "type": "image",
+      "src": "media/projects/egg-smash/form-draw.webp",
+      "alt": "Slot machine over the match showing the character Blair, with buttons to reroll or keep it",
+      "caption": "In development: reroll the form or keep it"
+    },
+    {
+      "type": "video",
+      "src": "media/projects/egg-smash/bangaroo.mp4",
+      "poster": "media/projects/egg-smash/bangaroo.webp",
+      "alt": "Third-person view of Bangaroo throwing dynamite at an egg",
+      "caption": "In development: Bangaroo throws dynamite, in third person"
+    },
+    {
+      "type": "video",
+      "src": "media/projects/egg-smash/psy-knight.mp4",
+      "poster": "media/projects/egg-smash/psy-knight.webp",
+      "alt": "A barrel with an egg standing on it is pushed far away by a psychic power",
+      "caption": "In development: Psy Knight pushes a barrel with an egg on top"
+    },
+    {
+      "type": "video",
+      "src": "media/projects/egg-smash/first-person.mp4",
+      "poster": "media/projects/egg-smash/first-person.webp",
+      "alt": "First-person view of a rifle shooting and aiming at an egg",
+      "caption": "In development: a form that plays as a first-person shooter"
+    }
+  ],
   "links": [
     {
       "kind": "store",
