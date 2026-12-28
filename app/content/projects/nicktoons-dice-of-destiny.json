@@ -7,7 +7,7 @@
   "role": "Gameplay Programmer",
   "team": "Developed by Petit Fabrik and Fair Play Labs, published by GameMill Entertainment",
   "engine": "Unreal Engine",
-  "summary": "A co-op action RPG released on seven platforms. I built the combat systems for its enemies and bosses.",
+  "summary": "A co-op action RPG released on consoles and PC. I built the combat systems for its enemies and bosses.",
   "description": "Nicktoons & The Dice of Destiny turns Nickelodeon characters into fantasy heroes, in an action RPG for one to four players on the same screen. It came out on September 30, 2025, and reached Nintendo Switch 2 in December.\n\nI worked on it as a Gameplay Programmer. I developed the combat systems for enemies and bosses in C++ with the Gameplay Ability System, tuned how the combat plays, and built data-driven tools that let the game designers change combat on their own.",
   "languages": [
     "C++",
@@ -21,9 +21,7 @@
   ],
   "platforms": [
     "ps5",
-    "ps4",
     "xbox-series",
-    "xbox-one",
     "switch",
     "switch-2",
     "pc"
