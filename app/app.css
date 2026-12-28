@@ -1,5 +1,5 @@
 @import "tailwindcss";
-@import "@fontsource-variable/archivo/wdth.css";
+@import "@fontsource-variable/inter/index.css";
 @import "@fontsource-variable/jetbrains-mono/index.css";
 @import "./styles/media.css";
 @import "./styles/banner.css";
@@ -7,7 +7,7 @@
 @import "./styles/motion.css";
 
 @theme {
-  --font-sans: "Archivo Variable", "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --font-sans: "Inter Variable", "Inter", "Helvetica Neue", Arial, sans-serif;
   --font-mono: "JetBrains Mono Variable", "JetBrains Mono", Consolas, monospace;
 
   --color-ground: #17181b;
@@ -93,8 +93,7 @@
   .heading-xl,
   .heading-lg,
   .heading-md {
-    font-stretch: 118%;
-    font-weight: 760;
+    font-weight: 700;
     letter-spacing: -0.02em;
     line-height: 1.04;
     text-wrap: balance;
@@ -115,8 +114,7 @@
 
   .heading-sm {
     font-size: 1.25rem;
-    font-stretch: 108%;
-    font-weight: 680;
+    font-weight: 600;
     line-height: 1.2;
   }
 
@@ -160,7 +158,7 @@
     padding: 0.625rem 1.25rem;
     border: 1px solid transparent;
     border-radius: var(--radius-control);
-    font-weight: 620;
+    font-weight: 600;
     line-height: 1.2;
     transition:
       background-color 180ms,
@@ -285,7 +283,7 @@
     background: var(--category-color, var(--color-surface-raised));
     color: #fff;
     font-size: 0.875rem;
-    font-weight: 620;
+    font-weight: 600;
   }
 
   .skip-link {
