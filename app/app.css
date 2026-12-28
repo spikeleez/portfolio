@@ -1,5 +1,5 @@
 @import "tailwindcss";
-@import "@fontsource-variable/inter/index.css";
+@import "@fontsource-variable/hanken-grotesk/index.css";
 @import "@fontsource-variable/jetbrains-mono/index.css";
 @import "./styles/media.css";
 @import "./styles/banner.css";
@@ -7,7 +7,7 @@
 @import "./styles/motion.css";
 
 @theme {
-  --font-sans: "Inter Variable", "Inter", "Helvetica Neue", Arial, sans-serif;
+  --font-sans: "Hanken Grotesk Variable", "Hanken Grotesk", "Helvetica Neue", Arial, sans-serif;
   --font-mono: "JetBrains Mono Variable", "JetBrains Mono", Consolas, monospace;
 
   --color-ground: #17181b;
@@ -48,7 +48,7 @@
   body {
     background-color: var(--color-ground);
     color: var(--color-ink);
-    font-size: 1.0625rem;
+    font-size: 1.125rem;
     line-height: 1.6;
     overflow-x: clip;
   }
