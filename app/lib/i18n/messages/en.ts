@@ -68,7 +68,7 @@ export interface Messages {
     alsoMyWork: string;
     builtWith: string;
     code: string;
-    next: string;
+    more: string;
     notFoundTitle: string;
     notFoundText: string;
   };
@@ -178,7 +178,7 @@ export const en: Messages = {
     alsoMyWork: "Also my work",
     builtWith: "Built with",
     code: "Code",
-    next: "Next project",
+    more: "More projects",
     notFoundTitle: "Project not found",
     notFoundText: "This project does not exist or was renamed.",
   },

@@ -24,9 +24,15 @@
     position: absolute;
     inset: 0;
     background:
-      linear-gradient(rgb(11 11 12 / 0.75), transparent) top / 100% 11.25rem no-repeat,
-      linear-gradient(transparent, rgb(11 11 12 / 0.82) 60%, var(--color-ground)) bottom / 100%
+      linear-gradient(rgb(11 11 12 / 0.92), rgb(11 11 12 / 0.6) 45%, transparent) top / 100% 13rem no-repeat,
+      linear-gradient(transparent, rgb(11 11 12 / 0.82) var(--shade-stop, 60%), var(--color-ground)) bottom / 100%
         min(42rem, 85%) no-repeat;
+  }
+
+  @media (width < 48rem) {
+    .project-stage {
+      --shade-stop: 35%;
+    }
   }
 
   .project-stage:has(> .background-clip)::before {
@@ -141,72 +147,6 @@
     border-top: 1px solid var(--color-line);
     font-size: 1.25rem;
     line-height: 1.4;
-  }
-
-  .next-project {
-    position: relative;
-    isolation: isolate;
-    display: flex;
-    align-items: center;
-    min-height: 28.75rem;
-    overflow: clip;
-    background: var(--color-ground);
-  }
-
-  .next-project:focus-visible {
-    outline-offset: -6px;
-  }
-
-  .next-project-image {
-    position: absolute;
-    inset: 0 0 0 35%;
-    z-index: -1;
-    overflow: hidden;
-  }
-
-  .next-project-image > * {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    transition: scale 700ms var(--ease-out-soft);
-  }
-
-  .next-project:hover .next-project-image > * {
-    scale: 1.04;
-  }
-
-  .next-project-image::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(90deg, var(--color-ground), rgb(11 11 12 / 0.72) 45%, rgb(11 11 12 / 0.2));
-  }
-
-  .next-project-arrow {
-    display: inline-block;
-    margin-left: 0.15em;
-    vertical-align: -0.02em;
-    width: 0.6em;
-    height: 0.6em;
-    transition: translate 420ms var(--ease-spring);
-  }
-
-  .next-project:hover .next-project-arrow {
-    translate: 0.75rem;
-  }
-
-  @media (max-width: 63.99rem) {
-    .next-project {
-      min-height: 22rem;
-    }
-
-    .next-project-image {
-      inset: 0;
-    }
-
-    .next-project-image::after {
-      background: rgb(11 11 12 / 0.72);
-    }
   }
 
   @media (min-width: 48rem) {

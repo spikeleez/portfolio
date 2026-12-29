@@ -74,7 +74,7 @@ export const pt: Messages = {
     alsoMyWork: "Também fiz",
     builtWith: "Feito com",
     code: "Código",
-    next: "Próximo projeto",
+    more: "Mais projetos",
     notFoundTitle: "Projeto não encontrado",
     notFoundText: "Este projeto não existe ou mudou de nome.",
   },
