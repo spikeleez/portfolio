@@ -26,13 +26,166 @@
     "pc"
   ],
   "features": [
-    "Build, build and upload, or upload only",
-    "Queue, schedule and history",
     "Builds from any branch through git worktrees",
+    "Steam account, depots and branch for each project",
+    "Finished builds in a local folder or on Google Drive",
     "Credentials encrypted on the machine",
     "Interface in English and Portuguese"
   ],
-  "media": [],
+  "highlights": [
+    {
+      "title": "Every game on one screen",
+      "text": "Projects are grouped by engine version, with the branch, the version, the Steam destination and the last build in view.",
+      "media": [
+        "media/projects/unreal-build-studio/hub.webp"
+      ]
+    },
+    {
+      "title": "Build and upload in one click",
+      "text": "The card follows the run step by step. Several builds can be saved as one button, each with its own configuration and Steam branch.",
+      "media": [
+        "media/projects/unreal-build-studio/build-running.webp",
+        "media/projects/unreal-build-studio/build-sequence.webp"
+      ]
+    },
+    {
+      "title": "Branch and version before the build",
+      "text": "It shows how many commits are waiting on the remote, can pull before the build and suggests the next version.",
+      "media": [
+        "media/projects/unreal-build-studio/branch.webp",
+        "media/projects/unreal-build-studio/version.webp"
+      ]
+    },
+    {
+      "title": "Queue, schedule and history",
+      "text": "A build can run every night or on each commit. When one fails, the queue stops and waits for a decision.",
+      "media": [
+        "media/projects/unreal-build-studio/activity.webp"
+      ]
+    },
+    {
+      "title": "It finds what is on the computer",
+      "text": "The app looks for engines and projects, and helps when a project asks for an engine that is missing.",
+      "media": [
+        "media/projects/unreal-build-studio/detected-projects.webp",
+        "media/projects/unreal-build-studio/missing-engine.webp"
+      ]
+    },
+    {
+      "title": "Light, dark or black, in eight colors",
+      "text": "",
+      "media": [
+        "media/projects/unreal-build-studio/settings.webp",
+        "media/projects/unreal-build-studio/accent-colors.webp"
+      ]
+    }
+  ],
+  "cover": {
+    "src": "media/projects/unreal-build-studio/cover.webp",
+    "alt": "Unreal Build Studio logo beside the main screen of the app"
+  },
+  "backdrop": {
+    "src": "media/projects/unreal-build-studio/backdrop.webp",
+    "alt": ""
+  },
+  "media": [
+    {
+      "type": "image",
+      "src": "media/projects/unreal-build-studio/hub.webp",
+      "alt": "Main screen with four games grouped by Unreal Engine version",
+      "caption": ""
+    },
+    {
+      "type": "image",
+      "src": "media/projects/unreal-build-studio/build-running.webp",
+      "alt": "A game card showing the progress of a build and the current log line",
+      "caption": "A build in progress"
+    },
+    {
+      "type": "image",
+      "src": "media/projects/unreal-build-studio/build-sequence.webp",
+      "alt": "Window with a sequence of two builds, one for each Steam branch",
+      "caption": "Two builds in one button"
+    },
+    {
+      "type": "image",
+      "src": "media/projects/unreal-build-studio/branch.webp",
+      "alt": "Branch list with a search field and the option to pull before the build",
+      "caption": "Branch"
+    },
+    {
+      "type": "image",
+      "src": "media/projects/unreal-build-studio/version.webp",
+      "alt": "Menu with the next version, the same one again or a typed one",
+      "caption": "Version"
+    },
+    {
+      "type": "image",
+      "src": "media/projects/unreal-build-studio/activity.webp",
+      "alt": "Side panel with the paused queue, the scheduled builds and the history",
+      "caption": ""
+    },
+    {
+      "type": "image",
+      "src": "media/projects/unreal-build-studio/detected-projects.webp",
+      "alt": "List of the engines and projects found on the computer",
+      "caption": "Engines and projects found"
+    },
+    {
+      "type": "image",
+      "src": "media/projects/unreal-build-studio/missing-engine.webp",
+      "alt": "Projects without an engine, each with a way to choose one",
+      "caption": "Projects without an engine"
+    },
+    {
+      "type": "image",
+      "src": "media/projects/unreal-build-studio/settings.webp",
+      "alt": "Settings window with the themes and accent colors",
+      "caption": "Settings"
+    },
+    {
+      "type": "image",
+      "src": "media/projects/unreal-build-studio/accent-colors.webp",
+      "alt": "The black theme in green, blue, violet and pink",
+      "caption": "Four of the eight colors"
+    },
+    {
+      "type": "image",
+      "src": "media/projects/unreal-build-studio/steam.webp",
+      "alt": "Steam window with the account, the app, the branch and the depots",
+      "caption": "Steam account and depots"
+    },
+    {
+      "type": "image",
+      "src": "media/projects/unreal-build-studio/project-settings.webp",
+      "alt": "Project window with the engine, the target, the maps and the advanced options",
+      "caption": "Project settings"
+    },
+    {
+      "type": "image",
+      "src": "media/projects/unreal-build-studio/project-menu.webp",
+      "alt": "Menu of a project with Steam, Git, notifications and scheduling",
+      "caption": "Project menu"
+    },
+    {
+      "type": "image",
+      "src": "media/projects/unreal-build-studio/organize-menu.webp",
+      "alt": "Menu to remove, check, collapse and reload the projects",
+      "caption": "Organizing many projects"
+    },
+    {
+      "type": "image",
+      "src": "media/projects/unreal-build-studio/engines-collapsed.webp",
+      "alt": "Engine groups collapsed, with the number of projects in each",
+      "caption": "Engines collapsed"
+    },
+    {
+      "type": "image",
+      "src": "media/projects/unreal-build-studio/erase-data.webp",
+      "alt": "Confirmation that explains what is erased and what stays on the disk",
+      "caption": "Confirmation before erasing the app data"
+    }
+  ],
   "links": [
     {
       "kind": "github",
