@@ -2,7 +2,9 @@ import { useRef } from "react";
 import PlaybackToggle from "~/components/media/PlaybackToggle";
 import ProjectLinks from "~/components/projects/ProjectLinks";
 import AnimatedHeading from "~/components/ui/AnimatedHeading";
+import AppLink from "~/components/ui/AppLink";
 import Button from "~/components/ui/Button";
+import Icon from "~/components/ui/Icon";
 import { useBackgroundPlayback } from "~/hooks/useBackgroundPlayback";
 import type { Project } from "~/lib/content/project-schema";
 import type { Messages } from "~/lib/i18n/messages";
@@ -43,6 +45,10 @@ export default function ProjectOpening({ project }: ProjectOpeningProps) {
         <ProjectBackdrop project={project} isPlaying={isPlaying} />
       </div>
       <div className="project-opening-copy container-page">
+        <AppLink to="/projects" className="back-link">
+          <Icon name="arrow-left" size={18} />
+          {messages.common.allProjects}
+        </AppLink>
         <p className="heading-sm">
           {status === "in-development" ? messages.project.inDevelopment(kicker) : kicker}
         </p>

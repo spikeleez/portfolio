@@ -212,7 +212,8 @@
   }
 
   .btn-trailing,
-  .arrow-link > svg {
+  .arrow-link > svg,
+  .back-link > svg {
     transition: transform 420ms var(--ease-spring);
   }
 
@@ -221,7 +222,12 @@
     transform: translateX(5px);
   }
 
-  .arrow-link {
+  .back-link:hover > svg {
+    transform: translateX(-5px);
+  }
+
+  .arrow-link,
+  .back-link {
     display: inline-flex;
     align-items: center;
     gap: 0.625rem;

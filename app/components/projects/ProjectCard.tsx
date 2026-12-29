@@ -19,7 +19,7 @@ export default function ProjectCard({ project }: ProjectCardProps) {
   const stack = [...languages, ...technologies].slice(0, MAX_STACK);
 
   return (
-    <AppLink to={`/projects/${slug}`} opensNewTab className="project-card group">
+    <AppLink to={`/projects/${slug}`} className="project-card group">
       <Tilt>
         <div className="relative aspect-video overflow-hidden rounded-media bg-surface">
           {cover ? (
@@ -45,7 +45,7 @@ export default function ProjectCard({ project }: ProjectCardProps) {
         <div className="flex items-baseline gap-2.5">
           <h3 className="heading-sm min-w-0 grow wrap-anywhere">{title}</h3>
           <span className="shrink-0 text-[0.9375rem] text-ink-faint">{statuses[status]}</span>
-          <Icon name="external" size={15} className="project-card-arrow" />
+          <Icon name="arrow-right" size={16} className="project-card-arrow" />
         </div>
         <p className="line-clamp-3 text-[1.0625rem] leading-[1.55] text-ink-muted">{summary}</p>
         <p className="text-[0.9375rem] text-ink-faint">{stack.join(", ")}</p>

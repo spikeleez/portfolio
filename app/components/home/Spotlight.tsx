@@ -47,7 +47,7 @@ export default function Spotlight({ project }: SpotlightProps) {
               ))}
             </ul>
             <Reveal className="mt-8">
-              <Button to={`/projects/${slug}`} variant="primary" trailingIcon="arrow-right" opensNewTab>
+              <Button to={`/projects/${slug}`} variant="primary" trailingIcon="arrow-right">
                 {common.openProject}
               </Button>
             </Reveal>

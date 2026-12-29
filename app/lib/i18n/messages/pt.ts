@@ -23,7 +23,6 @@ export const pt: Messages = {
     switchToLight: "Mudar para o tema claro",
   },
   common: {
-    newTab: "abre em uma nova guia",
     backToHome: "Voltar ao início",
     seeProjects: "Ver projetos",
     allProjects: "Todos os projetos",
