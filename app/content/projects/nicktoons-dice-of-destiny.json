@@ -38,6 +38,10 @@
     "src": "media/projects/nicktoons-dice-of-destiny/cover.webp",
     "alt": "Key art of Nicktoons & The Dice of Destiny"
   },
+  "backdrop": {
+    "src": "media/projects/nicktoons-dice-of-destiny/backdrop.webp",
+    "alt": ""
+  },
   "media": [
     {
       "type": "video",
