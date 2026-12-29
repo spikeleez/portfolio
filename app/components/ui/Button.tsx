@@ -9,7 +9,6 @@ interface ButtonProps {
   children: ReactNode;
   trailingIcon?: IconName;
   variant?: "primary" | "secondary";
-  opensNewTab?: boolean;
   className?: string;
 }
 
@@ -20,7 +19,6 @@ export default function Button({
   children,
   trailingIcon,
   variant = "secondary",
-  opensNewTab,
   className = "",
 }: ButtonProps) {
   const classes = `btn btn-${variant} ${className}`;
@@ -40,7 +38,7 @@ export default function Button({
   }
 
   return (
-    <AppLink to={to} opensNewTab={opensNewTab} className={classes}>
+    <AppLink to={to} className={classes}>
       {content}
     </AppLink>
   );

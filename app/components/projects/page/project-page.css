@@ -29,6 +29,14 @@
         min(42rem, 85%) no-repeat;
   }
 
+  .project-stage:has(> .background-clip)::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: linear-gradient(80deg, rgb(11 11 12 / 0.92) 25%, transparent 85%);
+  }
+
   .project-backdrop {
     width: 100%;
     height: 100%;
@@ -38,6 +46,10 @@
   .project-backdrop[data-soft] {
     filter: blur(2.5rem) brightness(0.6);
     scale: 1.2;
+  }
+
+  .project-opening .back-link {
+    margin-bottom: 1.5rem;
   }
 
   .project-title {

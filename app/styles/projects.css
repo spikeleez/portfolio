@@ -24,7 +24,7 @@
 
   .project-card:hover .project-card-arrow {
     color: var(--color-ink);
-    translate: 2px -2px;
+    translate: 4px;
   }
 
   .video-mark {

@@ -25,11 +25,12 @@ export function hasImmersiveOpening(path: string): boolean {
   return path === "/" || isProjectPage(path);
 }
 
-/** A project page is read on its own, so its menu only moves within the page. */
+/** A project page lists its own sections, after the way back to the other projects. */
 export function getNavigation(path: string, { navigation }: Messages): NavigationItem[] {
   const project = projectAt(path);
   if (project) {
     return [
+      { label: navigation.projects, to: "/projects" },
       { label: navigation.overview, to: "#overview" },
       ...(hasShowcase(project) ? [{ label: navigation.highlights, to: "#highlights" }] : []),
       { label: navigation.details, to: "#details" },

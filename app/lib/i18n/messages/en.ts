@@ -23,7 +23,6 @@ export interface Messages {
     switchToLight: string;
   };
   common: {
-    newTab: string;
     backToHome: string;
     seeProjects: string;
     allProjects: string;
@@ -129,7 +128,6 @@ export const en: Messages = {
     switchToLight: "Switch to light theme",
   },
   common: {
-    newTab: "opens in a new tab",
     backToHome: "Back to home",
     seeProjects: "See projects",
     allProjects: "All projects",
