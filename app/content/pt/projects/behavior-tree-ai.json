@@ -1,0 +1,20 @@
+{
+  "Enemy AI with Behavior Trees and StateTree": "IA de inimigos com Behavior Trees e StateTree",
+  "Enemies that notice the player, pick a position and attack.": "Inimigos que percebem o jogador, escolhem uma posição e atacam.",
+  "Enemies that notice the player, pick a position and attack, built two ways in Unreal Engine.": "Inimigos que percebem o jogador, escolhem uma posição e atacam, feitos de duas formas na Unreal Engine.",
+  "Archers run on behavior trees: one for combat and one for when they lose the player, which sends them back home. Pikemen run on StateTree and close in as a group.": "Os arqueiros usam behavior trees: uma para o combate e outra para quando perdem o jogador de vista, que os leva de volta para casa. Os lanceiros usam StateTree e se aproximam em grupo.",
+  "Both use perception to notice the player and environment queries to choose where to go. The videos were recorded in a test level with the AI debugger on.": "Os dois usam percepção para notar o jogador e environment queries para escolher aonde ir. Os vídeos foram gravados em uma fase de teste com o depurador de IA ligado.",
+  "Behavior trees that switch between combat and passive behavior": "Behavior trees que alternam entre combate e comportamento passivo",
+  "Attacks triggered as gameplay abilities": "Ataques disparados como habilidades de gameplay",
+  "AI Perception to notice the player": "AI Perception para notar o jogador",
+  "Archers on behavior trees": "Arqueiros com behavior trees",
+  "They switch between combat and passive behavior, with perception and environment queries.": "Eles alternam entre combate e comportamento passivo, com percepção e environment queries.",
+  "Pikemen on StateTree": "Lanceiros com StateTree",
+  "They attack in a group and take positions around the player.": "Eles atacam em grupo e tomam posições ao redor do jogador.",
+  "Positions scored with the Environment Query System": "Posições pontuadas com o Environment Query System",
+  "The scores are drawn on the floor by the AI debugger.": "As pontuações são desenhadas no chão pelo depurador de IA.",
+  "A goblin with a pike facing the player, with the scored positions of an environment query drawn on the floor": "Um goblin com uma lança diante do jogador, com as posições pontuadas de uma environment query desenhadas no chão",
+  "Four goblin archers spread out, chase the player and look for them behind a wall, with debug text on the left": "Quatro goblins arqueiros se espalham, perseguem o jogador e o procuram atrás de um muro, com texto de depuração à esquerda",
+  "A group of goblins with pikes forms an arc in front of the player over colored floor tiles": "Um grupo de goblins com lanças forma um arco diante do jogador sobre um piso de quadrados coloridos",
+  "One goblin with a pike follows the player while a grid of scored points is drawn around it": "Um goblin com uma lança segue o jogador enquanto uma grade de pontos com notas é desenhada ao redor dele"
+}

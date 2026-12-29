@@ -1,0 +1,12 @@
+{
+  "A desktop app that builds Unreal Engine projects and publishes them to Steam in one click.": "Um app de desktop que compila projetos da Unreal Engine e os publica na Steam em um clique.",
+  "Unreal Build Studio puts the release of an Unreal game in one window.": "O Unreal Build Studio coloca o lançamento de um jogo da Unreal em uma janela.",
+  "It picks the branch, sets the version, runs the Unreal build and uploads the result to Steam. It can build another branch without touching the folder you are working in, and a failed run continues from the step that broke.": "Ele escolhe a branch, define a versão, roda a build da Unreal e envia o resultado para a Steam. Ele pode compilar outra branch sem mexer na pasta em que você está trabalhando, e uma execução que falhou continua da etapa que quebrou.",
+  "It follows an earlier tool I wrote in C# for the same job, Unreal Steam Automation.": "Ele vem depois de uma ferramenta que escrevi em C# para o mesmo trabalho, o Unreal Steam Automation.",
+  "Build, build and upload, or upload only": "Só build, build e envio ou só envio",
+  "Queue, schedule and history": "Fila, agendamento e histórico",
+  "Builds from any branch through git worktrees": "Builds de qualquer branch com git worktrees",
+  "Credentials encrypted on the machine": "Credenciais criptografadas na máquina",
+  "Interface in English and Portuguese": "Interface em inglês e português",
+  "Earlier C# version": "Versão anterior em C#"
+}

@@ -2,12 +2,12 @@ import {
   PROJECT_CATEGORIES,
   type Project,
   type ProjectCategory,
+  type ProjectHighlight,
   type ProjectMedia,
 } from "./project-schema";
 
 export interface ProjectGroup {
   id: ProjectCategory;
-  label: string;
   projects: Project[];
 }
 
@@ -41,24 +41,35 @@ export function matchesQuery(project: Project, query: string): boolean {
 
 /** Groups projects in the order of `PROJECT_CATEGORIES`, leaving out empty groups. */
 export function groupByCategory(projects: Project[]): ProjectGroup[] {
-  return PROJECT_CATEGORIES.map(({ id, pluralLabel }) => ({
+  return PROJECT_CATEGORIES.map(({ id }) => ({
     id,
-    label: pluralLabel,
     projects: projects.filter((project) => project.category === id),
   })).filter((group) => group.projects.length > 0);
 }
 
-export function getRelatedProjects(project: Project, projects: Project[], limit: number): Project[] {
-  const others = projects.filter((other) => other.slug !== project.slug);
-  const isSameCategory = (other: Project) => other.category === project.category;
-
-  return [...others.filter(isSameCategory), ...others.filter((other) => !isSameCategory(other))].slice(0, limit);
+/** The project after `project` in the list, going back to the first one at the end. */
+export function getNextProject(project: Project, projects: Project[]): Project | undefined {
+  const index = projects.findIndex((other) => other.slug === project.slug);
+  const next = projects[(index + 1) % projects.length];
+  return next && next.slug !== project.slug ? next : undefined;
 }
 
-/** The cover opens the gallery, unless a video does or the gallery already shows it. */
-export function getGalleryItems({ cover, media }: Project): ProjectMedia[] {
-  const isCoverShown = media.some((item) => item.src === cover?.src);
-  if (!cover || isCoverShown || media[0]?.type === "video") return media;
+/** Media of a highlight, in its order. Files that left the project are skipped. */
+export function getHighlightMedia({ media }: Project, highlight: ProjectHighlight): ProjectMedia[] {
+  return highlight.media
+    .map((src) => media.find((item) => item.src === src))
+    .filter((item) => item !== undefined);
+}
 
-  return [{ type: "image", src: cover.src, alt: cover.alt, caption: "" }, ...media];
+/** Whether the page of the project has anything between the overview and the details. */
+export function hasShowcase(project: Project): boolean {
+  return project.highlights.length > 0 || getGalleryItems(project).length > 0;
+}
+
+/** Everything no highlight shows. The cover stands in for projects without any media. */
+export function getGalleryItems({ cover, media, highlights }: Project): ProjectMedia[] {
+  if (cover && media.length === 0) return [{ type: "image", src: cover.src, alt: cover.alt, caption: "" }];
+
+  const highlighted = new Set(highlights.flatMap((highlight) => highlight.media));
+  return media.filter((item) => !highlighted.has(item.src));
 }

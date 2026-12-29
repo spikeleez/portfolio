@@ -1,16 +1,14 @@
 @layer components {
   .banner {
-    --banner-bright: color-mix(in oklab, var(--category-color) 58%, #fff);
-    --banner-dim: color-mix(in oklab, var(--category-color) 42%, var(--color-ground-deep));
+    --banner-ground: #0f0f11;
+    --banner-base: #5c5c62;
+    --banner-bright: #a9a9af;
+    --banner-dim: #2d2d31;
 
     display: block;
     width: 100%;
     height: 100%;
-    background: radial-gradient(
-      120% 120% at var(--banner-light-x) 0%,
-      color-mix(in oklab, var(--category-color) 55%, var(--color-ground-deep)),
-      var(--color-ground-deep) 85%
-    );
+    background: radial-gradient(120% 120% at var(--banner-light-x) 0%, #303034, var(--banner-ground) 85%);
   }
 
   .banner[data-running="false"] * {

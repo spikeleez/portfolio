@@ -8,7 +8,8 @@
   "team": "",
   "engine": "Custom",
   "summary": "A 2D renderer written from scratch with OpenGL, with Pong as its test scene.",
-  "description": "A study of what sits under an engine. It opens a window, handles window, keyboard and mouse events, and draws 2D shapes through its own renderer, camera and shaders. The scene of a Pong game is the current test.",
+  "lead": "A study of what sits under an engine.",
+  "description": "It opens a window, handles window, keyboard and mouse events, and draws 2D shapes through its own renderer, camera and shaders. The scene of a Pong game is the current test.",
   "languages": [
     "C++",
     "GLSL"

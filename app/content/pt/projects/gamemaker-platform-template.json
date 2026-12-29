@@ -1,0 +1,11 @@
+{
+  "GameMaker Platform Template": "Template de Plataforma para GameMaker",
+  "An open source starting point for platformers, with a full jump system and gamepad support.": "Um ponto de partida de código aberto para jogos de plataforma, com um sistema de pulo completo e suporte a controle.",
+  "A template for platform games in GameMaker Studio 2.": "Um template para jogos de plataforma no GameMaker Studio 2.",
+  "The jump has variable height, coyote time, buffering, corner correction, wall jumps and double jumps, and characters squash, get knocked back and react to hits.": "O pulo tem altura variável, coyote time, buffer, correção de quina, pulo na parede e pulo duplo, e os personagens se deformam, são empurrados e reagem aos golpes.",
+  "Gamepad support uses the Input library by Juju Adams.": "O suporte a controle usa a biblioteca Input, de Juju Adams.",
+  "Coyote time, jump buffer and corner correction": "Coyote time, buffer de pulo e correção de quina",
+  "Wall jumps and double jumps": "Pulo na parede e pulo duplo",
+  "Pixel perfect collision": "Colisão com precisão de pixel",
+  "Keyboard and gamepad": "Teclado e controle"
+}

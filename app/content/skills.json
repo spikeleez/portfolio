@@ -1,25 +1,19 @@
 [
   {
-    "title": "Languages",
-    "icon": "code",
-    "skills": [
-      "C++",
-      "Blueprints",
-      "C#",
-      "GML",
-      "TypeScript",
-      "Rust"
-    ]
-  },
-  {
     "title": "Gameplay",
-    "icon": "gameplay",
+    "icon": "game",
     "skills": [
-      "Gameplay Ability System",
+      "Gameplay systems",
+      "Gameplay Ability System (GAS)",
       "Combat systems",
-      "Behavior Trees and EQS",
-      "Modular gameplay",
-      "Data-driven design"
+      "Behavior Tree",
+      "State Tree",
+      "Environment Query (EQS)",
+      "Modular Gameplay",
+      "Game Features",
+      "Character Movement Component (CMC)",
+      "Mover",
+      "Camera systems"
     ]
   },
   {
@@ -27,8 +21,22 @@
     "icon": "network",
     "skills": [
       "Replication",
+      "Iris",
       "Client prediction",
-      "Local co-op"
+      "Push-based architecture",
+      "Local co-op",
+      "Steam framework",
+      "Game sessions"
+    ]
+  },
+  {
+    "title": "Languages",
+    "icon": "code",
+    "skills": [
+      "C++",
+      "Blueprints",
+      "GML",
+      "C#"
     ]
   },
   {
@@ -37,9 +45,26 @@
     "skills": [
       "CommonUI, UMG and Slate",
       "Editor tools",
-      "Build automation",
-      "Git and SVN",
-      "Steamworks"
+      "Build automation"
+    ]
+  },
+  {
+    "title": "Version control",
+    "icon": "version-control",
+    "skills": [
+      "Git and GitHub",
+      "SVN (TortoiseSVN)",
+      "Plastic SCM"
+    ]
+  },
+  {
+    "title": "Extras",
+    "icon": "planning",
+    "skills": [
+      "Unreal Build Tool",
+      "Project planning",
+      "Project and team management",
+      "Teamwork"
     ]
   }
 ]

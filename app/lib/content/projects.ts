@@ -1,4 +1,6 @@
-import { projectSchema, type Project, type ProjectCategory } from "./project-schema";
+import { DEFAULT_LOCALE, type Locale } from "~/lib/i18n/locale";
+import { projectSchema, type Project } from "./project-schema";
+import { translateProject } from "./translations";
 
 const modules = import.meta.glob<unknown>("../../content/projects/*.json", {
   eager: true,
@@ -27,18 +29,21 @@ const projects = Object.entries(modules)
   .filter((project) => !project.draft)
   .sort((a, b) => a.order - b.order || a.title.localeCompare(b.title));
 
-export function getProjects(): Project[] {
-  return projects;
+const projectsByLocale = new Map<Locale, Project[]>();
+
+export function getProjects(locale: Locale = DEFAULT_LOCALE): Project[] {
+  let localized = projectsByLocale.get(locale);
+  if (!localized) {
+    localized = projects.map((project) => translateProject(project, locale));
+    projectsByLocale.set(locale, localized);
+  }
+  return localized;
 }
 
-export function getFeaturedProjects(): Project[] {
-  return projects.filter((project) => project.featured);
+export function getFeaturedProjects(locale?: Locale): Project[] {
+  return getProjects(locale).filter((project) => project.featured);
 }
 
-export function getProjectsByCategory(category: ProjectCategory): Project[] {
-  return projects.filter((project) => project.category === category);
-}
-
-export function getProjectBySlug(slug: string): Project | undefined {
-  return projects.find((project) => project.slug === slug);
+export function getProjectBySlug(slug: string, locale?: Locale): Project | undefined {
+  return getProjects(locale).find((project) => project.slug === slug);
 }

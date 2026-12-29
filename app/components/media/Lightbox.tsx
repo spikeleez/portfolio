@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 import Icon from "~/components/ui/Icon";
 import { resolveAsset } from "~/lib/assets";
+import { useMessages } from "~/lib/i18n/useLocale";
 
 export interface LightboxImage {
   src: string;
@@ -18,6 +19,7 @@ interface LightboxProps {
 export default function Lightbox({ images, initialIndex, title, onClose }: LightboxProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
+  const { media } = useMessages();
   const [index, setIndex] = useState(initialIndex);
   const hasMany = images.length > 1;
 
@@ -56,7 +58,8 @@ export default function Lightbox({ images, initialIndex, title, onClose }: Light
     <dialog
       ref={dialogRef}
       className="lightbox"
-      aria-label={`${title} images`}
+      data-theme="dark"
+      aria-label={media.images(title)}
       onClose={onClose}
       onKeyDown={handleKeyDown}
     >
@@ -72,7 +75,7 @@ export default function Lightbox({ images, initialIndex, title, onClose }: Light
               <button
                 type="button"
                 className="icon-btn aria-disabled:opacity-35"
-                aria-label="Previous image"
+                aria-label={media.previousImage}
                 aria-disabled={index === 0}
                 onClick={() => goTo(index - 1)}
               >
@@ -81,7 +84,7 @@ export default function Lightbox({ images, initialIndex, title, onClose }: Light
               <button
                 type="button"
                 className="icon-btn aria-disabled:opacity-35"
-                aria-label="Next image"
+                aria-label={media.nextImage}
                 aria-disabled={index === images.length - 1}
                 onClick={() => goTo(index + 1)}
               >
@@ -92,7 +95,7 @@ export default function Lightbox({ images, initialIndex, title, onClose }: Light
           <button
             type="button"
             className="icon-btn"
-            aria-label="Close"
+            aria-label={media.close}
             onClick={() => dialogRef.current?.close()}
           >
             <Icon name="close" size={24} />

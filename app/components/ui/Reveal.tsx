@@ -1,7 +1,7 @@
 import type { CSSProperties, ReactNode } from "react";
 import { useReveal } from "~/hooks/useReveal";
 
-export type RevealEffect = "rise" | "pop" | "slide-left" | "slide-right";
+export type RevealEffect = "rise" | "slide-left" | "slide-right";
 
 interface RevealProps {
   children: ReactNode;

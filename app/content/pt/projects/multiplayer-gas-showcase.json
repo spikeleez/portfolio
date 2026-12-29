@@ -1,0 +1,12 @@
+{
+  "A top-down RPG that studies the Gameplay Ability System in multiplayer.": "Um RPG visto de cima que estuda o Gameplay Ability System em multiplayer.",
+  "I built this multiplayer RPG while taking a course on the Gameplay Ability System.": "Fiz este RPG multiplayer durante um curso sobre o Gameplay Ability System.",
+  "The repository is open to show how I learned it and how far I got.": "O repositório está aberto para mostrar como aprendi e até onde cheguei.",
+  "Attributes replicate to clients, targeting runs inside a prediction window, and a custom calculation resolves damage with armor, block, critical hits and resistances. Enemies run on behavior trees with their own C++ tasks and services.": "Os atributos são replicados para os clientes, a mira roda dentro de uma janela de predição, e um cálculo próprio resolve o dano com armadura, bloqueio, acertos críticos e resistências. Os inimigos usam behavior trees com tasks e services próprios em C++.",
+  "Replicated attribute set with primary, secondary and resistance attributes": "Conjunto de atributos replicado, com atributos primários, secundários e de resistência",
+  "Client prediction for targeting": "Predição no cliente para a mira",
+  "Custom damage calculation": "Cálculo de dano próprio",
+  "Melee and projectile abilities": "Habilidades corpo a corpo e de projétil",
+  "Attribute menu driven by widget controllers": "Menu de atributos controlado por widget controllers",
+  "A mage casting fire at a goblin, with pickups and damage numbers around": "Uma maga lançando fogo em um goblin, com itens e números de dano em volta"
+}

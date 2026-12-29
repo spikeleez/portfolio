@@ -5,7 +5,7 @@ interface TiltProps {
   className?: string;
 }
 
-const MAX_ANGLE = 7;
+const MAX_ANGLE = 4;
 
 /** Leans its content towards the mouse, with a soft light following the pointer. */
 export default function Tilt({ children, className = "" }: TiltProps) {

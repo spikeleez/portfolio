@@ -1,0 +1,7 @@
+{
+  "Gameplay Framework Plugins": "Plugins de Framework de Gameplay",
+  "Five modular plugins that a new game can start from: abilities, sessions, camera, game modes and interaction.": "Cinco plugins modulares para começar um jogo novo: habilidades, sessões, câmera, modos de jogo e interação.",
+  "A set of plugins I build once and use across projects.": "Um conjunto de plugins que construo uma vez e uso em vários projetos.",
+  "Each one solves a single problem and can be used on its own.": "Cada um resolve um único problema e pode ser usado sozinho.",
+  "CommonAbilities adds input, costs and attributes over the Gameplay Ability System. CommonSessions handles matchmaking, parties and lobbies. CommonCamera builds camera modes from small fragments. Gameplay Experiences assembles modular game modes, and Gameplay Interaction covers interactable objects.": "O CommonAbilities adiciona input, custos e atributos sobre o Gameplay Ability System. O CommonSessions cuida de matchmaking, grupos e lobbies. O CommonCamera monta modos de câmera a partir de pequenos fragmentos. O Gameplay Experiences monta modos de jogo modulares, e o Gameplay Interaction cobre objetos interativos."
+}

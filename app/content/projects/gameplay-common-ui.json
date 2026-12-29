@@ -8,7 +8,8 @@
   "team": "Spike Plugins",
   "engine": "Unreal Engine 5.7, 5.8 and 5.9",
   "summary": "A complete UI framework for Unreal Engine, sold on Fab: menus, settings, dialogs, notifications and themes.",
-  "description": "Gameplay Common UI is a UI framework built on Epic's CommonUI. It gives every player a layout, puts screens on tagged layers, and takes care of what surrounds them: transitions, dialogs, notifications, fades, themes, input focus and a full settings menu. All of it works from Blueprint and C++.\n\nVersion 3.0 brought a new look and rebuilt the settings module, so a new setting is made in a data asset instead of code. The documentation and a free playable demo are public.",
+  "lead": "A UI framework built on Epic's CommonUI, ready to use from Blueprint and C++.",
+  "description": "It gives every player a layout, puts screens on tagged layers, and takes care of what surrounds them: transitions, dialogs, notifications, fades, themes, input focus and a full settings menu.\n\nVersion 3.0 brought a new look and rebuilt the settings module, so a new setting is made in a data asset instead of code.",
   "languages": [
     "C++",
     "Blueprints"
@@ -26,15 +27,53 @@
   ],
   "features": [
     "Screens on layers identified by gameplay tags",
-    "Settings menu with six layouts and 81 options",
-    "Themes that restyle the whole UI live, with a high contrast version",
-    "Dialogs, notifications and tutorials ready to use",
     "Key rebinding and icons for keyboard, Xbox and PlayStation",
+    "Radial menu",
     "One plugin for three engine versions"
+  ],
+  "highlights": [
+    {
+      "title": "A settings menu with six layouts and 81 options",
+      "text": "New settings are made in a data asset, without writing code.",
+      "media": [
+        "media/projects/gameplay-common-ui/settings-sidebar.webp"
+      ]
+    },
+    {
+      "title": "Themes that restyle the whole UI live",
+      "text": "A high contrast version is included.",
+      "media": [
+        "media/projects/gameplay-common-ui/theme-light.webp",
+        "media/projects/gameplay-common-ui/theme-contrast.webp"
+      ]
+    },
+    {
+      "title": "Dialogs, notifications and tutorials ready to use",
+      "text": "Downloads, invitations and other notifications stack on the screen.",
+      "media": [
+        "media/projects/gameplay-common-ui/notifications.mp4"
+      ]
+    },
+    {
+      "title": "Accessibility settings built in",
+      "text": "The accessibility page includes a color vision test in the detail panel.",
+      "media": [
+        "media/projects/gameplay-common-ui/settings-accessibility.webp"
+      ]
+    }
   ],
   "cover": {
     "src": "media/projects/gameplay-common-ui/cover.webp",
     "alt": "Gameplay Common UI, menus, settings and HUD for Unreal Engine"
+  },
+  "clip": {
+    "src": "media/projects/gameplay-common-ui/clip.mp4",
+    "mobileSrc": "media/projects/gameplay-common-ui/clip-mobile.mp4",
+    "poster": "media/projects/gameplay-common-ui/clip.webp"
+  },
+  "backdrop": {
+    "src": "media/projects/gameplay-common-ui/backdrop.webp",
+    "alt": "Character looking over a harbor in the main menu of the plugin"
   },
   "media": [
     {
@@ -92,7 +131,7 @@
   "links": [
     {
       "kind": "store",
-      "label": "Fab",
+      "label": "Get it on Fab",
       "url": "https://www.fab.com/listings/57409a78-7021-4d09-8b92-9d0fae94e4a5"
     },
     {
@@ -106,6 +145,7 @@
       "url": "https://drive.google.com/drive/folders/1TX4M3Uvm01mLE_njcqpix2rsxgfXW6A1"
     }
   ],
+  "callToAction": "Build your next UI with Gameplay Common UI",
   "codeSnippets": [],
   "featured": true,
   "draft": false,

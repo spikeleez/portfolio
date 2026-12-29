@@ -53,7 +53,7 @@ export default function ProjectList({
           return (
             <li
               key={slug}
-              className="flex items-center gap-4 rounded-node border border-line bg-surface p-3"
+              className="flex items-center gap-4 rounded-media border border-line bg-surface p-3"
             >
               <div className="hidden aspect-video w-32 shrink-0 overflow-hidden rounded-control bg-ground sm:block">
                 {cover ? (

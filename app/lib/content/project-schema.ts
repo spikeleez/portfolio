@@ -84,12 +84,28 @@ export const codeSnippetSchema = z.object({
   code: z.string(),
 });
 
+/** Short silent loop that plays behind text. */
+export const clipSchema = z.object({
+  src: assetSchema,
+  /** Smaller file for phones. */
+  mobileSrc: assetSchema.optional(),
+  poster: assetSchema,
+});
+
+export const highlightSchema = z.object({
+  title: z.string().min(1),
+  text: z.string().default(""),
+  /** `src` of the entries of `media` shown with it. */
+  media: z.array(assetSchema).default([]),
+});
+
 export const projectSchema = z.object({
   slug: z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, "Use lowercase letters, numbers and hyphens"),
   title: z.string().min(1),
   category: z.enum(idsOf(PROJECT_CATEGORIES)),
   status: z.enum(idsOf(PROJECT_STATUSES)),
   summary: z.string().default(""),
+  lead: z.string().default(""),
   description: z.string().default(""),
   period: z.string().default(""),
   role: z.string().default(""),
@@ -99,9 +115,13 @@ export const projectSchema = z.object({
   technologies: z.array(z.string()).default([]),
   platforms: z.array(z.enum(idsOf(PLATFORMS))).default([]),
   features: z.array(z.string()).default([]),
+  highlights: z.array(highlightSchema).default([]),
   cover: imageSchema.optional(),
+  clip: clipSchema.optional(),
+  backdrop: imageSchema.optional(),
   media: z.array(mediaSchema).default([]),
   links: z.array(linkSchema).default([]),
+  callToAction: z.string().default(""),
   codeSnippets: z.array(codeSnippetSchema).default([]),
   featured: z.boolean().default(false),
   draft: z.boolean().default(false),
@@ -115,6 +135,8 @@ export type ProjectStatus = Project["status"];
 export type ProjectMedia = z.infer<typeof mediaSchema>;
 export type ProjectLink = z.infer<typeof linkSchema>;
 export type ProjectImage = z.infer<typeof imageSchema>;
+export type ProjectClip = z.infer<typeof clipSchema>;
+export type ProjectHighlight = z.infer<typeof highlightSchema>;
 export type CodeSnippet = z.infer<typeof codeSnippetSchema>;
 export type Platform = Project["platforms"][number];
 export type LinkKind = ProjectLink["kind"];

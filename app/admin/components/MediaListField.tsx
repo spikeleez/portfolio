@@ -145,7 +145,7 @@ export default function MediaListField({ media, uploads, errors, onChange }: Med
 }
 
 function MediaPreview({ item }: { item: ProjectMedia }) {
-  const frame = "aspect-video w-full rounded-control bg-ground-deep object-cover";
+  const frame = "aspect-video w-full rounded-control bg-ground object-cover";
   if (item.type === "image") return <AssetImage src={item.src} className={frame} />;
   if (item.src && !EXTERNAL_URL.test(item.src)) {
     return <video src={resolveAsset(item.src)} controls muted preload="metadata" className={frame} />;

@@ -1,0 +1,11 @@
+{
+  "Saving and loading for Unreal Engine that is asynchronous, encrypted and hard to corrupt.": "Salvamento e carregamento para Unreal Engine: assíncrono, criptografado e difícil de corromper.",
+  "Blackbox saves any struct a game defines.": "O Blackbox salva qualquer struct definida pelo jogo.",
+  "Compression, encryption and disk work run on worker threads, so the game keeps its frame rate, and if a file is damaged the newest valid backup is used.": "Compressão, criptografia e acesso ao disco rodam em threads separadas, então o jogo mantém a taxa de quadros, e se um arquivo estiver danificado o backup válido mais recente é usado.",
+  "It also handles versions, so an old save can be migrated when the game changes.": "Ele também cuida de versões, então um save antigo pode ser migrado quando o jogo muda.",
+  "Atomic writes with rotating backups": "Gravação atômica com backups rotativos",
+  "Authenticated encryption with a key per slot": "Criptografia autenticada com uma chave por slot",
+  "Progress for loading screens": "Progresso para telas de carregamento",
+  "Migrations between versions": "Migrações entre versões",
+  "Slot inspector and console commands": "Inspetor de slots e comandos de console"
+}

@@ -1,0 +1,12 @@
+{
+  "Inventory System": "Sistema de Inventário",
+  "A multiplayer grid inventory where every item is a real actor in the world.": "Um inventário em grade para multiplayer em que cada item é um actor real no mundo.",
+  "The same item goes from the ground to a backpack, to another player and back to the ground, without being recreated.": "O mesmo item vai do chão para uma mochila, para outro jogador e de volta ao chão, sem ser recriado.",
+  "The server decides, and the client predicts, so moving items feels immediate.": "O servidor decide e o cliente prevê, então mover itens parece imediato.",
+  "Items are data assets built from fragments: a sword, a ration and a backpack differ only in the fragments they list. It was checked with two clients, 200 ms of latency and packet loss.": "Os itens são data assets montados com fragmentos: uma espada, uma ração e uma mochila só diferem nos fragmentos que listam. Foi testado com dois clientes, 200 ms de latência e perda de pacotes.",
+  "Grid layouts, stacking, rotation and weight": "Layouts em grade, empilhamento, rotação e peso",
+  "Containers inside containers": "Recipientes dentro de recipientes",
+  "Loot and search": "Loot e busca",
+  "Works with Iris and the generic replicator": "Funciona com o Iris e com o replicador genérico",
+  "139 automated tests": "139 testes automatizados"
+}

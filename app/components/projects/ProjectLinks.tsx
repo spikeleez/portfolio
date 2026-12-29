@@ -1,27 +1,22 @@
 import Button from "~/components/ui/Button";
-import { linkIcons } from "~/lib/content/project-icons";
-import { labelOf, LINK_KINDS, type ProjectLink } from "~/lib/content/project-schema";
+import type { ProjectLink } from "~/lib/content/project-schema";
+import { useMessages } from "~/lib/i18n/useLocale";
 
 interface ProjectLinksProps {
   links: ProjectLink[];
 }
 
 export default function ProjectLinks({ links }: ProjectLinksProps) {
-  if (links.length === 0) return null;
+  const { linkKinds } = useMessages();
 
-  return (
-    <div className="flex flex-wrap gap-3">
-      {links.map((link, index) => (
-        <Button
-          key={link.url}
-          to={link.url}
-          variant={index === 0 ? "primary" : "secondary"}
-          icon={linkIcons[link.kind]}
-          trailingIcon="external"
-        >
-          {link.label || labelOf(LINK_KINDS, link.kind)}
-        </Button>
-      ))}
-    </div>
-  );
+  return links.map((link, index) => (
+    <Button
+      key={link.url}
+      to={link.url}
+      variant={index === 0 ? "primary" : "secondary"}
+      trailingIcon={index === 0 ? "arrow-right" : undefined}
+    >
+      {link.label || linkKinds[link.kind]}
+    </Button>
+  ));
 }

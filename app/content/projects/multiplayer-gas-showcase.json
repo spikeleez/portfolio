@@ -8,7 +8,8 @@
   "team": "",
   "engine": "Unreal Engine 5.3",
   "summary": "A top-down RPG that studies the Gameplay Ability System in multiplayer.",
-  "description": "I built this multiplayer RPG while taking a course on the Gameplay Ability System. The repository is open to show how I learned it and how far I got.\n\nAttributes replicate to clients, targeting runs inside a prediction window, and a custom calculation resolves damage with armor, block, critical hits and resistances. Enemies run on behavior trees with their own C++ tasks and services.",
+  "lead": "I built this multiplayer RPG while taking a course on the Gameplay Ability System.",
+  "description": "The repository is open to show how I learned it and how far I got.\n\nAttributes replicate to clients, targeting runs inside a prediction window, and a custom calculation resolves damage with armor, block, critical hits and resistances. Enemies run on behavior trees with their own C++ tasks and services.",
   "languages": [
     "C++",
     "Blueprints"

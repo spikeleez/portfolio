@@ -1,4 +1,5 @@
-import Icon, { type IconName } from "~/components/ui/Icon";
+import Icon from "~/components/ui/Icon";
+import { useMessages } from "~/lib/i18n/useLocale";
 import type { VideoSource } from "~/lib/video";
 import FallbackImage from "./FallbackImage";
 
@@ -10,9 +11,7 @@ interface VideoCoverProps {
 }
 
 export default function VideoCover({ source, title, posters, onPlay }: VideoCoverProps) {
-  const providerIcon: IconName = source.kind === "embed" ? source.provider : "video";
-  const badge = source.kind === "embed" ? source.providerLabel : "Play video";
-  const accessibleName = source.kind === "embed" ? `Play video on ${badge}: ${title}` : `${badge}: ${title}`;
+  const { media } = useMessages();
   const firstFrame = source.kind === "file" && (
     <video
       src={`${source.fileUrl}#t=0.1`}
@@ -21,7 +20,7 @@ export default function VideoCover({ source, title, posters, onPlay }: VideoCove
       preload="metadata"
       tabIndex={-1}
       aria-hidden="true"
-      className="size-full object-cover"
+      className="media-image"
     />
   );
 
@@ -29,23 +28,12 @@ export default function VideoCover({ source, title, posters, onPlay }: VideoCove
     <button
       type="button"
       onClick={onPlay}
-      aria-label={accessibleName}
+      aria-label={media.playVideo(title)}
       className="group absolute inset-0 -outline-offset-4"
     >
-      <FallbackImage
-        sources={posters}
-        alt=""
-        className="size-full object-cover"
-        fallback={firstFrame}
-      />
-      <span className="absolute inset-0 grid place-items-center bg-black/25 transition-colors group-hover:bg-black/10">
-        <span className="play-badge">
-          <Icon name="play" size={36} className="translate-x-0.5 fill-current" />
-        </span>
-      </span>
-      <span className="absolute bottom-3 left-3 flex items-center gap-2 rounded-control bg-black/75 px-3 py-1.5 text-sm text-white">
-        <Icon name={providerIcon} size={16} />
-        {badge}
+      <FallbackImage sources={posters} alt="" className="media-image" fallback={firstFrame} />
+      <span className="play-badge">
+        <Icon name="play" size={18} />
       </span>
     </button>
   );

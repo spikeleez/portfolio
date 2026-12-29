@@ -8,7 +8,8 @@
   "team": "Layoff Studio",
   "engine": "Unreal Engine 5.8",
   "summary": "A co-op survival FPS where players hold out against waves of zombies.",
-  "description": "Infection is a co-op first-person shooter in development at Layoff Studio. Players survive waves of zombies, spend the points they earn, and revive teammates who go down.\n\nI am one of the main programmers. I work on abilities, interactable objects, the lobby and interface, spectating, enemy AI and the base systems under them.",
+  "lead": "Players survive waves of zombies, spend the points they earn, and revive teammates who go down.",
+  "description": "Infection is a co-op first-person shooter in development at Layoff Studio.\n\nI am one of the main programmers. I work on abilities, interactable objects, the lobby and interface, spectating, enemy AI and the base systems under them.",
   "languages": [
     "C++",
     "Blueprints"
@@ -22,15 +23,41 @@
   ],
   "platforms": [],
   "features": [
-    "Abilities and damage on the Gameplay Ability System",
     "Downed, revive and spectator flow",
-    "Enemy AI with StateTree",
     "Doors, traps and other interactables",
     "Lobby and menus with MVVM"
+  ],
+  "highlights": [
+    {
+      "title": "Enemy AI with StateTree",
+      "text": "Enemies, doors bought with points and weapons, in a test level.",
+      "media": [
+        "media/projects/infection/gameplay.mp4"
+      ]
+    },
+    {
+      "title": "Abilities and damage on the Gameplay Ability System",
+      "text": "Weapons and damage feedback on training dummies.",
+      "media": [
+        "media/projects/infection/weapons.mp4"
+      ]
+    },
+    {
+      "title": "Tools inside the editor",
+      "text": "Crosshair and equipment editors inside Unreal.",
+      "media": [
+        "media/projects/infection/editor-tools.mp4"
+      ]
+    }
   ],
   "cover": {
     "src": "media/projects/infection/cover.webp",
     "alt": "Infection logo over a dark background with sound waves"
+  },
+  "clip": {
+    "src": "media/projects/infection/clip.mp4",
+    "mobileSrc": "media/projects/infection/clip-mobile.mp4",
+    "poster": "media/projects/infection/clip.webp"
   },
   "media": [
     {
@@ -38,21 +65,21 @@
       "src": "media/projects/infection/gameplay.mp4",
       "poster": "media/projects/infection/gameplay.webp",
       "alt": "First-person view of a player shooting enemies that close in, opening doors with points and reloading",
-      "caption": "Enemies, doors bought with points and weapons, in a test level"
+      "caption": "Gameplay in a test level"
     },
     {
       "type": "video",
       "src": "media/projects/infection/weapons.mp4",
       "poster": "media/projects/infection/weapons.webp",
       "alt": "A rifle and a pistol hitting orange dummies, with damage numbers and health bars",
-      "caption": "Weapons and damage feedback on training dummies"
+      "caption": ""
     },
     {
       "type": "video",
       "src": "media/projects/infection/editor-tools.mp4",
       "poster": "media/projects/infection/editor-tools.webp",
       "alt": "Unreal Editor windows changing the crosshair color live and editing the parts of a rifle",
-      "caption": "Crosshair and equipment editors inside Unreal"
+      "caption": ""
     }
   ],
   "links": [],

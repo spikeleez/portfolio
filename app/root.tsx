@@ -10,6 +10,10 @@ import {
 } from "react-router";
 import Button from "~/components/ui/Button";
 import { resolveAsset } from "~/lib/assets";
+import { LOCALES } from "~/lib/i18n/locale";
+import { useLocale, useMessages } from "~/lib/i18n/useLocale";
+import { preferencesScript } from "~/lib/preferences-script";
+import { DEFAULT_THEME, THEME_COLORS } from "~/lib/theme";
 import type { Route } from "./+types/root";
 import "./app.css";
 
@@ -20,12 +24,16 @@ export const links: Route.LinksFunction = () => [
 ];
 
 export function Layout({ children }: { children: ReactNode }) {
+  const locale = useLocale();
+  const htmlLang = LOCALES.find(({ id }) => id === locale)?.htmlLang;
+
   return (
-    <html lang="en">
+    <html lang={htmlLang} data-theme={DEFAULT_THEME} suppressHydrationWarning>
       <head>
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <meta name="theme-color" content="#17181b" />
+        <meta name="theme-color" content={THEME_COLORS[DEFAULT_THEME]} suppressHydrationWarning />
+        <script dangerouslySetInnerHTML={{ __html: preferencesScript }} />
         <Meta />
         <Links />
       </head>
@@ -47,20 +55,17 @@ export default function App() {
 }
 
 export function ErrorBoundary({ error }: Route.ErrorBoundaryProps) {
+  const { common, errors } = useMessages();
   const isNotFound = isRouteErrorResponse(error) && error.status === 404;
   const stack = import.meta.env.DEV && error instanceof Error ? error.stack : undefined;
 
   return (
     <main className="container-page section">
-      <h1 className="heading-lg">{isNotFound ? "Page not found" : "Something went wrong"}</h1>
-      <p className="mt-4 text-lg text-ink-muted">
-        {isNotFound
-          ? "This address does not exist or has moved."
-          : "The page could not be loaded. Try again in a moment."}
-      </p>
-      <div className="mt-8">
-        <Button to="/" variant="primary" icon="arrow-left">
-          Back to home
+      <h1 className="heading-xl">{isNotFound ? errors.notFoundTitle : errors.failureTitle}</h1>
+      <p className="mt-6 text-xl text-ink-muted">{isNotFound ? errors.notFoundText : errors.failureText}</p>
+      <div className="mt-10">
+        <Button to="/" variant="primary">
+          {common.backToHome}
         </Button>
       </div>
       {stack && (

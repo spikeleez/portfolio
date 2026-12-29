@@ -1,3 +1,5 @@
+import { withStorage } from "~/lib/storage";
+
 const STORAGE_KEY = "portfolio-editor-token";
 
 export function readToken(): string | null {
@@ -17,13 +19,4 @@ export function clearToken(): void {
     sessionStorage.removeItem(STORAGE_KEY);
     localStorage.removeItem(STORAGE_KEY);
   }, undefined);
-}
-
-/** Browsers throw on any storage access when the visitor blocks site data. */
-function withStorage<T>(access: () => T, fallback: T): T {
-  try {
-    return access();
-  } catch {
-    return fallback;
-  }
 }

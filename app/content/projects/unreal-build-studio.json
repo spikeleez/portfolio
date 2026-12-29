@@ -8,7 +8,8 @@
   "team": "",
   "engine": "",
   "summary": "A desktop app that builds Unreal Engine projects and publishes them to Steam in one click.",
-  "description": "Unreal Build Studio puts the release of an Unreal game in one window. It picks the branch, sets the version, runs the Unreal build and uploads the result to Steam. It can build another branch without touching the folder you are working in, and a failed run continues from the step that broke.\n\nIt follows an earlier tool I wrote in C# for the same job, Unreal Steam Automation.",
+  "lead": "Unreal Build Studio puts the release of an Unreal game in one window.",
+  "description": "It picks the branch, sets the version, runs the Unreal build and uploads the result to Steam. It can build another branch without touching the folder you are working in, and a failed run continues from the step that broke.\n\nIt follows an earlier tool I wrote in C# for the same job, Unreal Steam Automation.",
   "languages": [
     "Rust",
     "TypeScript"

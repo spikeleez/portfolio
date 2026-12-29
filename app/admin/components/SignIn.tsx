@@ -74,7 +74,7 @@ export default function SignIn({ initialError, onSignIn }: SignInProps) {
           </li>
         </ol>
         <div>
-          <Button to={buildTokenCreationUrl()} icon="github" trailingIcon="external">
+          <Button to={buildTokenCreationUrl()} trailingIcon="external">
             Criar chave no GitHub
           </Button>
         </div>

@@ -2,225 +2,113 @@
   .hero {
     position: relative;
     isolation: isolate;
-    --pin-0: #6cb8ff;
-    --pin-1: #7fd18b;
-    --pin-2: #f3c14b;
-    --pin-3: #f08bd0;
-
+    display: flex;
+    align-items: flex-end;
+    min-height: max(42rem, min(100svh, 60rem));
+    margin-top: calc(var(--header-height) * -1);
+    padding-top: calc(var(--header-height) + 8rem);
+    padding-bottom: 2.5rem;
     overflow: clip;
-    border-bottom: 1px solid var(--color-line);
+    background: var(--color-ground);
   }
 
-  .hero::before {
+  .hero-stage {
+    position: absolute;
+    inset: 0 0 30%;
+    z-index: -1;
+    overflow: hidden;
+  }
+
+  .hero-stage::after {
     content: "";
     position: absolute;
-    inset: -8rem 0;
-    z-index: -1;
+    inset: 0;
     background:
-      linear-gradient(#0d0e10 1px, transparent 1px) 0 0 / 8rem 8rem,
-      linear-gradient(90deg, #0d0e10 1px, transparent 1px) 0 0 / 8rem 8rem,
-      linear-gradient(#212327 1px, transparent 1px) 0 0 / 1rem 1rem,
-      linear-gradient(90deg, #212327 1px, transparent 1px) 0 0 / 1rem 1rem,
-      var(--color-ground);
+      linear-gradient(var(--color-ground) 2.5rem, transparent 9rem),
+      linear-gradient(transparent 40%, rgb(11 11 12 / 0.86) 78%, var(--color-ground));
   }
 
   .hero-layout {
     display: grid;
-    align-items: center;
-    gap: 3rem;
-    padding-block: clamp(2.5rem, 6vw, 4.5rem);
+    gap: 2.5rem;
   }
 
-  .hero-graph {
-    position: relative;
-    display: grid;
-    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
-    gap: clamp(2.5rem, 7vw, 5.5rem);
-    align-items: center;
-  }
-
-  .hero-wires {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    overflow: visible;
-    pointer-events: none;
-  }
-
-  [data-pin="0"] {
-    --pin-color: var(--pin-0);
-  }
-
-  [data-pin="1"] {
-    --pin-color: var(--pin-1);
-  }
-
-  [data-pin="2"] {
-    --pin-color: var(--pin-2);
-  }
-
-  [data-pin="3"] {
-    --pin-color: var(--pin-3);
-  }
-
-  .hero-wire {
-    fill: none;
-    stroke: var(--pin-color);
-    stroke-width: 2.5;
-    stroke-linecap: round;
-    transition:
-      opacity 180ms,
-      stroke-width 180ms;
-  }
-
-  .hero-wire[data-dimmed] {
-    opacity: 0.15;
-  }
-
-  .hero-wire[data-highlighted] {
-    stroke-width: 4;
-  }
-
-  .hero-wire-pulse {
-    display: none;
-  }
-
-  .hero-skills,
-  .hero-projects {
-    position: relative;
+  .showreel {
     display: flex;
-    flex-direction: column;
-  }
-
-  .hero-skills {
-    gap: clamp(1.5rem, 5vw, 3.5rem);
-  }
-
-  .hero-projects {
+    align-items: center;
     gap: 1.25rem;
+    min-width: 0;
   }
 
-  .hero-skill {
-    position: relative;
-    display: flex;
-    align-items: center;
-    gap: 0.625rem;
-    padding: 0.75rem 1.5rem 0.75rem 0.875rem;
-    border: 1px solid var(--color-line);
-    border-radius: var(--radius-node);
-    background: var(--color-surface);
-    box-shadow: var(--shadow-node);
-    font-size: 1rem;
-    font-weight: 600;
-    line-height: 1.2;
+  .showreel-clips {
+    display: grid;
+    flex: 1;
+    grid-auto-columns: minmax(0, 1fr);
+    grid-auto-flow: column;
+    gap: 1.25rem;
+    min-width: 0;
   }
 
-  .hero-skill > svg {
-    color: var(--pin-color);
+  .showreel-clip {
+    display: grid;
+    gap: 0.75rem;
+    width: 100%;
+    padding-block: 0.75rem;
+    color: var(--color-ink-muted);
+    font-size: 0.9375rem;
+    text-align: left;
+    transition: color 180ms;
   }
 
-  .hero-pin {
-    width: 0.75rem;
-    height: 0.75rem;
-    flex: none;
-    border: 2px solid var(--pin-color, var(--color-ink));
-    border-radius: 50%;
-    background: var(--color-ground-deep);
+  .showreel-clip:hover,
+  .showreel-clip[aria-current] {
+    color: var(--color-ink);
   }
 
-  .hero-skill .hero-pin {
-    position: absolute;
-    top: calc(50% - 0.375rem);
-    right: -0.375rem;
+  .showreel-track {
+    height: 2px;
+    background: rgb(244 244 245 / 0.28);
   }
 
-  .hero-projects .hero-pin {
-    position: absolute;
-    bottom: 1.125rem;
-    left: -0.375rem;
-  }
-
-  .hero-projects > li {
-    position: relative;
-  }
-
-  .hero-projects > li {
-    width: min(100%, 17rem);
-  }
-
-  .hero-projects > li:nth-child(even) {
-    align-self: flex-end;
-  }
-
-  .hero-project-title {
-    padding: 0.75rem 1rem;
-    font-weight: 600;
-    line-height: 1.2;
-  }
-
-  @media (hover: hover) and (pointer: fine) {
-    .hero-skill,
-    .hero-projects .node-card {
-      cursor: grab;
-    }
-
-    .hero-skill:active,
-    .hero-projects .node-card:active {
-      cursor: grabbing;
-    }
-
-    .hero-projects .node-card {
-      transform: none;
-    }
-  }
-
-  @media (max-width: 40rem) {
-    .hero-graph {
-      gap: 2.25rem;
-    }
-
-    .hero-skill {
-      padding: 0.625rem 0.875rem 0.625rem 0.625rem;
-      font-size: 0.875rem;
-    }
-
-    .hero-project-title {
-      font-size: 0.9375rem;
-    }
+  .showreel-progress {
+    display: block;
+    height: 100%;
+    background: var(--color-ink);
+    transform-origin: left;
   }
 
   @media (min-width: 64rem) {
+    .hero {
+      padding-bottom: 4.5rem;
+    }
+
+    .hero-stage {
+      inset: 0 0 0 13.9%;
+    }
+
+    .hero-stage::after {
+      background:
+        linear-gradient(var(--color-ground) 3rem, transparent 10rem),
+        linear-gradient(transparent, rgb(11 11 12 / 0.93) 72%, var(--color-ground)) bottom / 100% 25rem
+          no-repeat,
+        linear-gradient(
+          90deg,
+          var(--color-ground),
+          rgb(11 11 12 / 0.88) 35%,
+          rgb(11 11 12 / 0.12) 70%,
+          transparent
+        );
+    }
+
     .hero-layout {
-      grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
-      min-height: calc(100svh - 4rem);
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: flex-end;
+      gap: 4rem;
     }
 
-    .hero-projects > li {
-      width: 13.5rem;
+    .showreel-clips {
+      grid-auto-columns: minmax(0, 9.625rem);
     }
-  }
-
-  @media (min-width: 80rem) {
-    .hero-projects > li {
-      width: 15rem;
-    }
-  }
-
-  .spotlight {
-    position: relative;
-    isolation: isolate;
-    overflow: clip;
-    padding-block: clamp(3rem, 7vw, 6rem);
-    color: #fff;
-  }
-
-  .spotlight::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    background: var(--category-color);
   }
 
   .spotlight-platforms {
@@ -228,9 +116,11 @@
     flex-wrap: wrap;
     justify-content: space-between;
     gap: 1rem 2rem;
+    margin-top: clamp(3rem, 6vw, 4.5rem);
     padding-top: 1.75rem;
-    border-top: 1px solid rgb(255 255 255 / 0.35);
-    font-weight: 600;
+    border-top: 1px solid var(--color-line);
+    color: var(--color-ink-muted);
+    font-size: 0.9375rem;
   }
 
   .spotlight-platforms > li {
@@ -239,65 +129,18 @@
     gap: 0.625rem;
   }
 
-  .filter-bar {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-    margin-bottom: 2rem;
-  }
-
-  .filter {
-    position: relative;
-    isolation: isolate;
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    min-height: 2.75rem;
-    padding: 0.5rem 1rem;
-    border-radius: var(--radius-control);
-    background: var(--color-surface);
-    font-weight: 600;
-    transition: color 180ms;
-  }
-
-  .filter[aria-pressed="true"] {
-    color: var(--color-ground-deep);
-  }
-
-  .filter-active {
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    border-radius: inherit;
-    background: var(--color-ink);
-  }
-
-  .filter-count {
-    font-weight: 400;
-    opacity: 0.75;
-  }
-
   .skill-row {
     display: grid;
     gap: 1.25rem;
-    align-items: center;
     padding-block: 1.75rem;
-    border-bottom: 1px solid var(--color-line);
+    border-top: 1px solid var(--color-line);
   }
 
-  @media (min-width: 48rem) {
+  @media (min-width: 64rem) {
     .skill-row {
-      grid-template-columns: 1fr 2fr;
+      grid-template-columns: 26.5rem minmax(0, 1fr);
+      gap: 0;
     }
-  }
-
-  .skill {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.625rem;
-    padding: 0.625rem 1rem;
-    border-radius: var(--radius-control);
-    background: var(--color-surface);
   }
 
   .journey {
@@ -314,8 +157,8 @@
     position: absolute;
     top: 0.5rem;
     bottom: -0.5rem;
-    left: 0.4375rem;
-    width: 2px;
+    left: 0.375rem;
+    width: 1px;
     background: var(--color-ink);
     transform-origin: top;
   }
@@ -332,17 +175,18 @@
     position: absolute;
     top: 0.375rem;
     left: 0;
-    width: 1rem;
-    height: 1rem;
+    width: 0.75rem;
+    height: 0.75rem;
+    border: 1px solid var(--color-ink);
+    border-radius: 50%;
     background: var(--color-ink);
-    clip-path: polygon(0 0, 55% 0, 100% 50%, 55% 100%, 0 100%);
   }
 
   .journey-year {
     display: block;
     margin-bottom: 0.25rem;
     font-size: 1.5rem;
-    font-weight: 700;
+    font-weight: 500;
     line-height: 1.2;
   }
 
@@ -366,128 +210,43 @@
     }
 
     .journey-step::before {
-      top: calc(3.5rem - 1px);
+      top: 3.375rem;
       right: 0;
       bottom: auto;
       left: 0;
       width: auto;
-      height: 2px;
+      height: 1px;
       transform-origin: left;
     }
-  }
-
-  .contact {
-    background: var(--color-ink);
-    color: var(--color-ground-deep);
-  }
-
-  .contact .btn-primary {
-    background: var(--color-ground-deep);
-    color: var(--color-ink);
-  }
-
-  .contact .btn-secondary {
-    border-color: var(--color-ground-deep);
-    background: transparent;
-  }
-
-  .contact .btn-secondary:hover {
-    background: #fff;
-  }
-
-  .contact :focus-visible {
-    outline-color: var(--color-function);
   }
 }
 
 @media screen and (prefers-reduced-motion: no-preference) {
-  .hero-skill,
-  .hero-projects > li {
-    animation: node-in 620ms var(--ease-spring) backwards;
-    animation-delay: calc(var(--order) * 70ms);
-  }
-
-  .hero-projects > li {
-    animation-delay: calc(140ms + var(--order) * 90ms);
-  }
-
   .hero-copy > :not(h1) {
-    animation: copy-in 520ms var(--ease-out-soft) backwards;
+    animation: copy-in 700ms var(--ease-out-soft) 250ms backwards;
   }
 
   .hero-copy > :nth-child(3) {
-    animation-delay: 70ms;
+    animation-delay: 325ms;
   }
 
   .hero-copy > :nth-child(4) {
-    animation-delay: 140ms;
+    animation-delay: 400ms;
   }
 
-  .hero-wire-line {
-    stroke-dasharray: 1;
-    animation: wire-draw 700ms var(--ease-out-soft) backwards;
-    animation-delay: calc(480ms + var(--order) * 45ms);
+  .showreel-progress {
+    animation: showreel-progress var(--clip-duration) linear forwards;
   }
 
-  .hero-wire-pulse {
-    display: inline;
-    stroke: #fff;
-    stroke-width: 5;
-    stroke-dasharray: 0.001 1.2;
-    animation: wire-pulse 2.6s cubic-bezier(0.45, 0, 0.55, 1) infinite backwards;
-    animation-delay: calc(1.3s + var(--order) * 340ms);
-  }
-
-  .hero-graph[data-offscreen] .hero-wire-pulse {
-    display: none;
-  }
-
-  .filter:active {
-    scale: 0.95;
-  }
-
-  .skill {
-    transition:
-      background-color 180ms,
-      translate 420ms var(--ease-spring);
-  }
-
-  .skill:hover {
-    background: var(--color-surface-raised);
-    translate: 0 -4px;
-  }
-
-  .skill > svg {
-    transition: rotate 520ms var(--ease-spring);
-  }
-
-  .skill:hover > svg {
-    rotate: -14deg;
+  .showreel[data-playing="false"] .showreel-progress {
+    animation-play-state: paused;
   }
 
   @supports (animation-timeline: view()) {
-    .hero::before {
-      animation: grid-drift linear both;
-      animation-timeline: scroll(root);
-      animation-range: 0 100vh;
-    }
-
     .hero-copy {
       animation: hero-copy-out linear both;
       animation-timeline: scroll(root);
       animation-range: 0 90vh;
-    }
-
-    .hero-graph {
-      animation: hero-graph-out linear both;
-      animation-timeline: scroll(root);
-      animation-range: 0 90vh;
-    }
-
-    .spotlight::before {
-      animation: band-open linear both;
-      animation-timeline: view();
-      animation-range: entry 10% cover 42%;
     }
 
     .spotlight-cover {
@@ -497,7 +256,7 @@
     }
 
     .journey-step:not(:last-child)::before {
-      animation: wire-grow-down linear both;
+      animation: line-grow-down linear both;
       animation-timeline: view();
       animation-range: entry 60% cover 45%;
     }
@@ -510,10 +269,10 @@
 
       .journey-stage {
         position: sticky;
-        top: 4rem;
+        top: var(--header-height);
         display: grid;
         align-items: center;
-        min-height: calc(100svh - 4rem);
+        min-height: calc(100svh - var(--header-height));
       }
 
       .journey-step {
@@ -529,12 +288,16 @@
         animation-range: contain var(--start) contain var(--end);
       }
 
+      .journey-year {
+        animation-name: year-on;
+      }
+
       .journey-pin {
         animation-name: pin-on;
       }
 
       .journey-step:not(:last-child)::before {
-        animation-name: wire-grow-right;
+        animation-name: line-grow-right;
         animation-timeline: --journey;
         animation-range: contain var(--end) contain calc(var(--end) + 90% / var(--steps));
       }
@@ -542,49 +305,16 @@
   }
 }
 
-@keyframes node-in {
+@keyframes showreel-progress {
   from {
-    opacity: 0;
-    scale: 0.7;
-    translate: 0 1.5rem;
+    scale: 0 1;
   }
 }
 
 @keyframes copy-in {
   from {
     opacity: 0;
-    translate: 0 1.25rem;
-  }
-}
-
-@keyframes wire-draw {
-  from {
-    opacity: 0;
-    stroke-dashoffset: 1;
-  }
-}
-
-@keyframes wire-pulse {
-  from {
-    opacity: 1;
-    stroke-dashoffset: 0;
-  }
-
-  55% {
-    opacity: 1;
-    stroke-dashoffset: -1;
-  }
-
-  56%,
-  to {
-    opacity: 0;
-    stroke-dashoffset: -1;
-  }
-}
-
-@keyframes grid-drift {
-  to {
-    translate: 0 7rem;
+    translate: 0 2rem;
   }
 }
 
@@ -592,23 +322,6 @@
   to {
     opacity: 0;
     translate: 0 9rem;
-  }
-}
-
-@keyframes hero-graph-out {
-  to {
-    scale: 0.9;
-    translate: 0 4rem;
-  }
-}
-
-@keyframes band-open {
-  from {
-    clip-path: inset(12% 14% 12% 14% round 3rem);
-  }
-
-  to {
-    clip-path: inset(0 0 0 0 round 0);
   }
 }
 
@@ -622,13 +335,13 @@
   }
 }
 
-@keyframes wire-grow-down {
+@keyframes line-grow-down {
   from {
     scale: 1 0;
   }
 }
 
-@keyframes wire-grow-right {
+@keyframes line-grow-right {
   from {
     scale: 0 1;
   }
@@ -641,6 +354,12 @@
   }
 }
 
+@keyframes year-on {
+  from {
+    opacity: 0.45;
+  }
+}
+
 @keyframes pin-on {
   from {
     opacity: 0.3;
@@ -648,6 +367,6 @@
   }
 
   60% {
-    scale: 1.7;
+    scale: 1.5;
   }
 }

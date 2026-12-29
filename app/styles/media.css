@@ -8,57 +8,71 @@ html:has(dialog[open]) {
     position: relative;
     overflow: hidden;
     aspect-ratio: 16 / 9;
-    border: 1px solid var(--color-line);
-    border-radius: var(--radius-node);
-    background: var(--color-ground-deep);
+    border-radius: var(--radius-media);
+    background: var(--color-surface);
   }
 
-  .media-enter {
-    animation: media-enter 320ms var(--ease-out-soft);
+  .media-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: scale 500ms var(--ease-out-soft);
   }
 
-  .media-thumb {
-    position: relative;
-    flex: none;
-    width: clamp(6.5rem, 12vw, 9rem);
-    aspect-ratio: 16 / 9;
-    overflow: hidden;
-    border: 2px solid transparent;
-    border-radius: var(--radius-control);
-    background: var(--color-ground-deep);
-    opacity: 0.6;
-    transition:
-      opacity 180ms,
-      border-color 180ms;
-  }
-
-  .media-thumb:hover {
-    opacity: 1;
-  }
-
-  .media-thumb[aria-current="true"] {
-    border-color: var(--color-ink);
-    opacity: 1;
+  .group:hover > .media-image {
+    scale: 1.03;
   }
 
   .play-badge {
+    position: absolute;
+    right: 1rem;
+    bottom: 1rem;
     display: grid;
     place-items: center;
-    width: clamp(4rem, 8vw, 5.5rem);
+    width: 3rem;
     aspect-ratio: 1;
     border-radius: 50%;
-    background: var(--color-event);
-    color: #fff;
-    box-shadow: 0 10px 30px rgb(0 0 0 / 0.45);
-    transition:
-      transform 240ms var(--ease-out-soft),
-      background-color 180ms;
+    background: #f4f4f5;
+    color: #0b0b0c;
+    transition: scale 420ms var(--ease-spring);
   }
 
   .group:hover .play-badge,
   .group:focus-visible .play-badge {
-    transform: scale(1.08);
-    background: color-mix(in srgb, var(--color-event) 88%, #fff);
+    scale: 1.12;
+  }
+
+  .background-clip {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: left top;
+    opacity: 0;
+    transition: opacity 600ms;
+  }
+
+  .background-clip[data-visible="true"] {
+    opacity: 1;
+  }
+
+  .playback-toggle {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border: 1px solid var(--color-ink-faint);
+    border-radius: 50%;
+    transition:
+      border-color 180ms,
+      scale 420ms var(--ease-spring);
+  }
+
+  .playback-toggle:hover {
+    border-color: var(--color-ink);
+    scale: 1.08;
   }
 
   .video-controls {
@@ -86,8 +100,8 @@ html:has(dialog[open]) {
   .video-seek {
     --track: linear-gradient(
       to right,
-      var(--color-event) var(--played),
-      rgb(255 255 255 / 0.5) var(--played) var(--buffered),
+      #f4f4f5 var(--played),
+      rgb(255 255 255 / 0.45) var(--played) var(--buffered),
       rgb(255 255 255 / 0.25) var(--buffered)
     );
     display: block;
@@ -136,7 +150,7 @@ html:has(dialog[open]) {
     margin: 0;
     padding: 0;
     border: 0;
-    background: var(--color-ground-deep);
+    background: var(--color-ground);
     color: var(--color-ink);
   }
 

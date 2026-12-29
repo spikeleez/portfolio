@@ -1,6 +1,7 @@
 import { copyFileSync, cpSync, existsSync, readdirSync, readFileSync, rmSync } from "node:fs";
 import { join } from "node:path";
 import type { Config } from "@react-router/dev/config";
+import { LOCALES, localizePath } from "./app/lib/i18n/locale";
 
 const PROJECTS_DIR = new URL("./app/content/projects/", import.meta.url);
 
@@ -10,6 +11,11 @@ function getProjectPaths(): string[] {
     .map((file) => JSON.parse(readFileSync(new URL(file, PROJECTS_DIR), "utf-8")))
     .filter((project) => !project.draft)
     .map((project) => `/projects/${project.slug}`);
+}
+
+function getPrerenderedPaths(): string[] {
+  const pages = ["/", "/projects", ...getProjectPaths()];
+  return [...LOCALES.flatMap(({ id }) => pages.map((page) => localizePath(page, id))), "/admin"];
 }
 
 const BASENAME = process.env.VITE_BASE || "/";
@@ -31,7 +37,7 @@ function prepareForGitHubPages(clientDir: string): void {
 export default {
   ssr: false,
   basename: BASENAME,
-  prerender: () => ["/", "/projects", "/admin", ...getProjectPaths()],
+  prerender: getPrerenderedPaths,
   buildEnd: ({ reactRouterConfig }) =>
     prepareForGitHubPages(join(reactRouterConfig.buildDirectory, "client")),
 } satisfies Config;

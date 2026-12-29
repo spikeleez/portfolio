@@ -8,7 +8,8 @@
   "team": "",
   "engine": "Unreal Engine",
   "summary": "A small game made entirely in Blueprints to study inventory, weapons and interaction.",
-  "description": "A study game built only with Blueprints. It has a simple inventory, weapons, consumables and an interaction system.",
+  "lead": "A study game built only with Blueprints.",
+  "description": "It has a simple inventory, weapons, consumables and an interaction system.",
   "languages": [
     "Blueprints"
   ],
