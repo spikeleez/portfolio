@@ -101,6 +101,8 @@
     }
 
     .hero-layout {
+      --hero-drift: 4.5rem;
+
       grid-template-columns: minmax(0, 1fr) auto;
       align-items: flex-end;
       gap: 4rem;
@@ -243,8 +245,8 @@
   }
 
   @supports (animation-timeline: view()) {
-    .hero-copy {
-      animation: hero-copy-out linear both;
+    .hero-layout {
+      animation: hero-out linear both;
       animation-timeline: scroll(root);
       animation-range: 0 90vh;
     }
@@ -318,10 +320,10 @@
   }
 }
 
-@keyframes hero-copy-out {
+@keyframes hero-out {
   to {
     opacity: 0;
-    translate: 0 9rem;
+    translate: 0 var(--hero-drift, 0);
   }
 }
 
