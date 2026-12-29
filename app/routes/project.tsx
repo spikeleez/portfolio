@@ -1,5 +1,5 @@
 import CodeBlock from "~/components/projects/CodeBlock";
-import NextProject from "~/components/projects/page/NextProject";
+import MoreProjects from "~/components/projects/page/MoreProjects";
 import ProjectFacts from "~/components/projects/page/ProjectFacts";
 import ProjectHighlights from "~/components/projects/page/ProjectHighlights";
 import ProjectOpening from "~/components/projects/page/ProjectOpening";
@@ -8,13 +8,15 @@ import ProjectSpecs from "~/components/projects/page/ProjectSpecs";
 import ProjectLinks from "~/components/projects/ProjectLinks";
 import AnimatedHeading from "~/components/ui/AnimatedHeading";
 import Button from "~/components/ui/Button";
-import { getNextProject } from "~/lib/content/project-queries";
+import { getRelatedProjects } from "~/lib/content/project-queries";
 import { getProjectBySlug, getProjects } from "~/lib/content/projects";
 import { localeOf } from "~/lib/i18n/locale";
 import { getMessages } from "~/lib/i18n/messages";
 import { useLocale, useMessages } from "~/lib/i18n/useLocale";
 import { pageMeta } from "~/lib/meta";
 import "~/components/projects/page/project-page.css";
+
+const MAX_RELATED = 3;
 
 interface ProjectParams {
   params: { slug?: string };
@@ -52,7 +54,7 @@ export default function ProjectPage({ params }: ProjectParams) {
   if (!project) return <ProjectNotFound />;
 
   const { slug, codeSnippets, links, callToAction } = project;
-  const next = getNextProject(project, getProjects(locale));
+  const related = getRelatedProjects(project, getProjects(locale), MAX_RELATED);
 
   return (
     <article key={slug}>
@@ -88,7 +90,7 @@ export default function ProjectPage({ params }: ProjectParams) {
         </section>
       )}
 
-      {next && <NextProject project={next} />}
+      <MoreProjects projects={related} />
     </article>
   );
 }

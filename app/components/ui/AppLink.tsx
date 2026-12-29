@@ -1,6 +1,7 @@
 import type { MouseEvent, ReactNode } from "react";
-import { Link, useLocation } from "react-router";
+import { Link, useLocation, useNavigate } from "react-router";
 import { localeOf, localizePath, neutralPath } from "~/lib/i18n/locale";
+import { smoothScrollTo } from "~/lib/smooth-scroll";
 
 interface AppLinkProps {
   /** Route (`/projects`), section of a route (`/#contact`) or of the current one (`#details`), without locale. */
@@ -14,6 +15,7 @@ interface AppLinkProps {
 /** Internal link in the current language. Scrolls smoothly within the page and cross-fades between pages. */
 export default function AppLink({ to, children, className, onClick, ...aria }: AppLinkProps) {
   const { pathname } = useLocation();
+  const navigate = useNavigate();
   const currentPath = neutralPath(pathname);
   const [path = "", section] = to.split("#");
   const targetPath = path || currentPath;
@@ -24,10 +26,11 @@ export default function AppLink({ to, children, className, onClick, ...aria }: A
     onClick?.();
     if (!isSamePage || event.metaKey || event.ctrlKey || event.shiftKey) return;
 
-    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    document
-      .getElementById(section)
-      ?.scrollIntoView({ behavior: prefersReducedMotion ? "auto" : "smooth" });
+    // The router jumps to the section as soon as the address changes, so it only changes on arrival.
+    event.preventDefault();
+    smoothScrollTo(section).then((hasArrived) => {
+      if (hasArrived) navigate(href, { preventScrollReset: true });
+    });
   };
 
   return (

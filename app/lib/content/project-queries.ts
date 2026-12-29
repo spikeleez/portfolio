@@ -47,11 +47,13 @@ export function groupByCategory(projects: Project[]): ProjectGroup[] {
   })).filter((group) => group.projects.length > 0);
 }
 
-/** The project after `project` in the list, going back to the first one at the end. */
-export function getNextProject(project: Project, projects: Project[]): Project | undefined {
+/** Projects to see after `project`: the ones of its category first, each group starting from the next in the list. */
+export function getRelatedProjects(project: Project, projects: Project[], limit: number): Project[] {
   const index = projects.findIndex((other) => other.slug === project.slug);
-  const next = projects[(index + 1) % projects.length];
-  return next && next.slug !== project.slug ? next : undefined;
+  const others = [...projects.slice(index + 1), ...projects.slice(0, index)];
+  const isSameCategory = (other: Project) => other.category === project.category;
+
+  return [...others.filter(isSameCategory), ...others.filter((other) => !isSameCategory(other))].slice(0, limit);
 }
 
 /** Media of a highlight, in its order. Files that left the project are skipped. */

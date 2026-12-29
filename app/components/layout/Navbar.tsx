@@ -50,7 +50,8 @@ export default function Navbar() {
   }, [isOpen]);
 
   return (
-    <header
+    <motion.header
+      layoutRoot
       className="site-header"
       data-theme={isOverOpening && !isOpen ? "dark" : undefined}
       data-over-opening={isOverOpening && !isOpen ? "" : undefined}
@@ -155,6 +156,6 @@ export default function Navbar() {
           </motion.div>
         )}
       </AnimatePresence>
-    </header>
+    </motion.header>
   );
 }
