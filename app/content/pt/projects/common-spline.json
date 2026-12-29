@@ -1,0 +1,10 @@
+{
+  "Elevators, trains, patrols and camera rails on the splines a project already has.": "Elevadores, trens, patrulhas e trilhos de câmera nas splines que o projeto já tem.",
+  "A spline is only geometry.": "Uma spline é só geometria.",
+  "What changes between an elevator, a train and a patrol is how something travels along it, so CommonSpline puts that in a data asset and one core serves them all.": "O que muda entre um elevador, um trem e uma patrulha é como algo anda por ela, então o CommonSpline coloca isso em um data asset e um único núcleo atende a todos.",
+  "It keeps the speed constant on curves, does not miss events on long frames, and moves characters standing on a platform correctly. The simplest use is a single Blueprint node.": "Ele mantém a velocidade constante nas curvas, não perde eventos em quadros longos e move corretamente os personagens que estão em cima de uma plataforma. O uso mais simples é um único nó de Blueprint.",
+  "Constant speed on any curve": "Velocidade constante em qualquer curva",
+  "Stops, events and loops along the path": "Paradas, eventos e repetições ao longo do caminho",
+  "Works with native spline components": "Funciona com os componentes de spline nativos",
+  "Blueprint node that waits for the arrival": "Nó de Blueprint que espera a chegada"
+}

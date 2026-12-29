@@ -8,7 +8,8 @@
   "team": "",
   "engine": "Unreal Engine 5",
   "summary": "Enemies that notice the player, pick a position and attack.",
-  "description": "Enemy AI built two ways in Unreal Engine. Archers run on behavior trees: one for combat and one for when they lose the player, which sends them back home. Pikemen run on StateTree and close in as a group.\n\nBoth use perception to notice the player and environment queries to choose where to go. The videos were recorded in a test level with the AI debugger on.",
+  "lead": "Enemies that notice the player, pick a position and attack, built two ways in Unreal Engine.",
+  "description": "Archers run on behavior trees: one for combat and one for when they lose the player, which sends them back home. Pikemen run on StateTree and close in as a group.\n\nBoth use perception to notice the player and environment queries to choose where to go. The videos were recorded in a test level with the AI debugger on.",
   "languages": [
     "C++"
   ],
@@ -22,9 +23,31 @@
   "platforms": [],
   "features": [
     "Behavior trees that switch between combat and passive behavior",
-    "StateTree enemies that attack in a group",
-    "Positions scored with the Environment Query System",
-    "Attacks triggered as gameplay abilities"
+    "Attacks triggered as gameplay abilities",
+    "AI Perception to notice the player"
+  ],
+  "highlights": [
+    {
+      "title": "Archers on behavior trees",
+      "text": "They switch between combat and passive behavior, with perception and environment queries.",
+      "media": [
+        "media/projects/behavior-tree-ai/archers.mp4"
+      ]
+    },
+    {
+      "title": "Pikemen on StateTree",
+      "text": "They attack in a group and take positions around the player.",
+      "media": [
+        "media/projects/behavior-tree-ai/pikemen.mp4"
+      ]
+    },
+    {
+      "title": "Positions scored with the Environment Query System",
+      "text": "The scores are drawn on the floor by the AI debugger.",
+      "media": [
+        "media/projects/behavior-tree-ai/eqs-positioning.mp4"
+      ]
+    }
   ],
   "cover": {
     "src": "media/projects/behavior-tree-ai/cover.webp",
@@ -36,21 +59,21 @@
       "src": "media/projects/behavior-tree-ai/archers.mp4",
       "poster": "media/projects/behavior-tree-ai/archers.webp",
       "alt": "Four goblin archers spread out, chase the player and look for them behind a wall, with debug text on the left",
-      "caption": "Archers on behavior trees, with perception and environment queries"
+      "caption": ""
     },
     {
       "type": "video",
       "src": "media/projects/behavior-tree-ai/pikemen.mp4",
       "poster": "media/projects/behavior-tree-ai/pikemen.webp",
       "alt": "A group of goblins with pikes forms an arc in front of the player over colored floor tiles",
-      "caption": "Pikemen on StateTree, taking positions around the player"
+      "caption": ""
     },
     {
       "type": "video",
       "src": "media/projects/behavior-tree-ai/eqs-positioning.mp4",
       "poster": "media/projects/behavior-tree-ai/eqs-positioning.webp",
       "alt": "One goblin with a pike follows the player while a grid of scored points is drawn around it",
-      "caption": "Scored positions drawn by the AI debugger"
+      "caption": ""
     }
   ],
   "links": [],

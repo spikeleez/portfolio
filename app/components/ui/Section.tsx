@@ -16,7 +16,7 @@ export default function Section({ id, title, intro, action, children, className 
     <section id={id} className={`section ${className}`}>
       <div className="container-page">
         {title && (
-          <div className="mb-10 flex flex-wrap items-end justify-between gap-6 md:mb-14">
+          <div className="mb-10 flex flex-wrap items-end justify-between gap-x-10 gap-y-5 md:mb-12">
             <div className="max-w-2xl">
               <AnimatedHeading className="heading-lg">{title}</AnimatedHeading>
               {intro && (

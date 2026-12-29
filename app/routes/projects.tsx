@@ -2,29 +2,35 @@ import { useState } from "react";
 import { useSearchParams, type NavigateOptions } from "react-router";
 import ProjectGrid from "~/components/projects/ProjectGrid";
 import ProjectFilters from "~/components/projects/ProjectFilters";
-import Icon from "~/components/ui/Icon";
+import AnimatedHeading from "~/components/ui/AnimatedHeading";
 import { useHydrated } from "~/hooks/useHydrated";
-import { categoryIcons } from "~/lib/content/project-icons";
-import { countByCategory, groupByCategory, matchesQuery, parseCategory } from "~/lib/content/project-queries";
+import { groupByCategory, matchesQuery, parseCategory } from "~/lib/content/project-queries";
 import { getProjects } from "~/lib/content/projects";
+import { localeOf } from "~/lib/i18n/locale";
+import { getMessages } from "~/lib/i18n/messages";
+import { useLocale, useMessages } from "~/lib/i18n/useLocale";
 import { pageMeta } from "~/lib/meta";
 
 const CATEGORY_PARAM = "category";
 const QUERY_PARAM = "q";
 
-export const meta = () =>
-  pageMeta({ title: "Projects", description: "Games, plugins and projects built by Cauã Mattos." });
+export const meta = ({ location: { pathname } }: { location: { pathname: string } }) => {
+  const { title, metaDescription } = getMessages(localeOf(pathname)).projects;
+  return pageMeta({ pathname, title, description: metaDescription });
+};
 
 export default function Projects() {
   const [searchParams, setSearchParams] = useSearchParams();
   const isHydrated = useHydrated();
+  const { categories, projects: labels } = useMessages();
+  const projects = getProjects(useLocale());
 
   const category = isHydrated ? parseCategory(searchParams.get(CATEGORY_PARAM)) : null;
   const urlQuery = isHydrated ? (searchParams.get(QUERY_PARAM) ?? "") : "";
   const [typedQuery, setTypedQuery] = useState<string | null>(null);
   const query = typedQuery ?? urlQuery;
 
-  const matches = getProjects().filter((project) => matchesQuery(project, query.trim()));
+  const matches = projects.filter((project) => matchesQuery(project, query.trim()));
   const visible = category ? matches.filter((project) => project.category === category) : matches;
   const groups = groupByCategory(visible);
 
@@ -49,43 +55,38 @@ export default function Projects() {
   return (
     <div className="section">
       <div className="container-page">
-        <h1 className="heading-lg">Projects</h1>
-        <p className="mt-4 mb-10 max-w-2xl text-lg text-ink-muted">
-          Games I worked on, plugins I publish and systems I built to study.
-        </p>
+        <AnimatedHeading as="h1" className="heading-xl">
+          {labels.title}
+        </AnimatedHeading>
+        <p className="mt-5 mb-14 max-w-2xl text-xl leading-normal text-ink-muted">{labels.intro}</p>
 
         <ProjectFilters
+          projects={projects}
           category={category}
           query={query}
-          counts={countByCategory(getProjects())}
           onCategoryChange={(value) => updateParam(CATEGORY_PARAM, value, { viewTransition: true })}
           onQueryChange={changeQuery}
         />
 
         <p className="sr-only" role="status">
-          {visible.length} {visible.length === 1 ? "project" : "projects"} shown
+          {labels.shown(visible.length)}
         </p>
 
         {groups.map((group) => (
-          <section key={group.id} className="mt-14" aria-labelledby={`category-${group.id}`}>
-            <h2 id={`category-${group.id}`} className="heading-md mb-6 flex items-center gap-3">
-              <Icon name={categoryIcons[group.id]} size={28} className="text-ink-muted" />
-              {group.label}
+          <section key={group.id} className="mt-16" aria-labelledby={`category-${group.id}`}>
+            <h2 id={`category-${group.id}`} className="heading-md mb-8">
+              {categories[group.id].plural}
             </h2>
             <ProjectGrid projects={group.projects} />
           </section>
         ))}
 
         {groups.length === 0 && (
-          <div className="mt-14 rounded-node border border-line bg-surface p-8">
-            <h2 className="heading-sm">No projects match this search</h2>
-            <p className="mt-2 mb-6 text-ink-muted">Try another name or technology, or clear the filters.</p>
-            <button
-              type="button"
-              className="btn btn-primary"
-              onClick={clearFilters}
-            >
-              Show all projects
+          <div className="mt-16">
+            <h2 className="heading-md">{labels.emptyTitle}</h2>
+            <p className="mt-3 mb-8 text-ink-muted">{labels.emptyText}</p>
+            <button type="button" className="btn btn-primary" onClick={clearFilters}>
+              {labels.showAll}
             </button>
           </div>
         )}

@@ -11,12 +11,12 @@ export interface MotifProps {
 export type Motif = ComponentType<MotifProps>;
 
 export const BANNER_COLORS = {
-  ink: "var(--color-ink)",
-  ground: "var(--color-ground-deep)",
-  base: "var(--category-color)",
+  ink: "#f4f4f5",
+  ground: "var(--banner-ground)",
+  base: "var(--banner-base)",
   bright: "var(--banner-bright)",
   dim: "var(--banner-dim)",
-  spark: "var(--banner-spark)",
+  spark: "#ffffff",
 } as const;
 
 /** Starts a looping animation partway through, so repeated elements do not move in unison. */

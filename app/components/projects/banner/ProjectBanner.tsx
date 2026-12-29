@@ -1,7 +1,10 @@
 import { useRef, type CSSProperties } from "react";
 import { useInView } from "~/hooks/useInView";
 import type { Project } from "~/lib/content/project-schema";
-import { createRandom, pickRandom, randomBetween, type Random } from "~/lib/random";
+import { getProjectBySlug } from "~/lib/content/projects";
+import { DEFAULT_LOCALE } from "~/lib/i18n/locale";
+import { useLocale } from "~/lib/i18n/useLocale";
+import { createRandom, randomBetween, type Random } from "~/lib/random";
 import { BANNER_HEIGHT, BANNER_WIDTH } from "./motif";
 import { selectMotif } from "./motifRegistry";
 
@@ -10,13 +13,8 @@ interface ProjectBannerProps {
   className?: string;
 }
 
-const SPARK_COLORS = ["#f7b84b", "#ff9d76", "#8fe0cf"] as const;
-
 function bannerStyle(random: Random): CSSProperties {
-  return {
-    "--banner-spark": pickRandom(random, SPARK_COLORS),
-    "--banner-light-x": `${randomBetween(random, 10, 90)}%`,
-  } as CSSProperties;
+  return { "--banner-light-x": `${randomBetween(random, 10, 90)}%` } as CSSProperties;
 }
 
 /** Illustration for projects without a cover, themed by what the project is about. */
@@ -24,7 +22,9 @@ export default function ProjectBanner({ project, className = "" }: ProjectBanner
   const ref = useRef<SVGSVGElement>(null);
   const isInView = useInView(ref);
   const random = createRandom(project.slug);
-  const Motif = selectMotif(project);
+  // Themes are matched against the original text, so every language shows the same drawing.
+  const original = useLocale() === DEFAULT_LOCALE ? undefined : getProjectBySlug(project.slug);
+  const Motif = selectMotif(original ?? project);
 
   return (
     <svg
@@ -33,7 +33,6 @@ export default function ProjectBanner({ project, className = "" }: ProjectBanner
       preserveAspectRatio="xMidYMid slice"
       className={`banner ${className}`}
       style={bannerStyle(random)}
-      data-category={project.category}
       data-running={isInView}
       aria-hidden="true"
       focusable="false"

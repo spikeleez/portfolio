@@ -1,0 +1,9 @@
+{
+  "2D Engine in C++": "Engine 2D em C++",
+  "A 2D renderer written from scratch with OpenGL, with Pong as its test scene.": "Um renderizador 2D escrito do zero com OpenGL, com Pong como cena de teste.",
+  "A study of what sits under an engine.": "Um estudo do que existe por baixo de uma engine.",
+  "It opens a window, handles window, keyboard and mouse events, and draws 2D shapes through its own renderer, camera and shaders. The scene of a Pong game is the current test.": "Ela abre uma janela, trata eventos de janela, teclado e mouse e desenha formas 2D com renderizador, câmera e shaders próprios. A cena de um jogo de Pong é o teste atual.",
+  "2D renderer with quads and dashed lines": "Renderizador 2D com quadriláteros e linhas tracejadas",
+  "Orthographic camera": "Câmera ortográfica",
+  "Event system for window, keyboard and mouse": "Sistema de eventos para janela, teclado e mouse"
+}

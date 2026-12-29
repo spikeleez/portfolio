@@ -1,0 +1,20 @@
+{
+  "A co-op survival FPS where players hold out against waves of zombies.": "Um FPS cooperativo de sobrevivência em que os jogadores resistem a ondas de zumbis.",
+  "Players survive waves of zombies, spend the points they earn, and revive teammates who go down.": "Os jogadores sobrevivem a ondas de zumbis, gastam os pontos que ganham e reanimam quem cai.",
+  "Infection is a co-op first-person shooter in development at Layoff Studio.": "Infection é um jogo de tiro em primeira pessoa cooperativo em desenvolvimento na Layoff Studio.",
+  "I am one of the main programmers. I work on abilities, interactable objects, the lobby and interface, spectating, enemy AI and the base systems under them.": "Sou um dos programadores principais. Trabalho em habilidades, objetos interativos, lobby e interface, modo espectador, IA de inimigos e nos sistemas de base por trás deles.",
+  "Downed, revive and spectator flow": "Fluxo de jogador caído, reanimação e espectador",
+  "Doors, traps and other interactables": "Portas, armadilhas e outros objetos interativos",
+  "Lobby and menus with MVVM": "Lobby e menus com MVVM",
+  "Enemy AI with StateTree": "IA de inimigos com StateTree",
+  "Enemies, doors bought with points and weapons, in a test level.": "Inimigos, portas compradas com pontos e armas, em uma fase de teste.",
+  "Abilities and damage on the Gameplay Ability System": "Habilidades e dano com o Gameplay Ability System",
+  "Weapons and damage feedback on training dummies.": "Armas e resposta de dano em bonecos de treino.",
+  "Tools inside the editor": "Ferramentas dentro do editor",
+  "Crosshair and equipment editors inside Unreal.": "Editores de mira e de equipamento dentro da Unreal.",
+  "Infection logo over a dark background with sound waves": "Logo de Infection sobre um fundo escuro com ondas sonoras",
+  "First-person view of a player shooting enemies that close in, opening doors with points and reloading": "Visão em primeira pessoa de um jogador atirando em inimigos que se aproximam, abrindo portas com pontos e recarregando",
+  "A rifle and a pistol hitting orange dummies, with damage numbers and health bars": "Um rifle e uma pistola acertando bonecos laranja, com números de dano e barras de vida",
+  "Unreal Editor windows changing the crosshair color live and editing the parts of a rifle": "Janelas do Unreal Editor mudando a cor da mira ao vivo e editando as partes de um rifle",
+  "Gameplay in a test level": "Gameplay em uma fase de teste"
+}

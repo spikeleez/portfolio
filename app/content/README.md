@@ -9,6 +9,19 @@ Everything the site shows lives here as JSON, validated at build time. An invali
 | `about.json` | About section |
 | `skills.json` | Skill groups |
 | `timeline.json` | Career timeline |
+| `pt/` | Portuguese translations, see below |
+
+## Translations
+
+The texts above are the originals, in English. Each folder named after a locale of `app/lib/i18n/locale.ts` translates them as `{ "English text": "translation" }`:
+
+| File | Translates |
+| --- | --- |
+| `pt/site.json` | `site.json`, `about.json`, `skills.json` and `timeline.json` |
+| `pt/terms.json` | Words that repeat between projects, such as roles and technologies |
+| `pt/projects/<slug>.json` | One project. Each paragraph of the description is its own entry |
+
+Text without an entry is shown in English. This also happens when the original changes, so remember to update its key. The interface itself (menus, buttons, labels) is translated in `app/lib/i18n/messages/`.
 
 ## Project format
 
@@ -18,11 +31,16 @@ The schema is `app/lib/content/project-schema.ts`. It exports the option lists (
 | --- | --- | --- |
 | `slug`, `title`, `category`, `status` | text | Required |
 | `summary`, `description` | text | Card text and page text |
+| `lead` | text | Large sentence that opens the page |
 | `period`, `role`, `team`, `engine` | text | Free text |
 | `languages`, `technologies`, `features` | text[] | Icons are picked from the name |
 | `platforms` | id[] | From `PLATFORMS` |
-| `cover` | `{ src, alt }` | Used on cards and at the top of the page |
+| `cover` | `{ src, alt }` | Used on cards and when the page is shared |
 | `media` | `{ type, src, poster?, alt, caption }[]` | Ordered gallery mixing images and videos |
+| `highlights` | `{ title, text, media }[]` | Sections of the page. `media` lists the `src` of entries in the gallery, and what no section uses stays in the gallery |
+| `clip` | `{ src, mobileSrc?, poster }` | Short silent loop. Featured projects with a clip play at the top of the home page |
+| `backdrop` | `{ src, alt }` | Image at the top of the project page. Without it the page uses the clip, the blurred cover or a drawing |
+| `callToAction` | text | Closing band that repeats the links |
 | `links` | `{ kind, label, url }[]` | An empty `label` falls back to the kind's label |
 | `codeSnippets` | `{ title, language, code }[]` | |
 | `featured`, `draft`, `order` | flags, number | Drafts are not published. Lower `order` comes first |

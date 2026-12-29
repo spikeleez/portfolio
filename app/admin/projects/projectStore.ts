@@ -126,6 +126,10 @@ function findUnusedMedia(
 export function listSources(project: Project): string[] {
   return [
     project.cover?.src,
+    project.backdrop?.src,
+    project.clip?.src,
+    project.clip?.mobileSrc,
+    project.clip?.poster,
     ...project.media.flatMap((media) => [media.src, media.poster]),
   ].filter((source) => source !== undefined);
 }

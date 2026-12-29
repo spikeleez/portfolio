@@ -4,7 +4,8 @@
   "category": "plugin",
   "status": "in-development",
   "summary": "Motion for any UMG widget: states, springs and keyframes, edited in one window with a live preview.",
-  "description": "Tween Motion animates buttons, cards, menus, texts, lists and whole screens in Unreal Engine. You say how a widget looks in each state and how it gets there, and springs keep their speed when they are interrupted.\n\nMotions are made in an editor window with a live preview and a timeline, or in C++. It also has a debugger that shows which widgets are moving while the game runs. The plugin is in beta.",
+  "lead": "You say how a widget looks in each state and how it gets there, and springs keep their speed when they are interrupted.",
+  "description": "Tween Motion animates buttons, cards, menus, texts, lists and whole screens in Unreal Engine.\n\nMotions are made in an editor window with a live preview and a timeline, or in C++. It also has a debugger that shows which widgets are moving while the game runs. The plugin is in beta.",
   "period": "2026",
   "role": "Creator and developer",
   "team": "Spike Plugins",
@@ -22,15 +23,43 @@
   "platforms": [],
   "features": [
     "States for hover, press, focus, selection and your own game",
-    "Library of ready motions",
     "Text that moves by letter or by word",
     "Rounded shapes with glow, shine and ripple, without textures",
     "Reduced motion support",
     "Debugger with the last ten seconds of each widget"
   ],
+  "highlights": [
+    {
+      "title": "One window to edit every motion",
+      "text": "States, a live preview, the timeline and its curves stay side by side.",
+      "media": [
+        "media/projects/tween-motion/window-edit.webp"
+      ]
+    },
+    {
+      "title": "Library of ready motions",
+      "text": "",
+      "media": [
+        "media/projects/tween-motion/library-all.webp"
+      ]
+    },
+    {
+      "title": "Examples for the screens a game needs",
+      "text": "Cards that lean to the mouse, and an inventory whose items slide when sorted.",
+      "media": [
+        "media/projects/tween-motion/examplecards.webp",
+        "media/projects/tween-motion/exampleinventory.webp"
+      ]
+    }
+  ],
   "cover": {
     "src": "media/projects/tween-motion/cover.webp",
     "alt": "Title screen example made with Tween Motion"
+  },
+  "clip": {
+    "src": "media/projects/tween-motion/clip.mp4",
+    "mobileSrc": "media/projects/tween-motion/clip-mobile.mp4",
+    "poster": "media/projects/tween-motion/clip.webp"
   },
   "media": [
     {

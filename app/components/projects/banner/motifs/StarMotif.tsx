@@ -8,7 +8,7 @@ const ORBITS = [
 ];
 
 const RAY_COUNT = 18;
-const STAR_COLOR = "#f7b84b";
+const STAR_COLOR = "#ffffff";
 
 function ellipsePath(rx: number, ry: number): string {
   return `M${-rx},0 A${rx},${ry} 0 1,1 ${rx},0 A${rx},${ry} 0 1,1 ${-rx},0`;

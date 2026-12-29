@@ -8,7 +8,8 @@
   "team": "",
   "engine": "",
   "summary": "A personal finance app for the desktop that keeps every number on your own computer.",
-  "description": "FinWise tracks income, expenses, cards, budgets and goals without an account or a cloud. Each profile has its own local database, and reports can be exported.",
+  "lead": "FinWise tracks income, expenses, cards, budgets and goals without an account or a cloud.",
+  "description": "Each profile has its own local database, and reports can be exported.",
   "languages": [
     "Rust",
     "TypeScript"

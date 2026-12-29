@@ -1,25 +1,27 @@
 import Icon from "~/components/ui/Icon";
 import Reveal from "~/components/ui/Reveal";
 import Section from "~/components/ui/Section";
-import { technologyIcon } from "~/lib/content/project-icons";
-import { skillGroups } from "~/lib/content/site";
+import { getSiteContent } from "~/lib/content/site";
+import { useLocale, useMessages } from "~/lib/i18n/useLocale";
 
 export default function Skills() {
+  const { skillGroups } = getSiteContent(useLocale());
+  const { home } = useMessages();
+
   return (
-    <Section id="skills" title="What I work with">
-      <div className="border-t border-line">
+    <Section id="skills" title={home.skillsTitle}>
+      <div>
         {skillGroups.map((group) => (
           <div key={group.title} className="skill-row">
-            <Reveal effect="slide-left">
-              <h3 className="heading-sm flex items-center gap-3">
-                <Icon name={group.icon} size={22} className="text-event" />
+            <Reveal>
+              <h3 className="flex items-center gap-3 text-base text-ink-muted md:text-xl md:leading-normal">
+                <Icon name={group.icon} size={20} className="text-ink" />
                 {group.title}
               </h3>
             </Reveal>
-            <ul className="flex flex-wrap gap-2.5">
+            <ul className="word-list">
               {group.skills.map((skill, index) => (
-                <Reveal key={skill} as="li" effect="pop" order={index} className="skill">
-                  <Icon name={technologyIcon(skill)} size={20} />
+                <Reveal key={skill} as="li" order={index * 0.5}>
                   {skill}
                 </Reveal>
               ))}

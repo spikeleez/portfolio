@@ -107,7 +107,7 @@ export default function ProjectEditor({
       <fieldset disabled={isSaving} className="min-w-0">
         <h1 className="heading-md">{original ? original.project.title : "Novo projeto"}</h1>
         <p className="mt-2 text-ink-muted">
-          O site é em inglês, então escreva os textos do projeto em inglês.
+          Escreva os textos em inglês. Um texto novo ou alterado aparece em inglês também na versão em português, até ser traduzido.
         </p>
 
         <div className="mt-8 grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_20rem]">

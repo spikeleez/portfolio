@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent } f
 import Icon, { type IconName } from "~/components/ui/Icon";
 import { useIdle } from "~/hooks/useIdle";
 import { useVideoControls } from "~/hooks/useVideoControls";
+import { useMessages } from "~/lib/i18n/useLocale";
 import { formatVideoTime } from "~/lib/video";
 
 interface FilePlayerProps {
@@ -27,12 +28,14 @@ function ControlButton({ icon, label, onClick }: ControlButtonProps) {
 }
 
 function PlaybackError({ src }: { src: string }) {
+  const { media } = useMessages();
+
   return (
     <div role="alert" className="absolute inset-0 grid place-content-center justify-items-center gap-4 p-6 text-center">
       <Icon name="video" size={40} className="text-ink-faint" />
-      <p className="text-ink-muted">This video could not be loaded.</p>
+      <p className="text-ink-muted">{media.loadError}</p>
       <a href={src} target="_blank" rel="noopener noreferrer" className="btn btn-secondary">
-        Open the video file
+        {media.openFile}
         <Icon name="external" size={18} />
       </a>
     </div>
@@ -41,6 +44,7 @@ function PlaybackError({ src }: { src: string }) {
 
 export default function FilePlayer({ src, title }: FilePlayerProps) {
   const containerRef = useRef<HTMLDivElement>(null);
+  const { media } = useMessages();
   const videoRef = useRef<HTMLVideoElement>(null);
   const [hasError, setHasError] = useState(false);
   const { isIdle, wake } = useIdle(CONTROLS_IDLE_DELAY);
@@ -83,7 +87,7 @@ export default function FilePlayer({ src, title }: FilePlayerProps) {
     <div
       ref={containerRef}
       role="group"
-      aria-label={`Video player: ${title}`}
+      aria-label={media.player(title)}
       tabIndex={-1}
       onKeyDown={handleKeyDown}
       onPointerMove={wake}
@@ -103,8 +107,8 @@ export default function FilePlayer({ src, title }: FilePlayerProps) {
         <input
           type="range"
           className="video-seek"
-          aria-label="Seek"
-          aria-valuetext={`${formatVideoTime(currentTime)} of ${formatVideoTime(duration)}`}
+          aria-label={media.seek}
+          aria-valuetext={media.seekPosition(formatVideoTime(currentTime), formatVideoTime(duration))}
           min={0}
           max={duration || 1}
           step="any"
@@ -115,12 +119,12 @@ export default function FilePlayer({ src, title }: FilePlayerProps) {
         <div className="flex items-center gap-1">
           <ControlButton
             icon={isPlaying ? "pause" : "play"}
-            label={isPlaying ? "Pause" : "Play"}
+            label={isPlaying ? media.pause : media.play}
             onClick={controls.togglePlay}
           />
           <ControlButton
             icon={isMuted ? "volume-off" : "volume"}
-            label={isMuted ? "Unmute" : "Mute"}
+            label={isMuted ? media.unmute : media.mute}
             onClick={controls.toggleMute}
           />
           <span className="px-2 text-sm tabular-nums">
@@ -129,7 +133,7 @@ export default function FilePlayer({ src, title }: FilePlayerProps) {
           <span className="ml-auto">
             <ControlButton
               icon={isFullscreen ? "fullscreen-exit" : "fullscreen"}
-              label={isFullscreen ? "Exit full screen" : "Full screen"}
+              label={isFullscreen ? media.exitFullscreen : media.fullscreen}
               onClick={controls.toggleFullscreen}
             />
           </span>

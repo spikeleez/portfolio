@@ -1,7 +1,6 @@
 import type { Project } from "~/lib/content/project-schema";
 import type { Motif } from "./motif";
 import ChartMotif from "./motifs/ChartMotif";
-import GraphMotif from "./motifs/GraphMotif";
 import InventoryMotif from "./motifs/InventoryMotif";
 import MeshMotif from "./motifs/MeshMotif";
 import ModulesMotif from "./motifs/ModulesMotif";
@@ -34,5 +33,5 @@ export function selectMotif({ title, summary, technologies }: Project): Motif {
     const match = motifs.find(([pattern]) => pattern.test(text));
     if (match) return match[1];
   }
-  return GraphMotif;
+  return ModulesMotif;
 }

@@ -8,7 +8,8 @@
   "team": "Spike Plugins",
   "engine": "Unreal Engine 5.8 and 5.9",
   "summary": "Sky, time and weather for Unreal Engine, driven by a single actor and replicated in multiplayer.",
-  "description": "Weatherly controls the sky, the day cycle and the weather of a level from one actor. Profiles made of data assets describe the climate, volumes give an area its own weather, and gameplay code can ask what the weather is at any point.\n\nEverything replicates in multiplayer. The plugin is still in development, and part of its placeholder materials, effects and sounds comes from a third-party sky package while its own content is made.",
+  "lead": "One actor controls the sky, the day cycle and the weather of a level.",
+  "description": "Profiles made of data assets describe the climate, volumes give an area its own weather, and gameplay code can ask what the weather is at any point.\n\nEverything replicates in multiplayer. The plugin is still in development, and part of its placeholder materials, effects and sounds comes from a third-party sky package while its own content is made.",
   "languages": [
     "C++",
     "Blueprints"
@@ -22,16 +23,44 @@
   ],
   "platforms": [],
   "features": [
-    "Day cycle with sun, moon, stars and planets",
-    "Rain, snow, storms and sandstorms",
     "Local weather through volumes",
     "Weather queries for gameplay",
     "Weather audio",
     "Debugger window and automated tests"
   ],
+  "highlights": [
+    {
+      "title": "A full day cycle",
+      "text": "Sun, moon, stars and planets follow the time of the level.",
+      "media": [
+        "media/projects/weatherly/hero-goldenhour.webp",
+        "media/projects/weatherly/hero-sunset.webp"
+      ]
+    },
+    {
+      "title": "Rain, snow, storms and sandstorms",
+      "text": "",
+      "media": [
+        "media/projects/weatherly/fx-lightning1.webp",
+        "media/projects/weatherly/weather-sandduststorm.webp"
+      ]
+    },
+    {
+      "title": "Stars, auroras and custom planets",
+      "text": "",
+      "media": [
+        "media/projects/weatherly/aurora-volumetric.webp",
+        "media/projects/weatherly/planet-all-dusk.webp"
+      ]
+    }
+  ],
   "cover": {
     "src": "media/projects/weatherly/cover.webp",
     "alt": "Storm at night with lightning and wet ground"
+  },
+  "backdrop": {
+    "src": "media/projects/weatherly/hero-sunset.webp",
+    "alt": ""
   },
   "media": [
     {

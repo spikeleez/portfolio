@@ -4,12 +4,12 @@ import ExternalLink from "./ExternalLink";
 import Icon, { type IconName } from "./Icon";
 
 interface ButtonProps {
-  /** Internal route (`/projects`), in-page target (`/#contact`) or external URL. */
+  /** Internal route (`/projects`), in-page target (`#details`) or external URL. */
   to: string;
   children: ReactNode;
-  icon?: IconName;
   trailingIcon?: IconName;
-  variant?: "primary" | "secondary" | "ghost";
+  variant?: "primary" | "secondary";
+  opensNewTab?: boolean;
   className?: string;
 }
 
@@ -18,15 +18,14 @@ const EXTERNAL_URL = /^(?:https?:|mailto:|tel:)/;
 export default function Button({
   to,
   children,
-  icon,
   trailingIcon,
   variant = "secondary",
+  opensNewTab,
   className = "",
 }: ButtonProps) {
   const classes = `btn btn-${variant} ${className}`;
   const content = (
     <>
-      {icon && <Icon name={icon} size={18} />}
       <span>{children}</span>
       {trailingIcon && <Icon name={trailingIcon} size={18} className="btn-trailing" />}
     </>
@@ -41,7 +40,7 @@ export default function Button({
   }
 
   return (
-    <AppLink to={to} className={classes}>
+    <AppLink to={to} opensNewTab={opensNewTab} className={classes}>
       {content}
     </AppLink>
   );

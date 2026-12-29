@@ -7,9 +7,9 @@ interface NoticeProps {
 }
 
 const tones: Record<NoticeProps["tone"], { icon: IconName; border: string }> = {
-  info: { icon: "released", border: "border-function" },
-  success: { icon: "check", border: "border-pure" },
-  error: { icon: "close", border: "border-event" },
+  info: { icon: "released", border: "border-ink-faint" },
+  success: { icon: "check", border: "border-ink" },
+  error: { icon: "close", border: "border-danger" },
 };
 
 export default function Notice({ tone, children }: NoticeProps) {

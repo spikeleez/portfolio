@@ -48,7 +48,7 @@ export default function SplineMotif({ random }: MotifProps) {
           <path d={`M${-x},${-y} L${x},${y}`} />
           <circle cx={x} cy={y} r={6} fill={spark} />
           <circle cx={-x} cy={-y} r={6} fill={spark} />
-          <rect x={-8} y={-8} width={16} height={16} fill="var(--color-ground-deep)" transform="rotate(45)" />
+          <rect x={-8} y={-8} width={16} height={16} fill={BANNER_COLORS.ground} transform="rotate(45)" />
         </g>
       ))}
     </>
