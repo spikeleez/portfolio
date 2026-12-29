@@ -1,8 +1,10 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
+import { getScrollTarget, subscribeToScrollTarget } from "~/lib/smooth-scroll";
 
-/** Id of the section crossing the middle of the viewport, or `null` above the first one. */
+/** Section a link is scrolling to, or else the one crossing the middle of the viewport. `null` above the first one. */
 export function useActiveSection(ids: readonly string[], pathname: string): string | null {
   const [activeId, setActiveId] = useState<string | null>(null);
+  const scrollTarget = useSyncExternalStore(subscribeToScrollTarget, getScrollTarget, () => null);
 
   useEffect(() => {
     setActiveId(null);
@@ -27,5 +29,5 @@ export function useActiveSection(ids: readonly string[], pathname: string): stri
     return () => observer.disconnect();
   }, [ids, pathname]);
 
-  return activeId;
+  return scrollTarget ?? activeId;
 }
