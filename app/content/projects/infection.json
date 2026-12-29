@@ -9,13 +9,15 @@
   "engine": "Unreal Engine 5.8",
   "summary": "A co-op survival FPS where players hold out against waves of zombies.",
   "lead": "Players survive waves of zombies, spend the points they earn, and revive teammates who go down.",
-  "description": "Infection is a co-op first-person shooter in development at Layoff Studio.\n\nI am one of the main programmers. I work on abilities, interactable objects, the lobby and interface, spectating, enemy AI and the base systems under them.",
+  "description": "Infection is a co-op first-person shooter in development at Layoff Studio.\n\nI am one of the main programmers. I set up the Gameplay Ability System and the modular base the game runs on, and built the zones where enemies spawn, the weapon attachments and the interface. I also work on interactable objects, spectating and enemy AI.",
   "languages": [
     "C++",
     "Blueprints"
   ],
   "technologies": [
     "Gameplay Ability System",
+    "Modular Gameplay",
+    "Game Features",
     "StateTree",
     "CommonUI",
     "MVVM",
@@ -23,9 +25,12 @@
   ],
   "platforms": [],
   "features": [
+    "Game modes built with Modular Gameplay, Game Features and Experiences",
+    "Zone spawners and map regions",
+    "Actor pooling system that reuses enemies",
+    "All UI screens and elements, from the menus and lobby to the HUD",
     "Downed, revive and spectator flow",
-    "Doors, traps and other interactables",
-    "Lobby and menus with MVVM"
+    "Doors, traps and other interactables"
   ],
   "highlights": [
     {
@@ -37,14 +42,14 @@
     },
     {
       "title": "Abilities and damage on the Gameplay Ability System",
-      "text": "Weapons and damage feedback on training dummies.",
+      "text": "I set up the abilities, attributes and effects that the rest of the game builds on. Here, weapons and damage feedback on training dummies.",
       "media": [
         "media/projects/infection/weapons.mp4"
       ]
     },
     {
-      "title": "Tools inside the editor",
-      "text": "Crosshair and equipment editors inside Unreal.",
+      "title": "Attachment system with editor tools",
+      "text": "Sights, grips and lasers fit into slots on each weapon. Equipment and crosshairs are edited in windows inside Unreal.",
       "media": [
         "media/projects/infection/editor-tools.mp4"
       ]
