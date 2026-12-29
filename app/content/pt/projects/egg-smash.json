@@ -2,10 +2,15 @@
   "A chaotic multiplayer party game starring eggs with attitude. Coming soon to Steam.": "Um party game multiplayer caótico com ovos cheios de atitude. Em breve na Steam.",
   "Egg Smash is a multiplayer party game in development at Layoff Studio, with short and chaotic matches between eggs.": "Egg Smash é um party game multiplayer em desenvolvimento na Layoff Studio, com partidas curtas e caóticas entre ovos.",
   "When an egg breaks, a draw turns the player into something that plays in a different way, from above, in third person or in first person.": "Quando um ovo quebra, um sorteio transforma o jogador em algo que se joga de outro jeito, visto de cima, em terceira ou em primeira pessoa.",
-  "I work on it as a Gameplay Developer. My work covers camera behavior, targeting with the Gameplay Ability System, interface and motion.": "Trabalho nele como Gameplay Developer. Meu trabalho cobre comportamento de câmera, mira com o Gameplay Ability System, interface e animação.",
+  "I work on it as a Gameplay Developer. I design and build the whole interface, and I set up the Gameplay Ability System and the modular base of the game modes. I also connect the game to online sessions and Steam, including the lobby where players wait together.": "Trabalho nele como Gameplay Developer. Faço o design e a implementação de toda a interface, e fiz o setup do Gameplay Ability System e da base modular dos modos de jogo. Também conecto o jogo às sessões online e à Steam, incluindo o lobby onde os jogadores esperam juntos.",
+  "All UI design and implementation, with CommonUI and MVVM": "Todo o design e a implementação da UI, com CommonUI e MVVM",
+  "UI motion built with Tween Motion": "Animações de UI feitas com o Tween Motion",
+  "Gameplay Ability System setup": "Setup do Gameplay Ability System",
+  "Experiences setup and Modular Gameplay integration": "Setup de Experiences e integração com Modular Gameplay",
+  "Attributes for characters and transformations": "Atributos dos personagens e das transformações",
+  "Sessions and online framework integration": "Integração de sessões e do framework online",
+  "Interactive lobby with Steam integration": "Lobby interativo com integração à Steam",
   "Camera behavior for different kinds of play": "Comportamento de câmera para diferentes formas de jogar",
   "Targeting built on the Gameplay Ability System": "Mira feita com o Gameplay Ability System",
-  "HUD and menus with CommonUI and MVVM": "HUD e menus com CommonUI e MVVM",
-  "Interface motion": "Animação de interface",
   "Egg Smash key art, with eggs on chicken legs chasing a scared hen": "Arte principal de Egg Smash, com ovos de pernas de galinha perseguindo uma galinha assustada"
 }

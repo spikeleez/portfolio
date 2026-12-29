@@ -5,7 +5,7 @@
   "status": "in-development",
   "summary": "A chaotic multiplayer party game starring eggs with attitude. Coming soon to Steam.",
   "lead": "Egg Smash is a multiplayer party game in development at Layoff Studio, with short and chaotic matches between eggs.",
-  "description": "When an egg breaks, a draw turns the player into something that plays in a different way, from above, in third person or in first person.\n\nI work on it as a Gameplay Developer. My work covers camera behavior, targeting with the Gameplay Ability System, interface and motion.",
+  "description": "When an egg breaks, a draw turns the player into something that plays in a different way, from above, in third person or in first person.\n\nI work on it as a Gameplay Developer. I design and build the whole interface, and I set up the Gameplay Ability System and the modular base of the game modes. I also connect the game to online sessions and Steam, including the lobby where players wait together.",
   "period": "2026",
   "role": "Gameplay Developer",
   "team": "Layoff Studio",
@@ -16,20 +16,28 @@
   ],
   "technologies": [
     "Gameplay Ability System",
+    "Modular Gameplay",
+    "Game Features",
     "Mover",
     "CommonUI",
     "MVVM",
-    "Game Features",
+    "Tween Motion",
+    "Steam",
     "Online multiplayer"
   ],
   "platforms": [
     "pc"
   ],
   "features": [
-    "Camera behavior for different kinds of play",
+    "All UI design and implementation, with CommonUI and MVVM",
+    "UI motion built with Tween Motion",
+    "Gameplay Ability System setup",
+    "Experiences setup and Modular Gameplay integration",
+    "Attributes for characters and transformations",
+    "Sessions and online framework integration",
+    "Interactive lobby with Steam integration",
     "Targeting built on the Gameplay Ability System",
-    "HUD and menus with CommonUI and MVVM",
-    "Interface motion"
+    "Camera behavior for different kinds of play"
   ],
   "cover": {
     "src": "media/projects/egg-smash/cover.webp",
