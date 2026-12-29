@@ -1,8 +1,10 @@
 @layer components {
   .animated-word {
+    /* Room for descenders and tight letter spacing. Safari ignores overflow-clip-margin. */
     display: inline-block;
+    margin: -0.12em -0.1em -0.3em;
+    padding: 0.12em 0.1em 0.3em;
     overflow: clip;
-    overflow-clip-margin: 0.12em;
     vertical-align: bottom;
   }
 
@@ -123,7 +125,7 @@
 @keyframes word-in {
   from {
     opacity: 0;
-    transform: translateY(105%) rotate(6deg);
+    transform: translateY(130%) rotate(6deg);
   }
 }
 
