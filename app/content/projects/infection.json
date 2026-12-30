@@ -3,13 +3,13 @@
   "title": "Infection",
   "category": "game",
   "status": "in-development",
+  "summary": "A co-op survival FPS where players hold out against waves of zombies.",
+  "lead": "Players survive waves of zombies, spend the points they earn, and revive teammates who go down.",
+  "description": "Infection is a co-op first-person shooter in development at Layoff Studio.\n\nI am one of the main programmers. I set up the Gameplay Ability System and the modular base the game runs on, and built the zones where enemies spawn, the weapon attachments and the interface. I also work on interactable objects, spectating and enemy AI.",
   "period": "2026",
   "role": "Gameplay Programmer",
   "team": "Layoff Studio",
   "engine": "Unreal Engine 5.8",
-  "summary": "A co-op survival FPS where players hold out against waves of zombies.",
-  "lead": "Players survive waves of zombies, spend the points they earn, and revive teammates who go down.",
-  "description": "Infection is a co-op first-person shooter in development at Layoff Studio.\n\nI am one of the main programmers. I set up the Gameplay Ability System and the modular base the game runs on, and built the zones where enemies spawn, the weapon attachments and the interface. I also work on interactable objects, spectating and enemy AI.",
   "languages": [
     "C++",
     "Blueprints"
@@ -85,9 +85,16 @@
       "poster": "media/projects/infection/editor-tools.webp",
       "alt": "Unreal Editor windows changing the crosshair color live and editing the parts of a rifle",
       "caption": ""
+    },
+    {
+      "type": "video",
+      "src": "media/projects/infection/2025-10-03-20-37-20-ed81af32.mp4",
+      "alt": "Randomization of values ​​being correctly replicated and transmitted across the network, ensuring that the result is the same for everyone",
+      "caption": "Random values ​​applied correctly"
     }
   ],
   "links": [],
+  "callToAction": "",
   "codeSnippets": [],
   "featured": true,
   "draft": false,
