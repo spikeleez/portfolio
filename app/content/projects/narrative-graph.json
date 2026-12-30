@@ -3,13 +3,13 @@
   "title": "Narrative Graph",
   "category": "plugin",
   "status": "released",
+  "summary": "A graph made for story in Unreal Engine: quests, secrets, choices and scenes, for one or many players.",
+  "lead": "You draw what happens, in which order and under which conditions. The game tells the graph what the player did, and the level reacts.",
+  "description": "Narrative Graph has no game genre in it. There is no quest class and no mission node: what changes from game to game is a gameplay tag, a graph or a class of the project.\n\nIt also needs no base class, GameMode or PlayerState of the plugin, so it fits in projects that already exist. Tasks, conditions and reactions can be made in Blueprint or C++, and they appear in the editor by themselves.",
   "period": "2026",
   "role": "Creator and developer",
   "team": "Spike Plugins",
   "engine": "Unreal Engine 5.8 and 5.9",
-  "summary": "A graph made for story in Unreal Engine: quests, secrets, choices and scenes, for one or many players.",
-  "lead": "You draw what happens, in which order and under which conditions. The game tells the graph what the player did, and the level reacts.",
-  "description": "Narrative Graph has no game genre in it. There is no quest class and no mission node: what changes from game to game is a gameplay tag, a graph or a class of the project.\n\nIt also needs no base class, GameMode or PlayerState of the plugin, so it fits in projects that already exist. Tasks, conditions and reactions can be made in Blueprint or C++, and they appear in the editor by themselves.",
   "languages": [
     "C++",
     "Blueprints"
@@ -82,7 +82,7 @@
     }
   ],
   "cover": {
-    "src": "media/projects/narrative-graph/cover.webp",
+    "src": "media/projects/narrative-graph/narrativegraph-thumbnail-c388bfc4.webp",
     "alt": "Narrative Graph, quests, story and secrets as a graph"
   },
   "clip": {
