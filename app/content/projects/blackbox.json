@@ -1,15 +1,15 @@
 {
   "slug": "blackbox",
-  "title": "Blackbox",
+  "title": "Blackbox (Save System)",
   "category": "plugin",
   "status": "in-development",
+  "summary": "Saving and loading for Unreal Engine that is asynchronous, encrypted and hard to corrupt.",
+  "lead": "Blackbox saves any struct a game defines.",
+  "description": "Compression, encryption and disk work run on worker threads, so the game keeps its frame rate, and if a file is damaged the newest valid backup is used.\n\nIt also handles versions, so an old save can be migrated when the game changes.",
   "period": "2026",
   "role": "Creator and developer",
   "team": "Spike Plugins",
   "engine": "Unreal Engine 5.8",
-  "summary": "Saving and loading for Unreal Engine that is asynchronous, encrypted and hard to corrupt.",
-  "lead": "Blackbox saves any struct a game defines.",
-  "description": "Compression, encryption and disk work run on worker threads, so the game keeps its frame rate, and if a file is damaged the newest valid backup is used.\n\nIt also handles versions, so an old save can be migrated when the game changes.",
   "languages": [
     "C++",
     "Blueprints"
@@ -28,8 +28,10 @@
     "Migrations between versions",
     "Slot inspector and console commands"
   ],
+  "highlights": [],
   "media": [],
   "links": [],
+  "callToAction": "",
   "codeSnippets": [],
   "featured": false,
   "draft": false,
