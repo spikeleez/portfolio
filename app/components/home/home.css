@@ -65,6 +65,26 @@
     color: var(--color-ink);
   }
 
+  @media (max-width: 47.99rem) {
+    .showreel-clips {
+      display: flex;
+      gap: 0.75rem;
+    }
+
+    .showreel-clips > li {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .showreel-clips > li:has([aria-current]) {
+      flex: none;
+    }
+
+    .showreel-clip:not([aria-current]) > .truncate {
+      visibility: hidden;
+    }
+  }
+
   .showreel-track {
     height: 2px;
     background: rgb(244 244 245 / 0.28);

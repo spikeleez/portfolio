@@ -1,0 +1,189 @@
+{
+  "slug": "narrative-graph",
+  "title": "Narrative Graph",
+  "category": "plugin",
+  "status": "released",
+  "period": "2026",
+  "role": "Creator and developer",
+  "team": "Spike Plugins",
+  "engine": "Unreal Engine 5.8 and 5.9",
+  "summary": "A graph made for story in Unreal Engine: quests, secrets, choices and scenes, for one or many players.",
+  "lead": "You draw what happens, in which order and under which conditions. The game tells the graph what the player did, and the level reacts.",
+  "description": "Narrative Graph has no game genre in it. There is no quest class and no mission node: what changes from game to game is a gameplay tag, a graph or a class of the project.\n\nIt also needs no base class, GameMode or PlayerState of the plugin, so it fits in projects that already exist. Tasks, conditions and reactions can be made in Blueprint or C++, and they appear in the editor by themselves.",
+  "languages": [
+    "C++",
+    "Blueprints"
+  ],
+  "technologies": [
+    "Slate",
+    "Editor tools",
+    "Gameplay Tags",
+    "Replication",
+    "Iris",
+    "Sequencer"
+  ],
+  "platforms": [],
+  "features": [
+    "Facts that the world remembers, and decisions with votes",
+    "What each player knows: nothing, a hint or everything",
+    "Save, checkpoints and stories that continue from the middle",
+    "Database of narratives, as a list and as a map",
+    "A director that chooses what happens next"
+  ],
+  "highlights": [
+    {
+      "title": "The game always knows. The player, only when you want.",
+      "text": "The same graph can be a guided mission, a secret, or a secret that becomes a mission halfway.",
+      "media": [
+        "https://youtu.be/BffdSfzA5mE"
+      ]
+    },
+    {
+      "title": "The whole story in one graph",
+      "text": "An editor of its own, with 16 nodes, 27 tasks and 9 conditions ready to use. Wires go around the nodes, and errors are written on them.",
+      "media": [
+        "media/projects/narrative-graph/editor.webp"
+      ]
+    },
+    {
+      "title": "Choices change the path",
+      "text": "Players answer by what they do. With more than one player, it is a vote.",
+      "media": [
+        "media/projects/narrative-graph/decision.webp"
+      ]
+    },
+    {
+      "title": "Actors join without code",
+      "text": "One component connects any actor of the level, with 6 triggers and 9 reactions.",
+      "media": [
+        "media/projects/narrative-graph/actor.webp"
+      ]
+    },
+    {
+      "title": "Cutscenes that fit the story",
+      "text": "It plays your own Level Sequences. Marks of the scene send events, and players can skip it without losing the story.",
+      "media": [
+        "media/projects/narrative-graph/cutscene.webp"
+      ]
+    },
+    {
+      "title": "Each player knows their part",
+      "text": "Secrets stay on the server until a player finds them, and who arrives late catches up. It works with the legacy replication and with Iris.",
+      "media": [
+        "media/projects/narrative-graph/players.webp"
+      ]
+    },
+    {
+      "title": "Watch the story run",
+      "text": "During Play the graph lights up: where the story is and what it waits for. It has breakpoints, step over and step into.",
+      "media": [
+        "media/projects/narrative-graph/live-debug.webp"
+      ]
+    }
+  ],
+  "cover": {
+    "src": "media/projects/narrative-graph/cover.webp",
+    "alt": "Narrative Graph, quests, story and secrets as a graph"
+  },
+  "clip": {
+    "src": "media/projects/narrative-graph/clip.mp4",
+    "mobileSrc": "media/projects/narrative-graph/clip-mobile.mp4",
+    "poster": "media/projects/narrative-graph/clip.webp"
+  },
+  "backdrop": {
+    "src": "media/projects/narrative-graph/backdrop.webp",
+    "alt": "Lighthouse at night, from the example level of the plugin"
+  },
+  "media": [
+    {
+      "type": "video",
+      "src": "https://youtu.be/BffdSfzA5mE",
+      "poster": "media/projects/narrative-graph/cover.webp",
+      "alt": "Video tour of the plugin, from the graph to the running game",
+      "caption": "The full video"
+    },
+    {
+      "type": "image",
+      "src": "media/projects/narrative-graph/editor.webp",
+      "alt": "Narrative Graph editor with the toolbox, a story about a lighthouse and the details",
+      "caption": ""
+    },
+    {
+      "type": "image",
+      "src": "media/projects/narrative-graph/decision.webp",
+      "alt": "Graph where a decision leads to two different moments of the story",
+      "caption": ""
+    },
+    {
+      "type": "image",
+      "src": "media/projects/narrative-graph/actor.webp",
+      "alt": "Lighthouse in the level, with the narrative component of an actor in the details",
+      "caption": ""
+    },
+    {
+      "type": "image",
+      "src": "media/projects/narrative-graph/cutscene.webp",
+      "alt": "Lighthouse scene at night, open in the Sequencer",
+      "caption": ""
+    },
+    {
+      "type": "image",
+      "src": "media/projects/narrative-graph/players.webp",
+      "alt": "Database of narratives during a game with two players",
+      "caption": ""
+    },
+    {
+      "type": "image",
+      "src": "media/projects/narrative-graph/live-debug.webp",
+      "alt": "Graph during Play, with the active nodes outlined in green",
+      "caption": ""
+    },
+    {
+      "type": "image",
+      "src": "media/projects/narrative-graph/awareness.webp",
+      "alt": "Unaware, Hinted and Aware, the three levels of what a player knows",
+      "caption": "Awareness"
+    },
+    {
+      "type": "image",
+      "src": "media/projects/narrative-graph/map.webp",
+      "alt": "Map of the narratives of a game, with what opens each one",
+      "caption": "Narrative database"
+    },
+    {
+      "type": "image",
+      "src": "media/projects/narrative-graph/beats.webp",
+      "alt": "A beat with its conditions and tasks",
+      "caption": "A beat of the story"
+    },
+    {
+      "type": "image",
+      "src": "media/projects/narrative-graph/tasks.webp",
+      "alt": "List of the tasks that come with the plugin",
+      "caption": "Ready tasks"
+    },
+    {
+      "type": "image",
+      "src": "media/projects/narrative-graph/code.webp",
+      "alt": "The same task made in Blueprint and in C++",
+      "caption": "Blueprint or C++"
+    }
+  ],
+  "links": [
+    {
+      "kind": "download",
+      "label": "Free demo",
+      "url": "https://drive.google.com/drive/folders/1wdHzVISeS8c3XsEmfcjqavL7pWdjYmO_"
+    },
+    {
+      "kind": "docs",
+      "label": "Documentation",
+      "url": "https://spikeleez.github.io/spike-plugins-docs/docs/narrative-graph/overview/"
+    }
+  ],
+  "callToAction": "Tell your story with Narrative Graph",
+  "codeSnippets": [],
+  "featured": true,
+  "draft": false,
+  "order": 35
+}
