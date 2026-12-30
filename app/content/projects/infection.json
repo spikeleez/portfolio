@@ -23,7 +23,9 @@
     "MVVM",
     "Online multiplayer"
   ],
-  "platforms": [],
+  "platforms": [
+    "pc"
+  ],
   "features": [
     "Game modes built with Modular Gameplay, Game Features and Experiences",
     "Zone spawners and map regions",
