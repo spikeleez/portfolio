@@ -3,13 +3,13 @@
   "title": "Tween Motion",
   "category": "plugin",
   "status": "released",
+  "summary": "Motion for any UMG widget: states, springs, keyframes and 116 ready motions, edited in one window with a live preview.",
+  "lead": "You say how a widget looks in each state and how it gets there, and springs keep their speed when they are interrupted.",
+  "description": "Tween Motion animates buttons, cards, menus, texts, lists and whole screens in Unreal Engine.\n\nMotions are made in an editor window with a live preview and a timeline, in Blueprint nodes or in C++. Each one talks to roles, such as the label and the icon, so the same motion works in every button of a project.",
   "period": "2026",
   "role": "Creator and developer",
   "team": "Spike Plugins",
   "engine": "Unreal Engine 5.9",
-  "summary": "Motion for any UMG widget: states, springs, keyframes and 116 ready motions, edited in one window with a live preview.",
-  "lead": "You say how a widget looks in each state and how it gets there, and springs keep their speed when they are interrupted.",
-  "description": "Tween Motion animates buttons, cards, menus, texts, lists and whole screens in Unreal Engine.\n\nMotions are made in an editor window with a live preview and a timeline, in Blueprint nodes or in C++. Each one talks to roles, such as the label and the icon, so the same motion works in every button of a project.",
   "languages": [
     "C++",
     "Blueprints"
@@ -76,7 +76,7 @@
     }
   ],
   "cover": {
-    "src": "media/projects/tween-motion/cover.webp",
+    "src": "media/projects/tween-motion/tweenmotion-thumbnail-45d9a8ef.webp",
     "alt": "Tween Motion, motion for any UMG widget in Unreal Engine 5.9"
   },
   "clip": {
