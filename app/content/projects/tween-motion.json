@@ -2,14 +2,14 @@
   "slug": "tween-motion",
   "title": "Tween Motion",
   "category": "plugin",
-  "status": "in-development",
-  "summary": "Motion for any UMG widget: states, springs and keyframes, edited in one window with a live preview.",
-  "lead": "You say how a widget looks in each state and how it gets there, and springs keep their speed when they are interrupted.",
-  "description": "Tween Motion animates buttons, cards, menus, texts, lists and whole screens in Unreal Engine.\n\nMotions are made in an editor window with a live preview and a timeline, or in C++. It also has a debugger that shows which widgets are moving while the game runs. The plugin is in beta.",
+  "status": "released",
   "period": "2026",
   "role": "Creator and developer",
   "team": "Spike Plugins",
   "engine": "Unreal Engine 5.9",
+  "summary": "Motion for any UMG widget: states, springs, keyframes and 116 ready motions, edited in one window with a live preview.",
+  "lead": "You say how a widget looks in each state and how it gets there, and springs keep their speed when they are interrupted.",
+  "description": "Tween Motion animates buttons, cards, menus, texts, lists and whole screens in Unreal Engine.\n\nMotions are made in an editor window with a live preview and a timeline, in Blueprint nodes or in C++. Each one talks to roles, such as the label and the icon, so the same motion works in every button of a project.",
   "languages": [
     "C++",
     "Blueprints"
@@ -26,35 +26,58 @@
     "Text that moves by letter or by word",
     "Rounded shapes with glow, shine and ripple, without textures",
     "Reduced motion support",
-    "Debugger with the last ten seconds of each widget"
+    "Works with or without Common UI"
   ],
   "highlights": [
+    {
+      "title": "Say how it looks. It finds the way.",
+      "text": "A state is a pose: hovered, pressed, focused, selected. You never animate the way back.",
+      "media": [
+        "https://youtu.be/9rnikSavqss"
+      ]
+    },
     {
       "title": "One window to edit every motion",
       "text": "States, a live preview, the timeline and its curves stay side by side.",
       "media": [
-        "media/projects/tween-motion/window-edit.webp"
+        "media/projects/tween-motion/window.webp"
       ]
     },
     {
-      "title": "Library of ready motions",
-      "text": "",
+      "title": "116 motions ready to use",
+      "text": "Buttons, cards, lists, texts and screens. Link one, or copy it and change it.",
       "media": [
-        "media/projects/tween-motion/library-all.webp"
+        "media/projects/tween-motion/library.webp"
       ]
     },
     {
       "title": "Examples for the screens a game needs",
-      "text": "Cards that lean to the mouse, and an inventory whose items slide when sorted.",
+      "text": "Thirteen pages come with the plugin, from one button to a whole title screen.",
       "media": [
-        "media/projects/tween-motion/examplecards.webp",
-        "media/projects/tween-motion/exampleinventory.webp"
+        "media/projects/tween-motion/title-screen.mp4",
+        "media/projects/tween-motion/cards.mp4",
+        "media/projects/tween-motion/inventory.mp4",
+        "media/projects/tween-motion/hud.mp4"
+      ]
+    },
+    {
+      "title": "It never jumps",
+      "text": "A new state starts from the place and the speed that the widget has.",
+      "media": [
+        "media/projects/tween-motion/springs.webp"
+      ]
+    },
+    {
+      "title": "See what moves, and why",
+      "text": "The debugger shows which states are on, where each value comes from and the last ten seconds of every widget.",
+      "media": [
+        "media/projects/tween-motion/debugger.webp"
       ]
     }
   ],
   "cover": {
     "src": "media/projects/tween-motion/cover.webp",
-    "alt": "Title screen example made with Tween Motion"
+    "alt": "Tween Motion, motion for any UMG widget in Unreal Engine 5.9"
   },
   "clip": {
     "src": "media/projects/tween-motion/clip.mp4",
@@ -64,42 +87,117 @@
   "media": [
     {
       "type": "video",
-      "src": "media/projects/tween-motion/tweenmotion-fab-short-1080p60-6cc382f8.mp4",
-      "alt": "",
+      "src": "https://youtu.be/9rnikSavqss",
+      "poster": "media/projects/tween-motion/cover.webp",
+      "alt": "Video tour of the examples and of the motion window",
+      "caption": "The full video"
+    },
+    {
+      "type": "image",
+      "src": "media/projects/tween-motion/window.webp",
+      "alt": "Tween Motion window in the editor, with states, preview, timeline and curves",
       "caption": ""
     },
     {
       "type": "image",
-      "src": "media/projects/tween-motion/window-edit.webp",
-      "alt": "Tween Motion window in the editor, with states, preview, timeline and curves",
-      "caption": "The editor window"
-    },
-    {
-      "type": "image",
-      "src": "media/projects/tween-motion/library-all.webp",
+      "src": "media/projects/tween-motion/library.webp",
       "alt": "Grid with the ready motions of the library",
-      "caption": "The motion library"
+      "caption": ""
     },
     {
-      "type": "image",
-      "src": "media/projects/tween-motion/examplecards.webp",
+      "type": "video",
+      "src": "media/projects/tween-motion/title-screen.mp4",
+      "poster": "media/projects/tween-motion/title-screen.webp",
+      "alt": "Title screen that opens with a single motion",
+      "caption": "Title screen"
+    },
+    {
+      "type": "video",
+      "src": "media/projects/tween-motion/cards.mp4",
+      "poster": "media/projects/tween-motion/cards.webp",
       "alt": "Cards that lift, lean to the mouse and show details",
       "caption": "Cards"
     },
     {
-      "type": "image",
-      "src": "media/projects/tween-motion/exampleinventory.webp",
+      "type": "video",
+      "src": "media/projects/tween-motion/inventory.mp4",
+      "poster": "media/projects/tween-motion/inventory.webp",
       "alt": "Inventory whose items slide to a new place when sorted",
       "caption": "Inventory"
     },
     {
-      "type": "image",
-      "src": "media/projects/tween-motion/examplehud.webp",
+      "type": "video",
+      "src": "media/projects/tween-motion/hud.mp4",
+      "poster": "media/projects/tween-motion/hud.webp",
       "alt": "HUD with an objective, a health bar and an ammo count",
       "caption": "HUD"
+    },
+    {
+      "type": "image",
+      "src": "media/projects/tween-motion/springs.webp",
+      "alt": "Two charts of the same clicks: easing starts again at each change, and Tween Motion keeps its speed",
+      "caption": ""
+    },
+    {
+      "type": "image",
+      "src": "media/projects/tween-motion/debugger.webp",
+      "alt": "Tween Motion debugger with the widgets, their values and a timeline",
+      "caption": ""
+    },
+    {
+      "type": "video",
+      "src": "media/projects/tween-motion/texts.mp4",
+      "poster": "media/projects/tween-motion/texts.webp",
+      "alt": "Titles that rise, fall and scramble one letter at a time",
+      "caption": "Texts"
+    },
+    {
+      "type": "video",
+      "src": "media/projects/tween-motion/tabs.mp4",
+      "poster": "media/projects/tween-motion/tabs.webp",
+      "alt": "Mark that slides to the tab that was pressed",
+      "caption": "Tabs"
+    },
+    {
+      "type": "video",
+      "src": "media/projects/tween-motion/notifications.mp4",
+      "poster": "media/projects/tween-motion/notifications.webp",
+      "alt": "Notifications that make room for each other",
+      "caption": "Notifications"
+    },
+    {
+      "type": "video",
+      "src": "media/projects/tween-motion/side-menu.mp4",
+      "poster": "media/projects/tween-motion/side-menu.webp",
+      "alt": "Side menu that moves together with the page behind it",
+      "caption": "Side menu"
+    },
+    {
+      "type": "image",
+      "src": "media/projects/tween-motion/states.webp",
+      "alt": "The same button in the normal, hovered, pressed and selected states",
+      "caption": "States"
+    },
+    {
+      "type": "image",
+      "src": "media/projects/tween-motion/timeline.webp",
+      "alt": "Timeline with one bar for each property, and the picker of curves",
+      "caption": "Timeline and curves"
     }
   ],
-  "links": [],
+  "links": [
+    {
+      "kind": "download",
+      "label": "Free demo",
+      "url": "https://drive.google.com/file/d/1DLmRELv2HIYxkVsMeNGB90UM9EmE7fgF/view"
+    },
+    {
+      "kind": "docs",
+      "label": "Documentation",
+      "url": "https://spikeleez.github.io/spike-plugins-docs/docs/tween-motion/overview/"
+    }
+  ],
+  "callToAction": "Give motion to your UI with Tween Motion",
   "codeSnippets": [],
   "featured": true,
   "draft": false,

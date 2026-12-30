@@ -7,7 +7,7 @@
   "role": "Creator and developer",
   "team": "Spike Plugins",
   "engine": "Unreal Engine 5.7, 5.8 and 5.9",
-  "summary": "A complete UI framework for Unreal Engine, sold on Fab: menus, settings, dialogs, notifications and themes.",
+  "summary": "A complete UI framework for Unreal Engine, sold on Fab: menus, settings, HUD, dialogs, notifications and themes.",
   "lead": "A UI framework built on Epic's CommonUI, ready to use from Blueprint and C++.",
   "description": "It gives every player a layout, puts screens on tagged layers, and takes care of what surrounds them: transitions, dialogs, notifications, fades, themes, input focus and a full settings menu.\n\nVersion 3.0 brought a new look and rebuilt the settings module, so a new setting is made in a data asset instead of code.",
   "languages": [
@@ -27,38 +27,47 @@
   ],
   "features": [
     "Screens on layers identified by gameplay tags",
-    "Key rebinding and icons for keyboard, Xbox and PlayStation",
-    "Radial menu",
+    "Confirmation, error and text input dialogs, opened with one node",
+    "Key rebinding and icons for keyboard, mouse, Xbox and PlayStation",
+    "Every menu works with mouse, keyboard and gamepad",
     "One plugin for three engine versions"
   ],
   "highlights": [
     {
-      "title": "A settings menu with six layouts and 81 options",
-      "text": "New settings are made in a data asset, without writing code.",
+      "title": "One light on the screen",
+      "text": "Version 3.0 has a complete monochrome look. What the player is on lights up, and everything else stays quiet.",
       "media": [
-        "media/projects/gameplay-common-ui/settings-sidebar.webp"
+        "https://youtu.be/Vwa0e4TezHw"
+      ]
+    },
+    {
+      "title": "A settings menu with six layouts and 81 options",
+      "text": "Options are applied and saved. New ones are made in a data asset, in Blueprint or in C++.",
+      "media": [
+        "media/projects/gameplay-common-ui/settings-tabs.webp",
+        "media/projects/gameplay-common-ui/settings-cards.webp"
       ]
     },
     {
       "title": "Themes that restyle the whole UI live",
-      "text": "A high contrast version is included.",
+      "text": "Dark, light and high contrast. Colors, texts, widgets and key icons change together.",
       "media": [
-        "media/projects/gameplay-common-ui/theme-light.webp",
-        "media/projects/gameplay-common-ui/theme-contrast.webp"
+        "media/projects/gameplay-common-ui/themes.webp"
       ]
     },
     {
-      "title": "Dialogs, notifications and tutorials ready to use",
-      "text": "Downloads, invitations and other notifications stack on the screen.",
+      "title": "Notifications and tutorials ready to use",
+      "text": "Notifications have channels, priorities and a queue. Tutorials show a video, a text and the controls of each step.",
       "media": [
-        "media/projects/gameplay-common-ui/notifications.mp4"
+        "media/projects/gameplay-common-ui/notifications.mp4",
+        "media/projects/gameplay-common-ui/tutorial.mp4"
       ]
     },
     {
       "title": "Accessibility settings built in",
-      "text": "The accessibility page includes a color vision test in the detail panel.",
+      "text": "Subtitles, color vision, interface scale, high contrast and reduced motion.",
       "media": [
-        "media/projects/gameplay-common-ui/settings-accessibility.webp"
+        "media/projects/gameplay-common-ui/accessibility.webp"
       ]
     }
   ],
@@ -73,59 +82,108 @@
   },
   "backdrop": {
     "src": "media/projects/gameplay-common-ui/backdrop.webp",
-    "alt": "Character looking over a harbor in the main menu of the plugin"
+    "alt": "Dark hall with a lit door, the scene behind the main menu of the plugin"
   },
   "media": [
     {
       "type": "video",
-      "src": "media/projects/gameplay-common-ui/showcase.mp4",
-      "poster": "media/projects/gameplay-common-ui/showcase.webp",
-      "alt": "Example screens and widgets of the plugin running in the editor",
-      "caption": "The example content running in the editor"
+      "src": "https://youtu.be/Vwa0e4TezHw",
+      "poster": "media/projects/gameplay-common-ui/cover.webp",
+      "alt": "Video tour of the menus, the HUD, the settings and the themes",
+      "caption": "The full video, with every screen"
     },
     {
       "type": "image",
-      "src": "media/projects/gameplay-common-ui/menu-screen.webp",
-      "alt": "Main menu with tabs, a list of buttons and a character looking over a harbor",
-      "caption": "Main menu"
+      "src": "media/projects/gameplay-common-ui/settings-tabs.webp",
+      "alt": "Settings screen with the pages in tabs at the top",
+      "caption": "Settings with tabs"
     },
     {
       "type": "image",
-      "src": "media/projects/gameplay-common-ui/settings-sidebar.webp",
-      "alt": "Settings screen with the pages in a column on the left",
-      "caption": "Settings, sidebar layout"
+      "src": "media/projects/gameplay-common-ui/settings-cards.webp",
+      "alt": "Settings screen with one card for each page",
+      "caption": "Settings with cards"
     },
     {
       "type": "image",
-      "src": "media/projects/gameplay-common-ui/settings-accessibility.webp",
-      "alt": "Accessibility page with a color vision test in the detail panel",
-      "caption": "Accessibility settings"
-    },
-    {
-      "type": "video",
-      "src": "media/projects/gameplay-common-ui/radial-menu.mp4",
-      "poster": "media/projects/gameplay-common-ui/radial-menu.webp",
-      "alt": "Radial menu following the mouse",
-      "caption": "Radial menu"
+      "src": "media/projects/gameplay-common-ui/themes.webp",
+      "alt": "The same settings screen in the dark, light and high contrast themes",
+      "caption": ""
     },
     {
       "type": "video",
       "src": "media/projects/gameplay-common-ui/notifications.mp4",
       "poster": "media/projects/gameplay-common-ui/notifications.webp",
-      "alt": "A download, an invitation and two more notifications stacking up",
+      "alt": "Notifications stacking up at the corner of the screen",
       "caption": "Notifications"
     },
     {
-      "type": "image",
-      "src": "media/projects/gameplay-common-ui/theme-light.webp",
-      "alt": "Example screen with a light theme",
-      "caption": "Light theme"
+      "type": "video",
+      "src": "media/projects/gameplay-common-ui/tutorial.mp4",
+      "poster": "media/projects/gameplay-common-ui/tutorial.webp",
+      "alt": "Tutorial that explains how to choose an item, step by step",
+      "caption": "Tutorial"
     },
     {
       "type": "image",
-      "src": "media/projects/gameplay-common-ui/theme-contrast.webp",
-      "alt": "Example screen with a high contrast theme",
-      "caption": "High contrast theme"
+      "src": "media/projects/gameplay-common-ui/accessibility.webp",
+      "alt": "Language and brightness screens of the first run",
+      "caption": ""
+    },
+    {
+      "type": "video",
+      "src": "media/projects/gameplay-common-ui/radial-menu.mp4",
+      "poster": "media/projects/gameplay-common-ui/radial-menu.webp",
+      "alt": "Radial menu following the mouse over the game",
+      "caption": "Radial menu"
+    },
+    {
+      "type": "image",
+      "src": "media/projects/gameplay-common-ui/hud.webp",
+      "alt": "HUD with objectives, score, team, health and ammo",
+      "caption": "HUD"
+    },
+    {
+      "type": "image",
+      "src": "media/projects/gameplay-common-ui/main-menu.webp",
+      "alt": "Main menu over a dark hall with a lit door",
+      "caption": "Main menu"
+    },
+    {
+      "type": "image",
+      "src": "media/projects/gameplay-common-ui/screens.webp",
+      "alt": "Title, pause, party, game modes, rooms and scoreboard screens",
+      "caption": "Example screens"
+    },
+    {
+      "type": "image",
+      "src": "media/projects/gameplay-common-ui/collection.webp",
+      "alt": "List of rooms and a collection of items",
+      "caption": "Lists and collections"
+    },
+    {
+      "type": "image",
+      "src": "media/projects/gameplay-common-ui/six-settings.webp",
+      "alt": "The six settings screens of the plugin",
+      "caption": "Settings screens"
+    },
+    {
+      "type": "image",
+      "src": "media/projects/gameplay-common-ui/widgets.webp",
+      "alt": "Showcase with buttons, toggles, sliders and other widgets",
+      "caption": "Widgets"
+    },
+    {
+      "type": "image",
+      "src": "media/projects/gameplay-common-ui/keys.webp",
+      "alt": "Keyboard key icons, some of them filling while the key is held",
+      "caption": "Key icons"
+    },
+    {
+      "type": "image",
+      "src": "media/projects/gameplay-common-ui/layers.webp",
+      "alt": "Game, game menu, menu and modal layers, one over the other",
+      "caption": "Layers"
     }
   ],
   "links": [
@@ -135,14 +193,14 @@
       "url": "https://www.fab.com/listings/57409a78-7021-4d09-8b92-9d0fae94e4a5"
     },
     {
+      "kind": "download",
+      "label": "Free demo",
+      "url": "https://drive.google.com/file/d/12TRFYLhrbPwHzv9rb2ArCaJMXKeNe0o1/view"
+    },
+    {
       "kind": "docs",
       "label": "Documentation",
       "url": "https://spikeleez.github.io/spike-plugins-docs/docs/gameplay-common-ui/overview/"
-    },
-    {
-      "kind": "download",
-      "label": "Free demo",
-      "url": "https://drive.google.com/drive/folders/1TX4M3Uvm01mLE_njcqpix2rsxgfXW6A1"
     }
   ],
   "callToAction": "Build your next UI with Gameplay Common UI",
